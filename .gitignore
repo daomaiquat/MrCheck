@@ -1,0 +1,5 @@
+# Dataset W&I+LOCNESS: chi dung cho hoc tap/nghien cuu phi thuong mai, xem license trong data_english_tham khao/wi+locness/
+__pycache__/
+*.py[cod]
+.env
+.venv/

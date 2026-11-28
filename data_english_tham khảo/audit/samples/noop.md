@@ -1,0 +1,32 @@
+# 30 mẫu noop
+
+- C.dev:1840 [-1,-1) → `-NONE-` | I believe that I will have the opportunity to experience both modernity and tradition in one if the safest and most stable countries in Europe .
+- C.train:34049 [-1,-1) → `-NONE-` | But before I could leave school I remembered that I had left my trainers in the changing room , just after football session .
+- B.train:35985 [-1,-1) → `-NONE-` | That was such a good idea !
+- C.dev:2560 [-1,-1) → `-NONE-` | Is travelling by car more convenient ?
+- B.train:16405 [-1,-1) → `-NONE-` | ALL THE BEST ,
+- C.train:19698 [-1,-1) → `-NONE-` | When they were asked why , they answered with " because it tastes better " .
+- C.train:36239 [-1,-1) → `-NONE-` | Travelling by car may be more convenient on an individual basis but pollution is a danger we have to face .
+- B.train:30547 [-1,-1) → `-NONE-` | It has been such a long time since we wrote to each other .
+- B.train:29082 [-1,-1) → `-NONE-` | What 's the safest transport in the world ?
+- C.train:2264 [-1,-1) → `-NONE-` | -Help organise sports and evening activities .
+- A.train:42883 [-1,-1) → `-NONE-` | However , Michael closed the door and knew at that moment he had made a mistake .
+- B.train:44953 [-1,-1) → `-NONE-` | Drive2 users often have a lot of technical questions about their cars .
+- A.train:20026 [-1,-1) → `-NONE-` | I think .
+- A.train:5144 [-1,-1) → `-NONE-` | He is from Giresun .
+- B.train:28149 [-1,-1) → `-NONE-` | It was love at first sight .
+- A.train:34495 [-1,-1) → `-NONE-` | Magazine : " OUR COUNTRY " .
+- B.train:2694 [-1,-1) → `-NONE-` | I 'm waiting for you ,
+- A.train:20846 [-1,-1) → `-NONE-` | We were shocked !
+- A.train:48610 [-1,-1) → `-NONE-` | At the weekend I usually go to the city centre with my friends too .
+- C.train:20308 [-1,-1) → `-NONE-` | He put his raincoat on , took his umbrella and headed to the street .
+- C.train:27734 [-1,-1) → `-NONE-` | It is usually forgotten because it barely affects our daily routine .
+- N.dev:1098 [-1,-1) → `-NONE-` | Computers have been used as a means of keeping records , they have all but superseded handwritten text , ( in a few decades people may well be faced with a computer screen and keyboard in their General Studies exam ) , they are used to transfer money across the globe , even to create artwork and to entertain .
+- C.train:28593 [-1,-1) → `-NONE-` | The dinner was delicious and we tasted lots of new flavours of Balinese food .
+- C.train:34655 [-1,-1) → `-NONE-` | Mostly , it is children at schools who learn languages .
+- A.train:11739 [-1,-1) → `-NONE-` | A fervenza do pedregal ' is located in my town , Tomiño , in Spain .
+- C.train:560 [-1,-1) → `-NONE-` | She , without any hesitation , had gone through the gate .
+- A.train:35799 [-1,-1) → `-NONE-` | I am a local from Taipei .
+- C.train:26725 [-1,-1) → `-NONE-` | Montmeló :
+- C.train:5823 [-1,-1) → `-NONE-` | They were very different and very colorful , but at the same time corresponded with the time period of the film .
+- C.train:6494 [-1,-1) → `-NONE-` | The day before , he and his two best friends , Louis and Lucas , were playing football near the police station , when Louis and Lucas started arguing with eachoder .

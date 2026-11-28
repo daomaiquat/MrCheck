@@ -1,0 +1,2399 @@
+{
+  "python": "3.12.6",
+  "seed": 2019,
+  "files": {
+    "json/A.dev.json": {
+      "bytes": 168371,
+      "sha256": "d6e2dc418bab05e37e66f52f84f78f760ff5e3d5198eec7816142e7915377ebc",
+      "lines": 130,
+      "utf8_errors": 0,
+      "controls": [],
+      "control_count": 0
+    },
+    "json/A.train.json": {
+      "bytes": 1655485,
+      "sha256": "443ba24134e3e0df2e0c4c4dcb56d240141288b0357b7505f9ec5172274db096",
+      "lines": 1300,
+      "utf8_errors": 0,
+      "controls": [],
+      "control_count": 0
+    },
+    "json/B.dev.json": {
+      "bytes": 183607,
+      "sha256": "af8d6b8337ecd9617dba8857fda1e0112dd592c7bc389a05a5189a500e955720",
+      "lines": 100,
+      "utf8_errors": 0,
+      "controls": [],
+      "control_count": 0
+    },
+    "json/B.train.json": {
+      "bytes": 1807058,
+      "sha256": "67170247c7a18cd725554af8dcb5f324ecbd978dca011f03d8132f210ff93546",
+      "lines": 1000,
+      "utf8_errors": 0,
+      "controls": [],
+      "control_count": 0
+    },
+    "json/C.dev.json": {
+      "bytes": 138011,
+      "sha256": "aec9c8b435849379dca10d168aa4d0eaab067c2a88c9a415ef5e8871d3af4022",
+      "lines": 70,
+      "utf8_errors": 0,
+      "controls": [],
+      "control_count": 0
+    },
+    "json/C.train.json": {
+      "bytes": 1330396,
+      "sha256": "e10ee9b01d85d2c143ff008e1ea30267108a4811ea396dd61fd846685340a76c",
+      "lines": 700,
+      "utf8_errors": 0,
+      "controls": [],
+      "control_count": 0
+    },
+    "json/N.dev.json": {
+      "bytes": 144833,
+      "sha256": "34976d9353973738258f3794471d46ff76c7a4585e0fecd9944f5c0f64451b35",
+      "lines": 50,
+      "utf8_errors": 0,
+      "controls": [],
+      "control_count": 0
+    },
+    "json_to_m2.py": {
+      "bytes": 22403,
+      "sha256": "b2b9b7a9d23282d998d482f2a60ebedb51a89d9e271a1c27bcc433e362975b75",
+      "lines": 486,
+      "utf8_errors": 0,
+      "controls": [],
+      "control_count": 0
+    },
+    "licence.wi.txt": {
+      "bytes": 1712,
+      "sha256": "96f55db1594016d8a0d618cf08bc4b908092a9a82b1c6607d7bfb25b9797cd2c",
+      "lines": 39,
+      "utf8_errors": 0,
+      "controls": [],
+      "control_count": 0
+    },
+    "license.locness.txt": {
+      "bytes": 741,
+      "sha256": "00d4d1896285bda25d3bb43e366fae8c8ddc5281421505cbb66e508bc1c1dcaf",
+      "lines": 7,
+      "utf8_errors": 0,
+      "controls": [],
+      "control_count": 0
+    },
+    "m2/A.dev.gold.bea19.m2": {
+      "bytes": 253437,
+      "sha256": "ddd7d1e98a1ccc3961660cc66ae44e254d52d10590a458e34b5b4c0adbf9866d",
+      "lines": 5306,
+      "utf8_errors": 0,
+      "controls": [],
+      "control_count": 0
+    },
+    "m2/A.train.gold.bea19.m2": {
+      "bytes": 2469460,
+      "sha256": "79cf56f7bd2ab22624e0308c205722ba9e2fe9a1b9dc1df7b35c3f9dba3a8497",
+      "lines": 52245,
+      "utf8_errors": 0,
+      "controls": [],
+      "control_count": 0
+    },
+    "m2/ABC.train.gold.bea19.m2": {
+      "bytes": 6916004,
+      "sha256": "c725fa845fd89978b2a72d2ed55f488f1c8400162194d19209e7cc68bf10fc29",
+      "lines": 143562,
+      "utf8_errors": 0,
+      "controls": [],
+      "control_count": 0
+    },
+    "m2/ABCN.dev.gold.bea19.m2": {
+      "bytes": 902771,
+      "sha256": "00585234d767dac4402edfb3f341996ee4d7889eff0be341f8d693c87a90ad34",
+      "lines": 17928,
+      "utf8_errors": 0,
+      "controls": [],
+      "control_count": 0
+    },
+    "m2/B.dev.gold.bea19.m2": {
+      "bytes": 265518,
+      "sha256": "9b8ea2c7503a86d91f8f8c35f93b94532e7ebe4b1330f88af7798f67877c7469",
+      "lines": 5492,
+      "utf8_errors": 0,
+      "controls": [],
+      "control_count": 0
+    },
+    "m2/B.train.gold.bea19.m2": {
+      "bytes": 2608704,
+      "sha256": "22465faee67ca87329d5fde7555e8a24fcf6d968511b13ebf74882eccd3a836f",
+      "lines": 54269,
+      "utf8_errors": 0,
+      "controls": [],
+      "control_count": 0
+    },
+    "m2/C.dev.gold.bea19.m2": {
+      "bytes": 189549,
+      "sha256": "d7cdfa7d3821f8ef4372f0cf0ba80d567e8d787338c35ca77db329f39c7fe4db",
+      "lines": 3732,
+      "utf8_errors": 0,
+      "controls": [],
+      "control_count": 0
+    },
+    "m2/C.train.gold.bea19.m2": {
+      "bytes": 1837840,
+      "sha256": "66aea2af43dcf7e0022dcfd703743e802076149f4d6433d82b758d74e123ecd3",
+      "lines": 37048,
+      "utf8_errors": 0,
+      "controls": [],
+      "control_count": 0
+    },
+    "m2/N.dev.gold.bea19.m2": {
+      "bytes": 194267,
+      "sha256": "02140717ca7fc3f3d7d4cff125220b7f160b369316e12e33c1fea59c1bbff6b5",
+      "lines": 3398,
+      "utf8_errors": 0,
+      "controls": [],
+      "control_count": 0
+    },
+    "readme.txt": {
+      "bytes": 7581,
+      "sha256": "b0a9073fa82469d1a1c36e4c534c60bbef0e0b6bfdab60bf0f556e9d7fdca538",
+      "lines": 116,
+      "utf8_errors": 0,
+      "controls": [],
+      "control_count": 0
+    },
+    "test/ABCN.test.bea19.orig": {
+      "bytes": 437326,
+      "sha256": "2cfa640656abda93bd19e6ddbca07fb93db9057c46847057c6dab0dd3c769e20",
+      "lines": 4477,
+      "utf8_errors": 0,
+      "controls": [],
+      "control_count": 0
+    },
+    "test/readme.txt": {
+      "bytes": 588,
+      "sha256": "669581cd66f8779685d99dc2b0c9eb32cfffe622c015ed1ad5c013ada43680d4",
+      "lines": 9,
+      "utf8_errors": 0,
+      "controls": [],
+      "control_count": 0
+    }
+  },
+  "json": {
+    "A.dev": {
+      "cefr_prefix_mismatch": 0,
+      "edits": 3203,
+      "correction_none": 82,
+      "correction_empty": 317,
+      "correction_same": 0,
+      "overlapping_adjacent_pairs": 0,
+      "missing_userid": 2,
+      "essays": 130,
+      "chars_mean": 696.4076923076923,
+      "chars_median": 616.0,
+      "chars_max": 1716,
+      "whitespace_tokens_mean": 127.23846153846154,
+      "whitespace_tokens_median": 111.0,
+      "whitespace_tokens_max": 348,
+      "annotators": {
+        "1": 130
+      },
+      "cefr": {
+        "A2.ii": 52,
+        "A2.i": 24,
+        "A1.ii": 32,
+        "A1.i": 22
+      },
+      "users": 126
+    },
+    "A.train": {
+      "cefr_prefix_mismatch": 0,
+      "edits": 31017,
+      "correction_none": 922,
+      "correction_empty": 2963,
+      "correction_same": 4,
+      "overlapping_adjacent_pairs": 0,
+      "missing_userid": 32,
+      "essays": 1300,
+      "chars_mean": 686.0515384615385,
+      "chars_median": 609.0,
+      "chars_max": 3432,
+      "whitespace_tokens_mean": 125.14,
+      "whitespace_tokens_median": 111.0,
+      "whitespace_tokens_max": 668,
+      "annotators": {
+        "1": 1300
+      },
+      "cefr": {
+        "A2.i": 341,
+        "A2.ii": 428,
+        "A1.i": 217,
+        "A1.ii": 314
+      },
+      "users": 1111
+    },
+    "B.dev": {
+      "cefr_prefix_mismatch": 0,
+      "edits": 2676,
+      "correction_none": 54,
+      "correction_empty": 260,
+      "correction_same": 0,
+      "overlapping_adjacent_pairs": 0,
+      "missing_userid": 1,
+      "essays": 100,
+      "chars_mean": 1177.63,
+      "chars_median": 1106.5,
+      "chars_max": 4828,
+      "whitespace_tokens_mean": 210.16,
+      "whitespace_tokens_median": 195.0,
+      "whitespace_tokens_max": 743,
+      "annotators": {
+        "1": 100
+      },
+      "cefr": {
+        "B1.ii": 21,
+        "B1.i": 32,
+        "B2.ii": 13,
+        "B2.i": 34
+      },
+      "users": 99
+    },
+    "B.train": {
+      "cefr_prefix_mismatch": 0,
+      "edits": 25503,
+      "correction_none": 554,
+      "correction_empty": 2670,
+      "correction_same": 1,
+      "overlapping_adjacent_pairs": 0,
+      "missing_userid": 12,
+      "essays": 1000,
+      "chars_mean": 1176.36,
+      "chars_median": 1052.0,
+      "chars_max": 9089,
+      "whitespace_tokens_mean": 210.892,
+      "whitespace_tokens_median": 191.0,
+      "whitespace_tokens_max": 1551,
+      "annotators": {
+        "1": 1000
+      },
+      "cefr": {
+        "B1.ii": 290,
+        "B2.ii": 165,
+        "B2.i": 257,
+        "B1.i": 288
+      },
+      "users": 889
+    },
+    "C.dev": {
+      "cefr_prefix_mismatch": 0,
+      "edits": 1117,
+      "correction_none": 14,
+      "correction_empty": 114,
+      "correction_same": 0,
+      "overlapping_adjacent_pairs": 0,
+      "essays": 70,
+      "chars_mean": 1530.9714285714285,
+      "chars_median": 1294.0,
+      "chars_max": 6441,
+      "whitespace_tokens_mean": 271.48571428571427,
+      "whitespace_tokens_median": 223.0,
+      "whitespace_tokens_max": 1163,
+      "annotators": {
+        "1": 70
+      },
+      "cefr": {
+        "C2.ii": 7,
+        "C1.i": 21,
+        "C1.ii": 23,
+        "C2.i": 18,
+        "C2+": 1
+      },
+      "users": 70
+    },
+    "C.train": {
+      "cefr_prefix_mismatch": 0,
+      "edits": 10485,
+      "correction_none": 184,
+      "correction_empty": 1024,
+      "correction_same": 1,
+      "overlapping_adjacent_pairs": 0,
+      "missing_userid": 6,
+      "essays": 700,
+      "chars_mean": 1483.9214285714286,
+      "chars_median": 1267.5,
+      "chars_max": 8647,
+      "whitespace_tokens_mean": 261.2085714285714,
+      "whitespace_tokens_median": 226.0,
+      "whitespace_tokens_max": 1390,
+      "annotators": {
+        "1": 700
+      },
+      "cefr": {
+        "C1.ii": 230,
+        "C2.ii": 102,
+        "C1.i": 209,
+        "C2.i": 153,
+        "C2+": 6
+      },
+      "users": 655
+    },
+    "N.dev": {
+      "cefr_prefix_mismatch": 0,
+      "edits": 967,
+      "correction_none": 21,
+      "correction_empty": 65,
+      "correction_same": 0,
+      "overlapping_adjacent_pairs": 0,
+      "essays": 50,
+      "chars_mean": 2408.82,
+      "chars_median": 2458.0,
+      "chars_max": 3335,
+      "whitespace_tokens_mean": 412.28,
+      "whitespace_tokens_median": 420.0,
+      "whitespace_tokens_max": 540,
+      "annotators": {
+        "1": 50
+      },
+      "cefr": {
+        "N": 50
+      },
+      "users": 0
+    }
+  },
+  "m2": {
+    "A.dev": {
+      "sentences": 1037,
+      "annotations": 3232,
+      "real_edits": 2948,
+      "sentences_with_real_edit_ann0": 819,
+      "noop": 202,
+      "sentences_with_noop_ann0": 202,
+      "UNK": 82,
+      "unk_same": 82,
+      "tokens": 18691,
+      "mean_sentence_tokens": 18.02,
+      "median_sentence_tokens": 15,
+      "max_sentence_tokens": 157,
+      "distinct_labels": 55,
+      "labels": {
+        "M:VERB:FORM": 9,
+        "U:PREP": 48,
+        "M:PUNCT": 323,
+        "R:PUNCT": 105,
+        "M:VERB": 18,
+        "R:NOUN": 92,
+        "R:ADV": 22,
+        "noop": 202,
+        "U:DET": 116,
+        "R:VERB": 134,
+        "R:PRON": 29,
+        "U:VERB": 11,
+        "U:PART": 2,
+        "M:ADV": 14,
+        "UNK": 82,
+        "U:NOUN": 14,
+        "R:OTHER": 383,
+        "R:NOUN:NUM": 129,
+        "R:DET": 68,
+        "R:VERB:TENSE": 194,
+        "R:ORTH": 181,
+        "M:DET": 133,
+        "R:PREP": 164,
+        "M:OTHER": 38,
+        "U:VERB:TENSE": 17,
+        "R:PART": 27,
+        "R:VERB:FORM": 84,
+        "R:CONJ": 5,
+        "M:NOUN:POSS": 10,
+        "M:VERB:TENSE": 28,
+        "M:PREP": 52,
+        "R:ADJ:FORM": 8,
+        "R:VERB:SVA": 61,
+        "U:VERB:FORM": 6,
+        "U:PRON": 25,
+        "U:OTHER": 16,
+        "R:SPELL": 148,
+        "U:ADJ": 8,
+        "R:ADJ": 22,
+        "U:CONTR": 8,
+        "U:CONJ": 5,
+        "R:MORPH": 45,
+        "R:NOUN:INFL": 1,
+        "M:ADJ": 4,
+        "U:PUNCT": 33,
+        "M:PRON": 31,
+        "R:CONTR": 4,
+        "R:WO": 31,
+        "M:CONTR": 1,
+        "M:PART": 6,
+        "M:NOUN": 13,
+        "U:ADV": 8,
+        "M:CONJ": 10,
+        "R:VERB:INFL": 2,
+        "R:NOUN:POSS": 2
+      },
+      "single_tag_representable": 2387,
+      "not_single_tag_representable": 561,
+      "edit_span_lengths": {
+        "0:1": 621,
+        "1:0": 294,
+        "1:1": 1472,
+        "0:2": 33,
+        "1:2": 175,
+        "2:1": 97,
+        "2:2": 101,
+        "3:2": 12,
+        "1:3": 35,
+        "3:0": 5,
+        "9:10": 1,
+        "3:5": 4,
+        "3:4": 2,
+        "2:3": 12,
+        "4:4": 6,
+        "15:16": 1,
+        "3:1": 7,
+        "2:4": 3,
+        "2:0": 14,
+        "4:3": 1,
+        "4:5": 3,
+        "3:3": 9,
+        "4:2": 3,
+        "0:4": 5,
+        "1:4": 9,
+        "7:4": 1,
+        "5:2": 1,
+        "5:3": 2,
+        "5:5": 4,
+        "4:0": 2,
+        "0:3": 4,
+        "7:7": 1,
+        "9:8": 1,
+        "5:4": 1,
+        "6:6": 1,
+        "4:1": 2,
+        "6:5": 1,
+        "1:5": 1,
+        "5:6": 1
+      },
+      "unk_same_examples": [
+        [
+          35,
+          "I consider that is more convenient to drive a car because you carry on more things in your own car than travelling by car .",
+          "A 23 24|||UNK|||car|||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          89,
+          "Since , we have the option to wait anytime we want to when we travel by car ( which is impossible when travelling by train & Flight ) .",
+          "A 0 1|||UNK|||Since|||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          217,
+          "Because public transport is a cost effective and better resource allocation in mass transport system .",
+          "A 10 15|||UNK|||allocation in mass transport system|||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          497,
+          "If the film does n't arrive on time , it immediately .",
+          "A 11 11|||UNK||||||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          541,
+          "There is n't comparation on watching the changes in the landscape through a window , enjoying the way that you are doing and , the best part , the cheapest way to get away some days and take the routine off some days .",
+          "A 37 41|||UNK|||take the routine off|||REQUIRED|||-NONE-|||0"
+        ]
+      ]
+    },
+    "A.train": {
+      "sentences": 10493,
+      "annotations": 31259,
+      "real_edits": 28185,
+      "sentences_with_real_edit_ann0": 8194,
+      "UNK": 911,
+      "unk_same": 911,
+      "noop": 2163,
+      "sentences_with_noop_ann0": 2163,
+      "empty_corrected_ann0": 2,
+      "tokens": 183684,
+      "mean_sentence_tokens": 17.51,
+      "median_sentence_tokens": 15,
+      "max_sentence_tokens": 220,
+      "distinct_labels": 56,
+      "labels": {
+        "R:OTHER": 3648,
+        "M:PUNCT": 2918,
+        "M:PREP": 510,
+        "R:PREP": 1582,
+        "U:PREP": 426,
+        "R:SPELL": 1193,
+        "UNK": 911,
+        "R:VERB:SVA": 719,
+        "R:NOUN:NUM": 1174,
+        "R:NOUN": 861,
+        "U:DET": 1182,
+        "R:VERB": 1311,
+        "R:MORPH": 510,
+        "noop": 2163,
+        "M:DET": 1292,
+        "M:OTHER": 401,
+        "R:PUNCT": 1069,
+        "R:ORTH": 1881,
+        "M:CONJ": 93,
+        "M:VERB:FORM": 126,
+        "R:VERB:FORM": 896,
+        "R:ADJ": 285,
+        "R:WO": 374,
+        "R:VERB:TENSE": 1423,
+        "M:PRON": 390,
+        "U:PUNCT": 285,
+        "R:PRON": 286,
+        "R:ADV": 200,
+        "U:OTHER": 199,
+        "R:DET": 641,
+        "M:NOUN": 139,
+        "M:ADV": 115,
+        "U:CONTR": 32,
+        "U:NOUN": 133,
+        "U:NOUN:POSS": 31,
+        "U:VERB:FORM": 57,
+        "U:ADJ": 38,
+        "U:VERB": 146,
+        "U:CONJ": 34,
+        "U:PRON": 152,
+        "M:VERB:TENSE": 276,
+        "R:PART": 167,
+        "M:PART": 26,
+        "M:VERB": 270,
+        "U:VERB:TENSE": 165,
+        "U:PART": 27,
+        "M:NOUN:POSS": 70,
+        "R:ADJ:FORM": 73,
+        "R:CONTR": 58,
+        "R:CONJ": 30,
+        "M:ADJ": 60,
+        "U:ADV": 110,
+        "R:NOUN:POSS": 38,
+        "R:VERB:INFL": 16,
+        "R:NOUN:INFL": 41,
+        "M:CONTR": 6
+      },
+      "single_tag_representable": 22347,
+      "not_single_tag_representable": 5838,
+      "edit_span_lengths": {
+        "1:2": 1805,
+        "0:1": 5940,
+        "1:1": 13704,
+        "1:0": 2703,
+        "2:3": 124,
+        "0:4": 10,
+        "2:1": 879,
+        "2:2": 1042,
+        "0:2": 354,
+        "1:3": 460,
+        "8:8": 4,
+        "4:4": 75,
+        "2:0": 157,
+        "10:9": 1,
+        "3:2": 108,
+        "3:1": 106,
+        "3:4": 39,
+        "0:5": 2,
+        "4:1": 18,
+        "1:4": 79,
+        "5:0": 4,
+        "6:6": 29,
+        "3:3": 147,
+        "7:7": 10,
+        "3:0": 43,
+        "4:3": 34,
+        "2:5": 8,
+        "5:5": 41,
+        "4:5": 15,
+        "0:3": 50,
+        "6:5": 9,
+        "6:1": 3,
+        "8:5": 1,
+        "5:2": 7,
+        "5:4": 18,
+        "3:5": 14,
+        "6:7": 7,
+        "8:7": 2,
+        "4:2": 17,
+        "2:4": 31,
+        "1:6": 4,
+        "4:0": 9,
+        "5:6": 6,
+        "5:3": 3,
+        "7:6": 4,
+        "1:5": 8,
+        "5:7": 3,
+        "6:3": 2,
+        "6:0": 3,
+        "9:10": 4,
+        "14:14": 1,
+        "0:6": 1,
+        "10:10": 3,
+        "11:13": 1,
+        "13:12": 1,
+        "5:1": 2,
+        "9:9": 5,
+        "11:11": 1,
+        "8:9": 1,
+        "6:4": 2,
+        "4:6": 3,
+        "2:6": 3,
+        "6:8": 2,
+        "1:7": 1,
+        "7:9": 1,
+        "7:8": 2,
+        "7:5": 2,
+        "12:14": 1,
+        "12:11": 1,
+        "12:13": 1,
+        "11:10": 1,
+        "8:6": 1,
+        "7:3": 1,
+        "1:11": 1
+      },
+      "unk_same_examples": [
+        [
+          16,
+          "Pasteries are very common and most of them offer the special dessert from the city .",
+          "A 0 1|||UNK|||Pasteries|||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          125,
+          "Furthermore , the biggest group of positive feeling students in the present is live with various nationalities .",
+          "A 6 14|||UNK|||positive feeling students in the present is live|||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          135,
+          "It is restrict to argue .",
+          "A 0 6|||UNK|||It is restrict to argue .|||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          144,
+          "In order to give a good image and show the national parenting , our respondents tend to have a great pardon to other nationalities .",
+          "A 17 21|||UNK|||have a great pardon|||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          228,
+          "Also reflects a comparison of Lucy 's family , and characters",
+          "A 1 2|||UNK|||reflects|||REQUIRED|||-NONE-|||0"
+        ]
+      ]
+    },
+    "ABC.train": {
+      "sentences": 34308,
+      "annotations": 74946,
+      "real_edits": 62034,
+      "sentences_with_real_edit_ann0": 22737,
+      "UNK": 1649,
+      "unk_same": 1649,
+      "noop": 11263,
+      "sentences_with_noop_ann0": 11263,
+      "empty_corrected_ann0": 4,
+      "tokens": 628720,
+      "mean_sentence_tokens": 18.33,
+      "median_sentence_tokens": 16.0,
+      "max_sentence_tokens": 220,
+      "distinct_labels": 56,
+      "labels": {
+        "R:OTHER": 6997,
+        "M:PUNCT": 7948,
+        "M:PREP": 1252,
+        "R:PREP": 4043,
+        "U:PREP": 938,
+        "R:SPELL": 2384,
+        "UNK": 1649,
+        "R:VERB:SVA": 1420,
+        "R:NOUN:NUM": 2580,
+        "R:NOUN": 2171,
+        "U:DET": 2695,
+        "R:VERB": 2979,
+        "R:MORPH": 1179,
+        "noop": 11263,
+        "M:DET": 3072,
+        "M:OTHER": 726,
+        "R:PUNCT": 2198,
+        "R:ORTH": 3039,
+        "M:CONJ": 200,
+        "M:VERB:FORM": 203,
+        "R:VERB:FORM": 1919,
+        "R:ADJ": 771,
+        "R:WO": 1041,
+        "R:VERB:TENSE": 2954,
+        "M:PRON": 730,
+        "U:PUNCT": 783,
+        "R:PRON": 648,
+        "R:ADV": 469,
+        "U:OTHER": 404,
+        "R:DET": 1398,
+        "M:NOUN": 312,
+        "M:ADV": 247,
+        "U:CONTR": 66,
+        "U:NOUN": 293,
+        "U:NOUN:POSS": 77,
+        "U:VERB:FORM": 146,
+        "U:ADJ": 96,
+        "U:VERB": 266,
+        "U:CONJ": 60,
+        "U:PRON": 300,
+        "M:VERB:TENSE": 551,
+        "R:PART": 388,
+        "M:PART": 69,
+        "M:VERB": 488,
+        "U:VERB:TENSE": 358,
+        "U:PART": 80,
+        "M:NOUN:POSS": 192,
+        "R:ADJ:FORM": 153,
+        "R:CONTR": 112,
+        "R:CONJ": 64,
+        "M:ADJ": 102,
+        "U:ADV": 245,
+        "R:NOUN:POSS": 111,
+        "R:VERB:INFL": 27,
+        "R:NOUN:INFL": 78,
+        "M:CONTR": 12
+      },
+      "single_tag_representable": 50599,
+      "not_single_tag_representable": 11435,
+      "edit_span_lengths": {
+        "1:2": 3290,
+        "0:1": 14797,
+        "1:1": 29592,
+        "1:0": 6210,
+        "2:3": 255,
+        "0:4": 23,
+        "2:1": 1747,
+        "2:2": 2274,
+        "0:2": 637,
+        "1:3": 782,
+        "8:8": 20,
+        "4:4": 160,
+        "2:0": 321,
+        "10:9": 3,
+        "3:2": 201,
+        "3:1": 243,
+        "3:4": 73,
+        "0:5": 3,
+        "4:1": 40,
+        "1:4": 139,
+        "5:0": 6,
+        "6:6": 56,
+        "3:3": 355,
+        "7:7": 24,
+        "3:0": 76,
+        "4:3": 72,
+        "2:5": 16,
+        "5:5": 100,
+        "4:5": 32,
+        "0:3": 96,
+        "6:5": 19,
+        "6:1": 4,
+        "8:5": 1,
+        "5:2": 12,
+        "5:4": 39,
+        "3:5": 22,
+        "6:7": 15,
+        "8:7": 3,
+        "4:2": 40,
+        "2:4": 63,
+        "1:6": 4,
+        "4:0": 21,
+        "5:6": 10,
+        "5:3": 7,
+        "7:6": 7,
+        "1:5": 16,
+        "5:7": 6,
+        "6:3": 3,
+        "6:0": 3,
+        "9:10": 5,
+        "14:14": 1,
+        "0:6": 1,
+        "10:10": 7,
+        "11:13": 1,
+        "13:12": 1,
+        "5:1": 7,
+        "9:9": 13,
+        "11:11": 2,
+        "8:9": 4,
+        "6:4": 5,
+        "4:6": 4,
+        "2:6": 4,
+        "6:8": 3,
+        "1:7": 1,
+        "7:9": 2,
+        "7:8": 6,
+        "7:5": 3,
+        "12:14": 1,
+        "12:11": 3,
+        "12:13": 1,
+        "11:10": 1,
+        "8:6": 2,
+        "7:3": 1,
+        "1:11": 1,
+        "9:8": 2,
+        "17:17": 1,
+        "3:6": 3,
+        "7:4": 1,
+        "9:7": 1,
+        "9:4": 1,
+        "4:8": 1,
+        "8:0": 1,
+        "10:11": 1,
+        "12:12": 1,
+        "1:8": 1,
+        "11:12": 1,
+        "4:7": 1
+      },
+      "unk_same_examples": [
+        [
+          16,
+          "Pasteries are very common and most of them offer the special dessert from the city .",
+          "A 0 1|||UNK|||Pasteries|||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          125,
+          "Furthermore , the biggest group of positive feeling students in the present is live with various nationalities .",
+          "A 6 14|||UNK|||positive feeling students in the present is live|||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          135,
+          "It is restrict to argue .",
+          "A 0 6|||UNK|||It is restrict to argue .|||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          144,
+          "In order to give a good image and show the national parenting , our respondents tend to have a great pardon to other nationalities .",
+          "A 17 21|||UNK|||have a great pardon|||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          228,
+          "Also reflects a comparison of Lucy 's family , and characters",
+          "A 1 2|||UNK|||reflects|||REQUIRED|||-NONE-|||0"
+        ]
+      ]
+    },
+    "ABCN.dev": {
+      "sentences": 4384,
+      "annotations": 9160,
+      "real_edits": 7461,
+      "sentences_with_real_edit_ann0": 2819,
+      "noop": 1528,
+      "sentences_with_noop_ann0": 1528,
+      "UNK": 171,
+      "unk_same": 171,
+      "empty_corrected_ann0": 2,
+      "tokens": 86973,
+      "mean_sentence_tokens": 19.84,
+      "median_sentence_tokens": 18.0,
+      "max_sentence_tokens": 157,
+      "distinct_labels": 56,
+      "labels": {
+        "M:VERB:FORM": 21,
+        "U:PREP": 106,
+        "M:PUNCT": 1090,
+        "R:PUNCT": 283,
+        "M:VERB": 41,
+        "R:NOUN": 266,
+        "R:ADV": 62,
+        "noop": 1528,
+        "U:DET": 279,
+        "R:VERB": 332,
+        "R:PRON": 64,
+        "U:VERB": 29,
+        "U:PART": 7,
+        "M:ADV": 27,
+        "UNK": 171,
+        "U:NOUN": 36,
+        "R:OTHER": 842,
+        "R:NOUN:NUM": 251,
+        "R:DET": 158,
+        "R:VERB:TENSE": 371,
+        "R:ORTH": 352,
+        "M:DET": 359,
+        "R:PREP": 486,
+        "M:OTHER": 90,
+        "U:VERB:TENSE": 42,
+        "R:PART": 42,
+        "R:VERB:FORM": 203,
+        "R:CONJ": 8,
+        "M:NOUN:POSS": 27,
+        "M:VERB:TENSE": 60,
+        "M:PREP": 148,
+        "R:ADJ:FORM": 16,
+        "R:VERB:SVA": 148,
+        "U:VERB:FORM": 12,
+        "U:PRON": 47,
+        "U:OTHER": 48,
+        "R:SPELL": 387,
+        "U:ADJ": 12,
+        "R:ADJ": 86,
+        "U:CONTR": 9,
+        "U:CONJ": 11,
+        "R:MORPH": 158,
+        "R:NOUN:INFL": 10,
+        "M:ADJ": 15,
+        "U:PUNCT": 105,
+        "M:PRON": 67,
+        "R:CONTR": 19,
+        "R:WO": 95,
+        "M:CONTR": 2,
+        "M:PART": 11,
+        "M:NOUN": 26,
+        "U:ADV": 26,
+        "M:CONJ": 25,
+        "R:VERB:INFL": 5,
+        "R:NOUN:POSS": 29,
+        "U:NOUN:POSS": 10
+      },
+      "single_tag_representable": 6107,
+      "not_single_tag_representable": 1354,
+      "edit_span_lengths": {
+        "0:1": 1847,
+        "1:0": 710,
+        "1:1": 3550,
+        "0:2": 76,
+        "1:2": 416,
+        "2:1": 224,
+        "2:2": 252,
+        "3:2": 19,
+        "1:3": 84,
+        "3:0": 9,
+        "9:10": 1,
+        "3:5": 6,
+        "3:4": 6,
+        "2:3": 29,
+        "4:4": 19,
+        "15:16": 1,
+        "3:1": 31,
+        "2:4": 8,
+        "2:0": 38,
+        "4:3": 4,
+        "4:5": 6,
+        "3:3": 27,
+        "4:2": 6,
+        "0:4": 5,
+        "1:4": 21,
+        "7:4": 1,
+        "5:2": 1,
+        "5:3": 2,
+        "5:5": 8,
+        "4:0": 4,
+        "0:3": 11,
+        "7:7": 5,
+        "9:8": 1,
+        "5:4": 3,
+        "6:6": 4,
+        "4:1": 5,
+        "6:5": 1,
+        "1:5": 3,
+        "5:6": 1,
+        "24:0": 1,
+        "0:5": 2,
+        "6:4": 1,
+        "17:0": 1,
+        "10:9": 1,
+        "10:10": 2,
+        "2:5": 1,
+        "18:16": 1,
+        "5:1": 1,
+        "9:11": 1,
+        "8:8": 1,
+        "11:11": 1,
+        "6:3": 1,
+        "6:0": 1
+      },
+      "unk_same_examples": [
+        [
+          35,
+          "I consider that is more convenient to drive a car because you carry on more things in your own car than travelling by car .",
+          "A 23 24|||UNK|||car|||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          89,
+          "Since , we have the option to wait anytime we want to when we travel by car ( which is impossible when travelling by train & Flight ) .",
+          "A 0 1|||UNK|||Since|||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          217,
+          "Because public transport is a cost effective and better resource allocation in mass transport system .",
+          "A 10 15|||UNK|||allocation in mass transport system|||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          497,
+          "If the film does n't arrive on time , it immediately .",
+          "A 11 11|||UNK||||||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          541,
+          "There is n't comparation on watching the changes in the landscape through a window , enjoying the way that you are doing and , the best part , the cheapest way to get away some days and take the routine off some days .",
+          "A 37 41|||UNK|||take the routine off|||REQUIRED|||-NONE-|||0"
+        ]
+      ]
+    },
+    "B.dev": {
+      "sentences": 1290,
+      "annotations": 2912,
+      "noop": 360,
+      "sentences_with_noop_ann0": 360,
+      "real_edits": 2498,
+      "sentences_with_real_edit_ann0": 922,
+      "UNK": 54,
+      "unk_same": 54,
+      "empty_corrected_ann0": 2,
+      "tokens": 23725,
+      "mean_sentence_tokens": 18.39,
+      "median_sentence_tokens": 16.0,
+      "max_sentence_tokens": 132,
+      "distinct_labels": 54,
+      "labels": {
+        "noop": 360,
+        "M:PREP": 55,
+        "R:OTHER": 260,
+        "U:DET": 102,
+        "R:ORTH": 87,
+        "R:PREP": 180,
+        "R:DET": 56,
+        "U:PUNCT": 30,
+        "R:VERB": 130,
+        "M:OTHER": 39,
+        "M:DET": 138,
+        "R:NOUN:NUM": 82,
+        "R:NOUN": 89,
+        "R:SPELL": 86,
+        "M:PUNCT": 336,
+        "R:ADJ": 36,
+        "UNK": 54,
+        "R:MORPH": 63,
+        "R:VERB:FORM": 81,
+        "M:PRON": 26,
+        "M:NOUN:POSS": 7,
+        "R:VERB:TENSE": 137,
+        "R:PUNCT": 81,
+        "R:VERB:SVA": 59,
+        "M:VERB": 15,
+        "U:PART": 1,
+        "R:CONTR": 9,
+        "U:VERB:TENSE": 13,
+        "R:CONJ": 3,
+        "R:WO": 39,
+        "U:NOUN": 16,
+        "U:VERB": 11,
+        "R:PART": 8,
+        "U:PREP": 37,
+        "U:ADV": 10,
+        "M:ADV": 8,
+        "R:PRON": 21,
+        "R:ADV": 24,
+        "U:ADJ": 2,
+        "M:VERB:FORM": 5,
+        "U:OTHER": 21,
+        "M:NOUN": 7,
+        "U:CONJ": 4,
+        "M:VERB:TENSE": 26,
+        "R:NOUN:POSS": 5,
+        "U:PRON": 17,
+        "M:ADJ": 9,
+        "U:NOUN:POSS": 5,
+        "U:VERB:FORM": 6,
+        "M:CONTR": 1,
+        "M:CONJ": 6,
+        "R:ADJ:FORM": 6,
+        "R:NOUN:INFL": 1,
+        "M:PART": 2
+      },
+      "single_tag_representable": 2028,
+      "not_single_tag_representable": 470,
+      "edit_span_lengths": {
+        "0:1": 616,
+        "1:1": 1169,
+        "1:0": 243,
+        "1:3": 34,
+        "0:3": 6,
+        "1:2": 127,
+        "2:1": 79,
+        "0:2": 30,
+        "2:3": 11,
+        "2:2": 88,
+        "3:2": 6,
+        "3:1": 10,
+        "4:4": 8,
+        "2:0": 18,
+        "3:5": 2,
+        "7:7": 1,
+        "4:1": 2,
+        "2:4": 3,
+        "3:3": 12,
+        "6:6": 3,
+        "1:4": 8,
+        "24:0": 1,
+        "3:4": 1,
+        "4:3": 2,
+        "0:5": 2,
+        "6:4": 1,
+        "17:0": 1,
+        "10:9": 1,
+        "10:10": 1,
+        "3:0": 3,
+        "2:5": 1,
+        "5:4": 1,
+        "1:5": 2,
+        "18:16": 1,
+        "5:5": 1,
+        "5:1": 1,
+        "4:0": 1,
+        "4:2": 1
+      },
+      "unk_same_examples": [
+        [
+          50,
+          "It 's a dual effect !",
+          "A 3 5|||UNK|||dual effect|||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          482,
+          "I am also able to lead the operations of the project responsibly and through a team work to achieve the objective and to continue with the prestige that your company has .",
+          "A 23 25|||UNK|||continue with|||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          502,
+          "Without further ado , I remain yours .",
+          "A 0 3|||UNK|||Without further ado|||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          644,
+          "With the purpose to actract more peole to join in the club , besises its good points , I will highly recommend that they should arrange the time suitably and avoi they hold the acivities to avoid the problems",
+          "A 31 33|||UNK|||they hold|||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          867,
+          "First , I would like to stand out the outstanding classmates there were in class .",
+          "A 6 8|||UNK|||stand out|||REQUIRED|||-NONE-|||0"
+        ]
+      ]
+    },
+    "B.train": {
+      "sentences": 13032,
+      "annotations": 28205,
+      "real_edits": 23862,
+      "sentences_with_real_edit_ann0": 9138,
+      "noop": 3789,
+      "sentences_with_noop_ann0": 3789,
+      "UNK": 554,
+      "unk_same": 554,
+      "empty_corrected_ann0": 1,
+      "tokens": 238112,
+      "mean_sentence_tokens": 18.27,
+      "median_sentence_tokens": 16.0,
+      "max_sentence_tokens": 156,
+      "distinct_labels": 56,
+      "labels": {
+        "U:DET": 1105,
+        "R:PREP": 1661,
+        "R:NOUN": 929,
+        "M:DET": 1246,
+        "M:PREP": 534,
+        "R:OTHER": 2439,
+        "U:PRON": 108,
+        "R:VERB:TENSE": 1108,
+        "R:PRON": 268,
+        "M:VERB:TENSE": 206,
+        "noop": 3789,
+        "R:ADJ": 342,
+        "U:ADV": 99,
+        "M:PUNCT": 3199,
+        "R:NOUN:NUM": 1047,
+        "R:VERB:SVA": 527,
+        "UNK": 554,
+        "R:VERB:FORM": 736,
+        "U:OTHER": 154,
+        "U:PREP": 371,
+        "R:MORPH": 467,
+        "R:DET": 536,
+        "R:ORTH": 892,
+        "R:SPELL": 876,
+        "U:CONJ": 21,
+        "R:WO": 459,
+        "R:VERB": 1168,
+        "U:PUNCT": 359,
+        "M:OTHER": 266,
+        "U:VERB:TENSE": 121,
+        "R:PUNCT": 797,
+        "R:ADV": 194,
+        "R:PART": 148,
+        "U:ADJ": 40,
+        "M:PART": 18,
+        "M:NOUN": 120,
+        "M:VERB": 171,
+        "U:NOUN": 114,
+        "U:CONTR": 28,
+        "M:ADV": 95,
+        "R:ADJ:FORM": 62,
+        "M:PRON": 235,
+        "U:VERB:FORM": 63,
+        "M:NOUN:POSS": 70,
+        "U:VERB": 98,
+        "R:NOUN:POSS": 39,
+        "U:NOUN:POSS": 30,
+        "M:CONJ": 80,
+        "R:NOUN:INFL": 28,
+        "M:ADJ": 25,
+        "R:CONTR": 37,
+        "R:CONJ": 21,
+        "M:VERB:FORM": 64,
+        "M:CONTR": 3,
+        "U:PART": 32,
+        "R:VERB:INFL": 6
+      },
+      "single_tag_representable": 19798,
+      "not_single_tag_representable": 4064,
+      "edit_span_lengths": {
+        "1:0": 2528,
+        "1:1": 11375,
+        "0:1": 5895,
+        "2:3": 104,
+        "2:1": 614,
+        "2:2": 844,
+        "3:2": 73,
+        "2:0": 125,
+        "1:2": 1095,
+        "3:1": 99,
+        "3:3": 146,
+        "0:2": 226,
+        "9:8": 2,
+        "1:3": 235,
+        "5:0": 2,
+        "4:5": 11,
+        "4:3": 32,
+        "5:2": 4,
+        "4:4": 57,
+        "2:4": 23,
+        "4:1": 17,
+        "5:5": 39,
+        "4:2": 19,
+        "3:0": 27,
+        "7:5": 1,
+        "4:0": 6,
+        "7:8": 4,
+        "2:5": 5,
+        "3:4": 23,
+        "6:6": 21,
+        "1:4": 45,
+        "0:3": 37,
+        "6:4": 3,
+        "5:7": 2,
+        "9:9": 7,
+        "5:4": 16,
+        "10:10": 3,
+        "12:11": 2,
+        "3:5": 4,
+        "7:7": 8,
+        "0:4": 12,
+        "5:6": 4,
+        "8:8": 15,
+        "10:9": 2,
+        "6:5": 8,
+        "6:1": 1,
+        "5:1": 5,
+        "6:7": 7,
+        "17:17": 1,
+        "8:9": 3,
+        "5:3": 4,
+        "1:5": 6,
+        "3:6": 2,
+        "6:8": 1,
+        "9:10": 1,
+        "11:11": 1,
+        "6:3": 1,
+        "7:6": 1,
+        "7:4": 1,
+        "9:7": 1,
+        "2:6": 1,
+        "4:6": 1,
+        "8:7": 1,
+        "0:5": 1,
+        "9:4": 1,
+        "4:8": 1
+      },
+      "unk_same_examples": [
+        [
+          58,
+          "Otherwise it is a sport where you do not have contact with your friends what helps not to make injuries .",
+          "A 14 20|||UNK|||what helps not to make injuries|||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          207,
+          "The concert was just flubbergasted .",
+          "A 4 5|||UNK|||flubbergasted|||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          297,
+          "I would agree with working at minimum salary or working in practice .",
+          "A 9 12|||UNK|||working in practice|||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          310,
+          "My degree is adapted to the European Higher Education and it 's valid in the whole EU .",
+          "A 3 4|||UNK|||adapted|||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          809,
+          "It depends on the capacity of children to learn more fast than the old adults .",
+          "A 1 3|||UNK|||depends on|||REQUIRED|||-NONE-|||0"
+        ]
+      ]
+    },
+    "C.dev": {
+      "sentences": 1069,
+      "annotations": 1594,
+      "noop": 494,
+      "sentences_with_noop_ann0": 494,
+      "real_edits": 1086,
+      "sentences_with_real_edit_ann0": 571,
+      "UNK": 14,
+      "unk_same": 14,
+      "tokens": 21440,
+      "mean_sentence_tokens": 20.06,
+      "median_sentence_tokens": 18,
+      "max_sentence_tokens": 137,
+      "distinct_labels": 51,
+      "labels": {
+        "noop": 494,
+        "R:VERB:TENSE": 31,
+        "M:PREP": 26,
+        "M:DET": 70,
+        "R:PREP": 98,
+        "R:ORTH": 22,
+        "R:NOUN": 57,
+        "R:OTHER": 109,
+        "R:VERB:SVA": 25,
+        "M:PUNCT": 175,
+        "R:VERB": 57,
+        "R:VERB:FORM": 28,
+        "R:ADJ": 17,
+        "U:PREP": 15,
+        "R:WO": 21,
+        "M:PRON": 8,
+        "U:DET": 45,
+        "R:PUNCT": 28,
+        "R:ADV": 11,
+        "R:DET": 30,
+        "U:PUNCT": 13,
+        "M:VERB:TENSE": 4,
+        "R:MORPH": 25,
+        "U:PART": 3,
+        "R:SPELL": 35,
+        "R:PRON": 9,
+        "U:NOUN:POSS": 5,
+        "U:VERB:TENSE": 8,
+        "UNK": 14,
+        "M:VERB:FORM": 7,
+        "R:NOUN:NUM": 24,
+        "M:OTHER": 8,
+        "M:NOUN:POSS": 6,
+        "M:VERB": 6,
+        "R:PART": 6,
+        "M:ADV": 4,
+        "U:VERB": 4,
+        "U:ADJ": 2,
+        "R:ADJ:FORM": 2,
+        "R:NOUN:POSS": 3,
+        "U:NOUN": 5,
+        "U:CONTR": 1,
+        "U:CONJ": 1,
+        "U:OTHER": 7,
+        "M:CONJ": 4,
+        "U:ADV": 5,
+        "M:NOUN": 3,
+        "R:NOUN:INFL": 4,
+        "M:ADJ": 2,
+        "M:PART": 2,
+        "U:PRON": 5
+      },
+      "single_tag_representable": 924,
+      "not_single_tag_representable": 162,
+      "edit_span_lengths": {
+        "2:1": 28,
+        "0:1": 310,
+        "1:1": 503,
+        "4:3": 1,
+        "1:2": 44,
+        "1:0": 111,
+        "2:2": 34,
+        "9:11": 1,
+        "8:8": 1,
+        "10:10": 1,
+        "0:2": 7,
+        "1:3": 7,
+        "4:5": 3,
+        "3:3": 4,
+        "4:2": 2,
+        "4:4": 4,
+        "7:7": 3,
+        "3:4": 2,
+        "3:1": 3,
+        "5:5": 2,
+        "2:4": 2,
+        "2:0": 3,
+        "11:11": 1,
+        "0:3": 1,
+        "1:4": 3,
+        "5:4": 1,
+        "3:0": 1,
+        "3:2": 1,
+        "6:3": 1,
+        "4:1": 1
+      },
+      "unk_same_examples": [
+        [
+          328,
+          "The big problem in my class are the majority of my classmates : they are hopeful at school and they waste time doing nothing at school and I think even at home .",
+          "A 15 16|||UNK|||hopeful|||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          458,
+          "Because Vic was almost with a foot in the USA , we spent all day together .",
+          "A 3 8|||UNK|||almost with a foot in|||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          627,
+          "Pip uses a rich vocabulary , using a lot of mental verbs and abstract concepts that are usually inspired by concrete things .",
+          "A 10 11|||UNK|||mental|||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          630,
+          "The marsh pointed on the first chapter is good example .",
+          "A 2 3|||UNK|||pointed|||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          686,
+          "I would like to read a story without tale , just a regular man who died while he was learning to live .",
+          "A 8 9|||UNK|||tale|||REQUIRED|||-NONE-|||0"
+        ]
+      ]
+    },
+    "C.train": {
+      "sentences": 10783,
+      "annotations": 15482,
+      "real_edits": 9987,
+      "sentences_with_real_edit_ann0": 5405,
+      "noop": 5311,
+      "sentences_with_noop_ann0": 5311,
+      "UNK": 184,
+      "unk_same": 184,
+      "empty_corrected_ann0": 1,
+      "tokens": 206924,
+      "mean_sentence_tokens": 19.19,
+      "median_sentence_tokens": 17,
+      "max_sentence_tokens": 142,
+      "distinct_labels": 56,
+      "labels": {
+        "R:PREP": 800,
+        "M:PUNCT": 1831,
+        "R:NOUN:NUM": 359,
+        "R:SPELL": 315,
+        "R:WO": 208,
+        "R:NOUN": 381,
+        "R:PUNCT": 332,
+        "noop": 5311,
+        "U:PUNCT": 139,
+        "U:DET": 408,
+        "R:OTHER": 910,
+        "R:VERB:TENSE": 423,
+        "M:PREP": 208,
+        "R:MORPH": 202,
+        "R:VERB": 500,
+        "R:VERB:FORM": 287,
+        "M:PRON": 105,
+        "R:PART": 73,
+        "R:PRON": 94,
+        "R:DET": 221,
+        "R:CONJ": 13,
+        "R:VERB:SVA": 174,
+        "M:DET": 534,
+        "R:ORTH": 266,
+        "U:PREP": 141,
+        "R:ADJ": 144,
+        "M:PART": 25,
+        "R:CONTR": 17,
+        "M:NOUN:POSS": 52,
+        "U:PART": 21,
+        "U:VERB:TENSE": 72,
+        "M:VERB": 47,
+        "UNK": 184,
+        "U:OTHER": 51,
+        "R:ADV": 75,
+        "M:ADV": 37,
+        "M:VERB:TENSE": 69,
+        "U:ADV": 36,
+        "M:NOUN": 53,
+        "R:NOUN:POSS": 34,
+        "U:PRON": 40,
+        "U:NOUN": 46,
+        "U:NOUN:POSS": 16,
+        "R:ADJ:FORM": 18,
+        "R:NOUN:INFL": 9,
+        "M:OTHER": 59,
+        "U:CONTR": 6,
+        "M:ADJ": 17,
+        "M:CONJ": 27,
+        "M:VERB:FORM": 13,
+        "U:ADJ": 18,
+        "U:VERB:FORM": 26,
+        "R:VERB:INFL": 5,
+        "U:VERB": 22,
+        "U:CONJ": 5,
+        "M:CONTR": 3
+      },
+      "single_tag_representable": 8454,
+      "not_single_tag_representable": 1533,
+      "edit_span_lengths": {
+        "1:1": 4513,
+        "0:1": 2962,
+        "2:2": 388,
+        "5:5": 20,
+        "1:0": 979,
+        "1:3": 87,
+        "1:2": 390,
+        "2:1": 254,
+        "3:4": 11,
+        "3:3": 62,
+        "2:0": 39,
+        "3:1": 38,
+        "2:3": 27,
+        "4:4": 28,
+        "5:2": 1,
+        "4:5": 6,
+        "3:5": 4,
+        "0:2": 57,
+        "2:5": 3,
+        "4:0": 6,
+        "4:3": 6,
+        "3:0": 6,
+        "3:2": 20,
+        "6:6": 6,
+        "1:4": 15,
+        "0:3": 9,
+        "8:0": 1,
+        "7:7": 6,
+        "6:5": 2,
+        "8:6": 1,
+        "8:8": 1,
+        "7:6": 2,
+        "4:1": 5,
+        "10:11": 1,
+        "0:4": 1,
+        "2:4": 9,
+        "12:12": 1,
+        "6:7": 1,
+        "5:4": 5,
+        "4:2": 4,
+        "3:6": 1,
+        "1:8": 1,
+        "1:5": 2,
+        "11:12": 1,
+        "7:9": 1,
+        "10:10": 1,
+        "4:7": 1,
+        "5:7": 1,
+        "9:9": 1
+      },
+      "unk_same_examples": [
+        [
+          376,
+          "No freckles as her skin is perfect at every inch .",
+          "A 7 10|||UNK|||at every inch|||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          388,
+          "That 's why Mary is constantly surrounded with a bunch of fellas meanwhile Tom is the only one to follow Alison and have her back .",
+          "A 22 25|||UNK|||have her back|||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          671,
+          "When I was in secondary school , and my friends were dreaming of be Doctors or Dentists , I decided that I will be an electrical engineer or mechanical engineer , so I entered the scientific branch .",
+          "A 36 37|||UNK|||branch|||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          857,
+          "In addition to this there is a significant lack of evening entertainments in the city such as theatres , cinemas and night - clubs .",
+          "A 0 4|||UNK|||In addition to this|||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          1123,
+          "Snugly Micheal heard steps coming towards to him .",
+          "A 0 1|||UNK|||Snugly|||REQUIRED|||-NONE-|||0"
+        ]
+      ]
+    },
+    "N.dev": {
+      "sentences": 988,
+      "annotations": 1422,
+      "real_edits": 929,
+      "sentences_with_real_edit_ann0": 507,
+      "noop": 472,
+      "sentences_with_noop_ann0": 472,
+      "UNK": 21,
+      "unk_same": 21,
+      "tokens": 23117,
+      "mean_sentence_tokens": 23.4,
+      "median_sentence_tokens": 21.0,
+      "max_sentence_tokens": 99,
+      "distinct_labels": 46,
+      "labels": {
+        "M:PUNCT": 256,
+        "R:PREP": 44,
+        "R:OTHER": 90,
+        "R:PUNCT": 69,
+        "R:DET": 4,
+        "R:CONTR": 6,
+        "noop": 472,
+        "M:CONJ": 5,
+        "R:SPELL": 118,
+        "R:VERB:FORM": 10,
+        "R:MORPH": 25,
+        "M:NOUN:POSS": 4,
+        "R:VERB:SVA": 3,
+        "M:DET": 18,
+        "R:NOUN:POSS": 19,
+        "U:PREP": 6,
+        "R:ORTH": 62,
+        "R:VERB:TENSE": 9,
+        "R:ADJ": 11,
+        "R:ADV": 5,
+        "R:PART": 1,
+        "R:VERB": 11,
+        "U:PUNCT": 29,
+        "U:DET": 16,
+        "R:NOUN:NUM": 16,
+        "UNK": 21,
+        "M:OTHER": 5,
+        "M:PREP": 15,
+        "U:PART": 1,
+        "U:VERB": 3,
+        "R:VERB:INFL": 3,
+        "R:NOUN:INFL": 4,
+        "R:NOUN": 28,
+        "R:PRON": 5,
+        "M:PART": 1,
+        "M:VERB:TENSE": 2,
+        "M:PRON": 2,
+        "U:OTHER": 4,
+        "U:VERB:TENSE": 4,
+        "U:NOUN": 1,
+        "R:WO": 4,
+        "U:ADV": 3,
+        "M:NOUN": 3,
+        "U:CONJ": 1,
+        "M:ADV": 1,
+        "M:VERB": 2
+      },
+      "single_tag_representable": 768,
+      "not_single_tag_representable": 161,
+      "edit_span_lengths": {
+        "0:1": 300,
+        "1:1": 406,
+        "1:3": 8,
+        "2:2": 29,
+        "1:2": 70,
+        "1:0": 62,
+        "2:3": 6,
+        "2:1": 20,
+        "1:4": 1,
+        "0:2": 6,
+        "3:3": 2,
+        "2:0": 3,
+        "3:1": 11,
+        "4:4": 1,
+        "4:0": 1,
+        "5:5": 1,
+        "6:0": 1,
+        "3:4": 1
+      },
+      "unk_same_examples": [
+        [
+          661,
+          "The inability to cope with the ammount of traffic by the road system obviously increases the risk of drives having an accident and the drivers have to be constantly alert as they are nearly always in capacity traffic .",
+          "A 36 37|||UNK|||capacity|||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          684,
+          "Then people would be more likely to catch the train as they would not have to look forwards to a long walk , wait for a bos or an expensive taxi ride .",
+          "A 16 19|||UNK|||look forwards to|||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          752,
+          "If every time we use our cars to travel any distance we find ourselfs in a 10 mile tail - back why do we still insist that that we travel in such ameander .",
+          "A 33 33|||UNK||||||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          780,
+          "The governments answer to the considerably growing amount of traffic on our roads it just to back move , they are not even attempting to treat the cause , thent more and more people are now driving .",
+          "A 5 6|||UNK|||considerably|||REQUIRED|||-NONE-|||0"
+        ],
+        [
+          782,
+          "The governments answer to the considerably growing amount of traffic on our roads it just to back move , they are not even attempting to treat the cause , thent more and more people are now driving .",
+          "A 16 18|||UNK|||back move|||REQUIRED|||-NONE-|||0"
+        ]
+      ]
+    }
+  },
+  "leakage": {
+    "train_dev_unique_source_overlap": 67,
+    "train_dev_overlap_examples": [
+      "2 .",
+      "and you ?",
+      "anna knew that it was going to be a very special day for her .",
+      "best regards ,",
+      "best regards .",
+      "best wishes",
+      "best wishes ,",
+      "best wishes .",
+      "bianca",
+      "come here .",
+      "dear camp director ,",
+      "dear group leader ,",
+      "dear jo ,",
+      "dear mrs kate ashby ,",
+      "dear paul !",
+      "dear paul ,",
+      "dear sir ,",
+      "dear sir / madam ,",
+      "dear sir or madam",
+      "dear sir or madam ,"
+    ],
+    "train_internal_duplicate_groups": 261,
+    "train_internal_duplicate_extra_occurrences": 915,
+    "train_duplicate_groups_different_edit_sets": 44,
+    "train_internal_duplicate_examples": [
+      [
+        "yours faithfully ,",
+        53
+      ],
+      [
+        "michael closed the door and knew at that moment he had made a mistake .",
+        47
+      ],
+      [
+        "dear sir or madam ,",
+        31
+      ],
+      [
+        "introduction",
+        29
+      ],
+      [
+        "yours sincerely ,",
+        29
+      ],
+      [
+        "dear sir / madam ,",
+        28
+      ],
+      [
+        "dear sir ,",
+        25
+      ],
+      [
+        "peter looked at his watch and knew that he had to do something immediately .",
+        23
+      ],
+      [
+        "how are you ?",
+        22
+      ],
+      [
+        "dear jo ,",
+        20
+      ],
+      [
+        "i look forward to hearing from you .",
+        20
+      ],
+      [
+        "yours sincerely",
+        18
+      ],
+      [
+        "sincerely ,",
+        17
+      ],
+      [
+        "dear paul ,",
+        17
+      ],
+      [
+        "conclusion",
+        16
+      ],
+      [
+        "best wishes ,",
+        15
+      ],
+      [
+        "yours faithfully",
+        14
+      ],
+      [
+        "love ,",
+        14
+      ],
+      [
+        "kind regards ,",
+        12
+      ],
+      [
+        "anna knew that it was going to be a very special day for her .",
+        12
+      ]
+    ],
+    "test_sentences": 4477,
+    "test_train_unique_source_overlap": 65,
+    "test_dev_unique_source_overlap": 24,
+    "test_train_examples": [
+      ".",
+      "2 .",
+      "5 .",
+      "about me",
+      "all about me",
+      "anna knew that it was going to be a very special day for her .",
+      "best regards",
+      "best regards ,",
+      "best wishes",
+      "change is always good ."
+    ],
+    "test_dev_examples": [
+      "2 .",
+      "anna knew that it was going to be a very special day for her .",
+      "best regards ,",
+      "best wishes",
+      "dear jo ,",
+      "dear paul ,",
+      "dear sir ,",
+      "dear sir / madam ,",
+      "dear sir or madam ,",
+      "essay"
+    ],
+    "train_dev_user_overlap": 100
+  },
+  "json_errors": [
+    [
+      "A.dev",
+      36,
+      "missing_userid"
+    ],
+    [
+      "A.dev",
+      90,
+      "missing_userid"
+    ],
+    [
+      "A.train",
+      80,
+      "missing_userid"
+    ],
+    [
+      "A.train",
+      138,
+      "missing_userid"
+    ],
+    [
+      "A.train",
+      147,
+      "missing_userid"
+    ],
+    [
+      "A.train",
+      148,
+      "missing_userid"
+    ],
+    [
+      "A.train",
+      161,
+      "missing_userid"
+    ],
+    [
+      "A.train",
+      255,
+      "missing_userid"
+    ],
+    [
+      "A.train",
+      276,
+      "missing_userid"
+    ],
+    [
+      "A.train",
+      280,
+      "missing_userid"
+    ],
+    [
+      "A.train",
+      296,
+      "missing_userid"
+    ],
+    [
+      "A.train",
+      320,
+      "missing_userid"
+    ],
+    [
+      "A.train",
+      345,
+      "missing_userid"
+    ],
+    [
+      "A.train",
+      360,
+      "missing_userid"
+    ],
+    [
+      "A.train",
+      371,
+      "missing_userid"
+    ],
+    [
+      "A.train",
+      374,
+      "missing_userid"
+    ],
+    [
+      "A.train",
+      375,
+      "missing_userid"
+    ],
+    [
+      "A.train",
+      376,
+      "missing_userid"
+    ],
+    [
+      "A.train",
+      481,
+      "missing_userid"
+    ],
+    [
+      "A.train",
+      487,
+      "missing_userid"
+    ],
+    [
+      "A.train",
+      568,
+      "missing_userid"
+    ],
+    [
+      "A.train",
+      743,
+      "missing_userid"
+    ],
+    [
+      "A.train",
+      757,
+      "missing_userid"
+    ],
+    [
+      "A.train",
+      773,
+      "missing_userid"
+    ],
+    [
+      "A.train",
+      814,
+      "missing_userid"
+    ],
+    [
+      "A.train",
+      819,
+      "missing_userid"
+    ],
+    [
+      "A.train",
+      921,
+      "missing_userid"
+    ],
+    [
+      "A.train",
+      998,
+      "missing_userid"
+    ],
+    [
+      "A.train",
+      1034,
+      "missing_userid"
+    ],
+    [
+      "A.train",
+      1096,
+      "missing_userid"
+    ],
+    [
+      "A.train",
+      1124,
+      "missing_userid"
+    ],
+    [
+      "A.train",
+      1142,
+      "missing_userid"
+    ],
+    [
+      "A.train",
+      1160,
+      "missing_userid"
+    ],
+    [
+      "A.train",
+      1291,
+      "missing_userid"
+    ],
+    [
+      "B.dev",
+      13,
+      "missing_userid"
+    ],
+    [
+      "B.train",
+      121,
+      "missing_userid"
+    ],
+    [
+      "B.train",
+      359,
+      "missing_userid"
+    ],
+    [
+      "B.train",
+      439,
+      "missing_userid"
+    ],
+    [
+      "B.train",
+      457,
+      "missing_userid"
+    ],
+    [
+      "B.train",
+      627,
+      "missing_userid"
+    ],
+    [
+      "B.train",
+      640,
+      "missing_userid"
+    ],
+    [
+      "B.train",
+      718,
+      "missing_userid"
+    ],
+    [
+      "B.train",
+      861,
+      "missing_userid"
+    ],
+    [
+      "B.train",
+      862,
+      "missing_userid"
+    ],
+    [
+      "B.train",
+      915,
+      "missing_userid"
+    ],
+    [
+      "B.train",
+      931,
+      "missing_userid"
+    ],
+    [
+      "B.train",
+      938,
+      "missing_userid"
+    ],
+    [
+      "C.train",
+      119,
+      "missing_userid"
+    ],
+    [
+      "C.train",
+      217,
+      "missing_userid"
+    ],
+    [
+      "C.train",
+      238,
+      "missing_userid"
+    ],
+    [
+      "C.train",
+      449,
+      "missing_userid"
+    ],
+    [
+      "C.train",
+      506,
+      "missing_userid"
+    ],
+    [
+      "C.train",
+      586,
+      "missing_userid"
+    ]
+  ],
+  "json_error_count": 53,
+  "duplicate_ids_across_files": {},
+  "offset_examples": [
+    [
+      "A.dev",
+      1,
+      14,
+      14,
+      "",
+      " to"
+    ],
+    [
+      "A.dev",
+      1,
+      21,
+      24,
+      " at",
+      ""
+    ],
+    [
+      "A.dev",
+      1,
+      150,
+      150,
+      "",
+      ","
+    ],
+    [
+      "A.dev",
+      1,
+      228,
+      229,
+      ".",
+      ""
+    ],
+    [
+      "A.dev",
+      1,
+      280,
+      280,
+      "",
+      ","
+    ],
+    [
+      "A.dev",
+      1,
+      304,
+      304,
+      "",
+      " like to"
+    ],
+    [
+      "A.dev",
+      1,
+      328,
+      334,
+      "office",
+      "clinic"
+    ],
+    [
+      "A.dev",
+      1,
+      466,
+      472,
+      "easier",
+      "more easily"
+    ],
+    [
+      "A.dev",
+      2,
+      13,
+      16,
+      "the",
+      ""
+    ],
+    [
+      "A.dev",
+      2,
+      46,
+      48,
+      "be",
+      "exist"
+    ],
+    [
+      "A.dev",
+      2,
+      64,
+      72,
+      "The rich",
+      "Rich"
+    ],
+    [
+      "A.dev",
+      2,
+      94,
+      94,
+      "",
+      ","
+    ],
+    [
+      "A.dev",
+      2,
+      99,
+      102,
+      "the",
+      ""
+    ],
+    [
+      "A.dev",
+      2,
+      160,
+      164,
+      "that",
+      "it"
+    ],
+    [
+      "A.dev",
+      2,
+      165,
+      167,
+      "is",
+      ""
+    ],
+    [
+      "A.dev",
+      2,
+      198,
+      198,
+      "",
+      ","
+    ],
+    [
+      "A.dev",
+      2,
+      217,
+      219,
+      "on",
+      ""
+    ],
+    [
+      "A.dev",
+      2,
+      253,
+      253,
+      "",
+      "when"
+    ],
+    [
+      "A.dev",
+      2,
+      267,
+      270,
+      "car",
+      null
+    ],
+    [
+      "A.dev",
+      2,
+      322,
+      324,
+      "to",
+      ""
+    ],
+    [
+      "A.dev",
+      2,
+      329,
+      338,
+      "something",
+      ""
+    ],
+    [
+      "A.dev",
+      2,
+      357,
+      363,
+      "change",
+      "exchange"
+    ],
+    [
+      "A.dev",
+      2,
+      364,
+      368,
+      "your",
+      ""
+    ],
+    [
+      "A.dev",
+      2,
+      379,
+      385,
+      "number",
+      "numbers"
+    ],
+    [
+      "A.dev",
+      2,
+      404,
+      404,
+      "",
+      ","
+    ]
+  ],
+  "m2_errors": [],
+  "m2_error_count": 0,
+  "long_edit_count_capped": 44,
+  "tag_coverage": {
+    "1000": {
+      "ABC.train": {
+        "covered": 42055,
+        "edits": 62034,
+        "percent": 67.79,
+        "vocab_actual": 1000
+      },
+      "ABCN.dev": {
+        "covered": 4882,
+        "edits": 7461,
+        "percent": 65.43,
+        "vocab_actual": 1000
+      }
+    },
+    "5000": {
+      "ABC.train": {
+        "covered": 49462,
+        "edits": 62034,
+        "percent": 79.73,
+        "vocab_actual": 5000
+      },
+      "ABCN.dev": {
+        "covered": 5515,
+        "edits": 7461,
+        "percent": 73.92,
+        "vocab_actual": 5000
+      }
+    },
+    "10000": {
+      "ABC.train": {
+        "covered": 50599,
+        "edits": 62034,
+        "percent": 81.57,
+        "vocab_actual": 6137
+      },
+      "ABCN.dev": {
+        "covered": 5608,
+        "edits": 7461,
+        "percent": 75.16,
+        "vocab_actual": 6137
+      }
+    }
+  }
+}
