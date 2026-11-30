@@ -24,6 +24,7 @@ sentence-transformers>=2.7
 # --- Tiện ích ---
 pandas>=2.0
 tqdm>=4.66
+pytest>=8.0
 
 # --- torch: KHÔNG ghim ở đây ---
 # Colab/Kaggle đã cài sẵn torch có CUDA; ghim ở đây sẽ tải lại khoảng 2 GB và dễ hỏng CUDA.
