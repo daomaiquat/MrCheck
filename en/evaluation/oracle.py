@@ -127,9 +127,31 @@ def candidate_counts(rows: List[dict], pools: List[List[dict]], ref_sents, annot
                 hyp = set()                      # câu gốc: chắc chắn 0 edit
             else:
                 cor = annotator.parse(c["candidate_text"], tokenise=True)
-                hyp = {(e.o_start, e.o_end, e.c_str) for e in annotator.annotate(orig, cor)}
+                # Giống hệt những gì errant_compare thấy: correction = token nối bằng dấu cách
+                # (e.c_str giữ khoảng trắng gốc, vd "goes," thay vì "goes ,"), bỏ edit UNK.
+                hyp = {(e.o_start, e.o_end, " ".join(t.text for t in e.c_toks))
+                       for e in annotator.annotate(orig, cor) if e.type not in SKIP_TYPES}
             cnts.append((len(hyp & ref), len(hyp - ref), len(ref - hyp)))
         out.append(cnts)
+    return out
+
+
+def save_counts(path: Path, rows, pools, counts) -> None:
+    """Lưu TP/FP/FN từng ứng viên -> tune_selection.py dò tham số không cần chạy lại ERRANT."""
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8") as fh:
+        for r, pool, cnts in zip(rows, pools, counts):
+            for c, (tp, fp, fn) in zip(pool, cnts):
+                fh.write(json.dumps({"sent_id": r["sent_id"], "candidate_text": c["candidate_text"],
+                                     "gen_source": c["gen_source"], "tp": tp, "fp": fp, "fn": fn},
+                                    ensure_ascii=False) + "\n")
+
+
+def load_counts(path: Path) -> Dict[Tuple[str, str], Counts]:
+    out = {}
+    with Path(path).open(encoding="utf-8") as fh:
+        for d in map(json.loads, fh):
+            out[(d["sent_id"], d["candidate_text"])] = (d["tp"], d["fp"], d["fn"])
     return out
 
 
@@ -162,6 +184,7 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
 
     rows, pools, ref = load(args.cands, args.split)
     counts = candidate_counts(rows, pools, ref)
+    save_counts(EVAL_DIR / f"{args.name}.{args.split}.counts.jsonl", rows, pools, counts)
     top1 = [top1_index(p) for p in pools]
     oracle = choose_oracle(counts, pools)
     K = max((c["beam_rank"] or 0) for p in pools for c in p) + 1
@@ -196,6 +219,7 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
         print(f"  {labels[k]:<30} {v['sentences']:>5} câu   F0.5 {v['F0.5_if_only_this_fixed']:.4f}"
               f"  (+{v['gain']:.4f})   ΔTP {v['dTP']:+d}  ΔFP {v['dFP']:+d}")
     print(f"\nChi tiết: runs/en/eval/{args.name}.{args.split}.analysis.json")
+    print(f"TP/FP/FN từng ứng viên: runs/en/eval/{args.name}.{args.split}.counts.jsonl")
 
 
 if __name__ == "__main__":
