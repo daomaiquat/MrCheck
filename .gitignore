@@ -1,5 +1,16 @@
-# Dataset W&I+LOCNESS: chi dung cho hoc tap/nghien cuu phi thuong mai, xem license trong data_english_tham khao/wi+locness/
+# Dataset W&I+LOCNESS: chỉ dùng học tập/nghiên cứu phi thương mại, LOCNESS cấm phân phối cho bên thứ ba.
+# Không commit dữ liệu gốc; mỗi máy tự đặt vào data_en/wi+locness/ theo data_en/DATA_GUIDE.md.
+data_en/wi+locness/
+
+# Kết quả chạy, checkpoint, mô hình
+runs/
+*.ckpt
+*.safetensors
+*.bin
+
+# Python
 __pycache__/
 *.py[cod]
 .env
 .venv/
+.ipynb_checkpoints/

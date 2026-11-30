@@ -1,0 +1,31 @@
+# Nhánh tiếng Anh (plan Phần III). Python 3.10–3.12 (khuyên dùng 3.11).
+# Cài:   pip install -r requirements-en.txt
+# Kiểm:  python scripts/check_env_en.py
+#
+# Nếu máy/Colab là Python 3.13+: đổi sang spacy 3.8.x (chọn bản không bị "yanked") + en_core_web_sm-3.8.0, sửa EXPECTED_SPACY trong check_env_en.py, ghi lại vào manifest.
+#
+# Quy tắc ghim phiên bản (plan I.3, I.8):
+# - Phần ĐÁNH GIÁ (errant + spacy + model spaCy) ghim cứng, vì đổi phiên bản có thể đổi điểm F0.5.
+#   ERRANT 3.0.0 được tác giả kiểm thử với spaCy 3.2–3.7, nên dùng 3.7.5 (không lên 3.8).
+# - Phần MÔ HÌNH dùng khoảng phiên bản. Khi chạy ổn lần đầu, chốt bằng:
+#       pip freeze > requirements-en.lock.txt
+#   rồi commit file lock và ghi đường dẫn của nó vào manifest.json.
+
+# --- Đánh giá (ghim cứng) ---
+errant==3.0.0
+spacy==3.7.5
+en_core_web_sm @ https://github.com/explosion/spacy-models/releases/download/en_core_web_sm-3.7.1/en_core_web_sm-3.7.1-py3-none-any.whl
+
+# --- Mô hình (để pip tự chọn bản tương thích, rồi chốt bằng file lock) ---
+transformers>=4.40
+sentencepiece>=0.1.99
+sentence-transformers>=2.7
+
+# --- Tiện ích ---
+pandas>=2.0
+tqdm>=4.66
+
+# --- torch: KHÔNG ghim ở đây ---
+# Colab/Kaggle đã cài sẵn torch có CUDA; ghim ở đây sẽ tải lại khoảng 2 GB và dễ hỏng CUDA.
+# Laptop không GPU thì cài riêng bản CPU:
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
