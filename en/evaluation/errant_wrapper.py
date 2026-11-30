@@ -55,12 +55,20 @@ def get_annotator():
 # 1. Sinh hyp.m2 từ câu hệ thống sửa
 # ============================================================================
 def hyp_to_m2(orig_tok: Sequence[str], hyp: Sequence[str], hyp_tokenized: bool = False,
-              annotator=None, progress: bool = True) -> str:
-    """Trả về nội dung file M2 của hệ thống. orig_tok: câu gốc dạng token (cách nhau dấu cách)."""
+              annotator=None, progress: bool = True, src_text: Optional[Sequence[str]] = None) -> str:
+    """Trả về nội dung file M2 của hệ thống. orig_tok: câu gốc dạng token (cách nhau dấu cách).
+    src_text (tùy chọn): câu gốc dạng văn bản thường. Câu hệ thống trùng câu gốc thì dùng luôn bản
+    token gốc -> chắc chắn 0 edit (tránh edit giả do tách token lại, vd "e-mail" vs "e - mail")."""
     if len(orig_tok) != len(hyp):
         raise ValueError(f"số câu lệch: gốc {len(orig_tok)}, hệ thống {len(hyp)}")
     annotator = annotator or get_annotator()
-    rows = zip(orig_tok, hyp)
+    if src_text is not None and not hyp_tokenized:
+        hyp = [o if " ".join(h.split()) == " ".join(t.split()) else h
+               for o, h, t in zip(orig_tok, hyp, src_text)]
+        tok_flags = [" ".join(h.split()) == " ".join(o.split()) for o, h in zip(orig_tok, hyp)]
+    else:
+        tok_flags = [hyp_tokenized] * len(hyp)
+    rows = zip(orig_tok, hyp, tok_flags)
     if progress:
         try:
             from tqdm import tqdm
@@ -68,9 +76,9 @@ def hyp_to_m2(orig_tok: Sequence[str], hyp: Sequence[str], hyp_tokenized: bool =
         except ImportError:
             pass
     blocks = []
-    for o, h in rows:
+    for o, h, is_tok in rows:
         orig = annotator.parse(o.strip(), tokenise=False)
-        cor = annotator.parse(h.strip(), tokenise=not hyp_tokenized)
+        cor = annotator.parse(h.strip(), tokenise=not is_tok)
         edits = annotator.annotate(orig, cor)
         lines = ["S " + o.strip()] + ([e.to_m2(0) for e in edits] or [NOOP_LINE])
         blocks.append("\n".join(lines))
@@ -190,7 +198,8 @@ def evaluate(hyp: Sequence[str], split: str = "tune", name: str = "system",
     ref_m2 = data_dir / f"{split}.m2"
     orig_tok = read_lines(data_dir / f"{split}.src.tok.txt")
     hyp_m2 = out_dir / f"{name}.{split}.hyp.m2"
-    hyp_m2.write_text(hyp_to_m2(orig_tok, list(hyp), hyp_tokenized), encoding="utf-8")
+    src_text = read_lines(data_dir / f"{split}.src.txt")
+    hyp_m2.write_text(hyp_to_m2(orig_tok, list(hyp), hyp_tokenized, src_text=src_text), encoding="utf-8")
 
     result: Dict[str, object] = {"name": name, "split": split, "n_sentences": len(orig_tok),
                                  "correction": errant_compare(hyp_m2, ref_m2, cat=cat),
