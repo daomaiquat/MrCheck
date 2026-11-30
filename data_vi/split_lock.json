@@ -1,0 +1,120 @@
+{
+  "locked_at": "2026-11-30",
+  "seed": 42,
+  "vsec_tune_ratio": 0.5,
+  "vilexnorm_split_rule": {
+    "dev.csv": "tune",
+    "test.csv": "final"
+  },
+  "wiki_article_ratios": {
+    "train": 0.34,
+    "tune": 0.33,
+    "final": 0.33
+  },
+  "grammar_seen_templates": [
+    "G1",
+    "G2",
+    "G3"
+  ],
+  "grammar_holdout_templates": [
+    "G4",
+    "G5"
+  ],
+  "counts_by_split": {
+    "tune": {
+      "vsec": 4671,
+      "vilexnorm": 1050,
+      "wiki_clean": 478,
+      "wiki_spell_A": 478,
+      "wiki_spell_B": 478,
+      "wiki_spell_C": 478,
+      "wiki_grammar_seen": 202
+    },
+    "final": {
+      "vsec": 4670,
+      "vilexnorm": 1045,
+      "wiki_clean": 478,
+      "wiki_spell_A": 478,
+      "wiki_spell_B": 478,
+      "wiki_spell_C": 478,
+      "wiki_grammar_seen": 172,
+      "wiki_grammar_holdout": 121
+    }
+  },
+  "wiki_grammar_train_count": 170,
+  "files_sha256": {
+    "paragraphs.jsonl": "9a03c6a58dfc0d395fb5f33ccaac6c6b636badf33d89d2b00788615934534819",
+    "paragraphs_tune.jsonl": "8c6340bd65d80cc0990aa46a20327a1990b6d525d4f4f7ee51d1129884e773c8",
+    "paragraphs_final.jsonl": "3164c6610a06c63616bd463f49fc4af95149a631135971e655866ae9d9935164",
+    "wiki_spelling_train.jsonl": "e095e0ac977c4980cc2cc805157c131aafb0f97840b521136be4daf821f44b17",
+    "wiki_grammar_train.jsonl": "cd2ebf7b414f48d58ad9b4b6f78cfb5aaf8f81bcc77247ef0d00ae5ea7d5aed3",
+    "sample_paragraphs.jsonl": "f00782dc71ed2e67242b99ea015171e081e53afd2241b7b418fe76bab98d7541",
+    "ngram_overlap_report.json": "65ae733579a66f2d6ed14672ab9049f623419fcdb87399529253281a328e4237"
+  },
+  "wiki_articles_by_split": {
+    "train": [
+      "wiki_13501698",
+      "wiki_13856",
+      "wiki_14010",
+      "wiki_1633",
+      "wiki_185522",
+      "wiki_19773491",
+      "wiki_2011",
+      "wiki_294814",
+      "wiki_3339820",
+      "wiki_362339",
+      "wiki_3673765",
+      "wiki_418067",
+      "wiki_4663",
+      "wiki_493334",
+      "wiki_59313",
+      "wiki_767380",
+      "wiki_7785",
+      "wiki_84742",
+      "wiki_981"
+    ],
+    "tune": [
+      "wiki_1022",
+      "wiki_1047",
+      "wiki_12314446",
+      "wiki_13199",
+      "wiki_1353",
+      "wiki_16690224",
+      "wiki_19859769",
+      "wiki_19889686",
+      "wiki_2128",
+      "wiki_22737",
+      "wiki_23699",
+      "wiki_24278",
+      "wiki_3345796",
+      "wiki_3386134",
+      "wiki_4072",
+      "wiki_521286",
+      "wiki_59251",
+      "wiki_70046",
+      "wiki_80"
+    ],
+    "final": [
+      "wiki_11244",
+      "wiki_13911722",
+      "wiki_1419",
+      "wiki_14893439",
+      "wiki_151863",
+      "wiki_16317",
+      "wiki_1638",
+      "wiki_16490",
+      "wiki_19815435",
+      "wiki_2424080",
+      "wiki_294574",
+      "wiki_3162004",
+      "wiki_331317",
+      "wiki_37315",
+      "wiki_39",
+      "wiki_46921",
+      "wiki_51438",
+      "wiki_76716",
+      "wiki_8570",
+      "wiki_999"
+    ]
+  }
+}

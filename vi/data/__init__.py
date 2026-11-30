@@ -355,11 +355,14 @@ def diff_text_to_slots(
     slot_type: str,
     level: str,
     template: str,
+    require_nonempty_span: bool = True,
 ) -> list[NoiseSlot]:
     """Align token-level diffs between ``source_text`` and ``target_text`` into ``NoiseSlot`` spans.
 
     Coalesces adjacent swap patterns (e.g. ``insert + equal(<=1 token) + delete``)
     into a single contiguous replacement span such as ``"gỗ bàn" -> "bàn gỗ"``.
+    When ``require_nonempty_span`` is True, pure insertions expand to include an
+    adjacent anchor token so every slot has ``pos[0] < pos[1]``.
     """
     src_nfc = normalize_nfc(source_text)
     tgt_nfc = normalize_nfc(target_text)
@@ -392,14 +395,24 @@ def diff_text_to_slots(
 
     slots: list[NoiseSlot] = []
     for i1, i2, j1, j2 in merged:
+        inserted = " ".join(tgt_tokens[j1:j2])
         if i1 < i2:
             start = src_spans[i1][1]
             end = src_spans[i2 - 1][2]
+            gold = inserted
+        elif require_nonempty_span and src_spans:
+            # Anchor pure insertion onto the preceding (or following) token for a non-empty span
+            if i1 > 0:
+                anchor_tok, start, end = src_spans[i1 - 1]
+                gold = f"{anchor_tok} {inserted}".strip()
+            else:
+                anchor_tok, start, end = src_spans[0]
+                gold = f"{inserted} {anchor_tok}".strip()
         else:
             anchor = src_spans[i1 - 1][2] if i1 > 0 else 0
             start = anchor
             end = anchor
-        gold = " ".join(tgt_tokens[j1:j2])
+            gold = inserted
         slots.append(
             NoiseSlot(
                 pos=[start, end],

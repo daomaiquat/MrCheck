@@ -113,9 +113,6 @@ _TEENCODE_SINGLE: dict[str, list[str]] = {
     "tiền": ["xiền"],
     "việc": ["v"],
     "còn": ["cn"],
-    "một": ["1"],
-    "hai": ["2"],
-    "ba": ["3"],
 }
 
 _TEENCODE_PHRASES: list[tuple[str, str]] = [
@@ -553,7 +550,7 @@ def inject_spelling_noise(
             for m in re.finditer(rf"\b{re.escape(phrase)}\b", lower_text):
                 s, e = m.span()
                 orig_slice = text_nfc[s:e]
-                rep = abbr.upper() if orig_slice.isupper() else abbr
+                rep = _match_case(orig_slice, abbr)
                 phrase_candidates.append((s, e, rep, "teencode_phrase"))
         rng.shuffle(phrase_candidates)
         for s, e, rep, tmpl in phrase_candidates:
@@ -578,7 +575,11 @@ def inject_spelling_noise(
 
         # Phonetic fallback if dictionary hits didn't reach >= 1 edit
         if len(planned) < target_count:
-            candidates = [(w, s, e) for w, s, e in words if len(w) >= 3 and not _overlaps(s, e)]
+            candidates = [
+                (w, s, e)
+                for w, s, e in words
+                if len(w) >= 3 and not w.isupper() and not _overlaps(s, e)
+            ]
             rng.shuffle(candidates)
             for w, s, e in candidates:
                 if len(planned) >= target_count:
@@ -588,7 +589,7 @@ def inject_spelling_noise(
                     planned.append((s, e, rep, "spell", "B", tmpl))
                     occupied.append((s, e))
     else:
-        candidates = [(w, s, e) for w, s, e in words if len(w) >= 2]
+        candidates = [(w, s, e) for w, s, e in words if len(w) >= 2 and not w.isupper()]
         rng.shuffle(candidates)
         for w, s, e in candidates:
             if len(planned) >= target_count:

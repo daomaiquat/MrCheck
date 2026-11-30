@@ -143,6 +143,12 @@ def test_vilexnorm_loader_and_diff(tmp_path: Path):
     slots = extract_lexnorm_slots("ko đc", "không được")
     assert len(slots) == 1 and slots[0].gold == "không được"
 
+    # Pure insertion must still produce non-empty span (pos[0] < pos[1])
+    ins_slots = extract_lexnorm_slots("đã nư em á", "đã cái nư em á")
+    assert len(ins_slots) == 1
+    assert ins_slots[0].pos[0] < ins_slots[0].pos[1]
+    assert ins_slots[0].gold == "đã cái"
+
 
 def test_wiki_noise_levels_and_article_split():
     articles = [
@@ -191,6 +197,11 @@ def test_grammar_noise_holdout_enforcement_and_vgec_adapter(tmp_path: Path):
         inject_grammar_noise(clean, templates=("G4",), split="tune")
     with pytest.raises(ValueError, match="Hold-out"):
         inject_grammar_noise(clean, templates=("G5",), split="train")
+
+    # "Tuy nhiên," must not trigger G2/G5 "Tuy <clause>" rules
+    tuy_nhien_text = "Tuy nhiên, đặc điểm này ngày càng rõ rệt hơn."
+    noisy_tn, slots_tn = inject_grammar_noise(tuy_nhien_text, templates=("G2", "G5"), split="final")
+    assert noisy_tn == tuy_nhien_text and slots_tn == []
 
     noisy_tune, slots_tune = inject_grammar_noise(clean, templates=SEEN_GRAMMAR_TEMPLATES, split="tune", max_edits=3)
     assert all(s.template in SEEN_GRAMMAR_TEMPLATES for s in slots_tune)

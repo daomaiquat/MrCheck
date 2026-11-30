@@ -78,7 +78,7 @@ _G1_VP_RE = re.compile(
 
 # G2: mismatched correlative conjunctions
 _G2_DÙ_RE = re.compile(
-    r"\b(Dù|Mặc dù|Tuy)\s+([^,.!?]{4,80}),\s+(?!nhưng\b)",
+    r"\b(Dù|Mặc dù|Tuy(?!\s+nhiên\b))\s+([^,.!?]{4,80}),\s+(?!nhưng\b)",
 )
 _G2_VÌ_NÊN_RE = re.compile(
     r"\b(Vì|Bởi vì|Do)\s+([^,.!?]{4,80}),?\s+\b(nên)\b",
@@ -143,7 +143,7 @@ _G5_CLAUSE_RULES: tuple[tuple[re.Pattern[str], Callable[[re.Match[str]], str]], 
         lambda m: f"Thì {m.group(3)}, nếu {m.group(2)}",
     ),
     (
-        re.compile(r"\b(Tuy|Mặc dù)\s+([^,.!?]{5,80}),\s+([^.!?]{5,100})(?=[.!?])"),
+        re.compile(r"\b(Tuy(?!\s+nhiên\b)|Mặc dù)\s+([^,.!?]{5,80}),\s+([^.!?]{5,100})(?=[.!?])"),
         lambda m: f"Nhưng {m.group(3)}, {m.group(1).lower()} {m.group(2)}",
     ),
     (
