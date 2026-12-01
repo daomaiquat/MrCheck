@@ -51,6 +51,8 @@ Mô hình nhỏ này chỉ kiểm bộ đọc; số liệu jitter dùng cc.vi.30
 ## Dữ liệu và các giới hạn còn lại
 
 `data_vi/split_lock.json` và báo cáo overlap của branch gốc được giữ nguyên.
+Lock được track trong Git; báo cáo overlap đầy đủ chỉ giữ ở máy, bản tổng hợp
+không chứa danh sách ID nằm ở `reports/vi/week1/legacy_overlap.json`.
 Do file đầy đủ của lần chạy cũ không được commit, không tuyên bố khôi phục đúng
 hash cũ. Bộ mới là snapshot độc lập ở `data_vi/generated/week1_release/`, có lock
 riêng `data_vi/week1_split_lock.json`, seed 42 và Wikipedia chia theo bài.
@@ -141,3 +143,15 @@ Kiểm parity tùy chọn dùng Python có `fasttext-wheel==0.9.2`, `numpy==2.2.
 Kết quả đọc được ở `runs/vi/week1_probe/`, `week1_jitter_sbert/`,
 `week1_jitter_fasttext/`, `week1_A_full_tune/`, `week1_A_demo/`,
 `week1_data_validation/`, `week1_overlap_all/` và `week1_overlap_tune/`.
+
+`runs/` là đầu ra sinh tự động, được gitignore. Bằng chứng gọn được commit ở
+`reports/vi/week1/`: số tổng hợp/theo mức của jitter, báo cáo kiểm trùng không
+chứa danh sách ID dài, toàn bộ probe 20 câu và các manifest. `index.json` ghi
+hash của cả nguồn đầy đủ lẫn bản xuất, kèm tên trường đã lược bỏ. Code, test,
+fixture, lock và snapshot nguồn nhỏ vẫn được track.
+
+Sau khi có đủ kết quả ở các đường dẫn chuẩn, xuất lại bằng:
+
+```powershell
+python -m scripts.export_week1_reports
+```

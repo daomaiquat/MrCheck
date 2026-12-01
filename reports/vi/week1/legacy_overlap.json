@@ -1,0 +1,13 @@
+{
+  "ngram_size": 8,
+  "total_paragraphs": 2422,
+  "flagged_paragraphs": 974,
+  "exact_match_paragraphs": 349,
+  "overlap_rate": 0.402147,
+  "checked_sources": [
+    "bmd1905/error-correction-vi/vi_processed.csv",
+    "nrl-ai/vn-spell-correction-train/val.jsonl",
+    "nrl-ai/vn-spell-correction-train/train.jsonl"
+  ],
+  "unchecked_sources": []
+}
