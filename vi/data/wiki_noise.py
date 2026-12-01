@@ -14,6 +14,7 @@ Implements Plan V.3.3:
 from __future__ import annotations
 
 import hashlib
+import gzip
 import json
 import random
 import re
@@ -316,8 +317,9 @@ def load_clean_paragraphs_from_file(path: str | Path) -> list[CleanArticleParagr
     """Load clean paragraphs from a local JSONL (``{article_id, title, text}``) or TXT file."""
     p = Path(path)
     items: list[CleanArticleParagraph] = []
-    if p.suffix.lower() == ".jsonl":
-        with p.open("r", encoding="utf-8") as fh:
+    if p.suffix.lower() == ".jsonl" or p.name.endswith(".jsonl.gz"):
+        opener = gzip.open if p.suffix == ".gz" else open
+        with opener(p, "rt", encoding="utf-8") as fh:
             for idx, line in enumerate(fh):
                 line = line.strip()
                 if not line:

@@ -1,0 +1,28 @@
+{
+  "clean_reference": "TP.HCM có 1.000 học sinh tham gia chương trình từ năm 1970. Hiện nay, TPHCM tiếp tục mở rộng chương trình giáo dục. Chúng tôi nghiên cứu ngôn ngữ học tại trường đại học. Mọi người không thể bỏ qua việc phát triển giáo dục. Nguyễn Văn An đang làm bài tập trong thư viện. Anh ấy sẽ công bố kết quả vào ngày mai.",
+  "expected_sentences": 6,
+  "spelling_levels": [
+    "A",
+    "B",
+    "C"
+  ],
+  "term_group": [
+    "TP.HCM",
+    "TPHCM"
+  ],
+  "protected_numbers": [
+    "1.000",
+    "1970"
+  ],
+  "clean_sentences": [
+    0,
+    1,
+    5
+  ],
+  "cross_sentence_flag_fixture": {
+    "sent_id": 5,
+    "type": "pronoun_antecedent_in_previous_sentence",
+    "evidence": "Anh ấy / Nguyễn Văn An",
+    "status": "expected_only_not_implemented_in_week1"
+  }
+}

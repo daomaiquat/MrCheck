@@ -31,7 +31,7 @@ Hai nhóm trao đổi **duy nhất** qua các file JSONL dưới đây; đổi s
 
 - `paragraphs.jsonl` — mỗi dòng một đoạn: `para_id`, `lang`, `text`, `split` (`tune`/`final`), `origin` (nguồn dữ liệu), `sent_spans` (list `[start,end]` mỗi câu), và nếu là nhiễu tổng hợp: `noise_slots` (list `{pos, type, level, template, gold}` — mỗi slot nhiễu đã cài, biết trước vị trí và tham chiếu).
 - `candidates.jsonl` — mỗi dòng một ứng viên: `para_id`, `sent_id`, `source_text` (nguyên byte), `candidate_text` (đã qua chuẩn hóa đầu ra I.4.3), `gen_source` (tên checkpoint hoặc `original`/`canonical`), `beam_rank`, `seq_logp`, `logp_tok` (điểm mô hình theo token), `pll_tok` (điểm trôi chảy theo token).
-- `selection.jsonl` — kết quả tầng chọn: `para_id`, mỗi vị trí một mục `{sent_id, chosen, reason, n_filtered}`, cờ `flags` chứa `{type, span, evidence}`.
+- `selection.jsonl` — kết quả tầng chọn: `para_id`, `selections` là list theo thứ tự câu, mỗi vị trí một mục `{sent_id, chosen, reason, n_filtered}` (`sent_id` từ 0), cờ `flags` chứa `{type, span, evidence}`.
 - `manifest.json` — mỗi lần chạy: revision mọi checkpoint và pipeline, cấu hình sinh (`num_beams`, `K`, `length_penalty`, `max_new_tokens`), trọng số, ngưỡng, seed, đường dẫn JSONL, phiên bản thư viện ghim.
 
 Thư mục repo: `common/` (tách–ghép, tầng chọn, script đánh giá, schema — thuộc sở hữu chung, mọi thay đổi phải được người của nhánh kia review), `vi/`, `en/` (mỗi nhóm tự chịu). Bảng kết quả hai nhánh theo đúng một mẫu để ghép thành bảng cuối.
@@ -150,7 +150,7 @@ Nạp bằng `AutoTokenizer`/`AutoModelForSeq2SeqLM`; ghi revision của tokeniz
 2. **ViLexNorm** — 10.467 cặp, có split công bố: val làm TUNE, test làm FINAL. Chỉ số word-level P/R/F₁ trên token cần chuẩn hóa.
 3. **Nhiễu tổng hợp từ Wikipedia tiếng Việt** (dump muộn hơn thời điểm train checkpoint nếu xác định được). Tách theo bài; mọi biến thể nhiễu của một đoạn cùng split. Mục tiêu ≥ 400 đoạn mỗi (điều kiện × split), chốt lại sau đo thời gian tuần 1:
    - **Chính tả 3 mức**: A bỏ/đổi dấu; B teencode, viết tắt; C lỗi gõ bàn phím. Ghi `noise_slots` đủ loại/mức/vị trí/tham chiếu.
-   - **Ngữ pháp + cấu trúc**: sinh bằng [`vgec-forge`](https://github.com/nguyenbbt/vgec-forge) từ cùng Wikipedia, xuất theo schema I.3. Bảng khuôn bắt buộc:
+   - **Ngữ pháp + cấu trúc**: sinh bằng quy tắc cục bộ `vi/data/grammar_noise.py` từ cùng Wikipedia, xuất theo schema I.3. Kiểm tra tuần 1: [`vgec-forge`](https://github.com/nguyenbbt/vgec-forge/tree/952a9c1dd56e3234b8334c5fa31493e6e2d5e9b8) dùng Qwen làm generator/verifier, trái I.1.1, nên không chạy và không nhập dữ liệu LLM từ repo này. Adapter cũ chỉ giữ để tương thích định dạng. Bảng khuôn bắt buộc:
 
    | Nhóm | Khuôn ví dụ | Nhãn đề bài |
    |---|---|---|
@@ -178,7 +178,7 @@ Nạp bằng `AutoTokenizer`/`AutoModelForSeq2SeqLM`; ghi revision của tokeniz
    Quota ~30 GPU-giờ/tuần đủ chạy LoRA nhiều lần thí nghiệm + một lần full. Tuần 2 chốt LoRA trước, chỉ full FT khi LoRA không đạt ngưỡng go.
 3. **Dữ liệu chuẩn bị trên notebook CPU** (sinh nhiễu là việc CPU), xuất JSONL thành Kaggle Dataset riêng; notebook GPU chỉ đọc. Không tải Wikipedia dump trong phiên train.
 4. **Pin phiên bản thư viện** đúng như repo (nhất là `transformers`); xuất LoRA adapter (~chục MB) hoặc weight fp16 (~0.8GB) ra Kaggle Dataset hoặc HF repo riêng (token trong Kaggle Secrets); pipeline suy luận nạp bằng revision cố định.
-5. **Go/no-go cuối tuần 2**: không kịp, không hội tụ, hoặc precision trên FINAL thấp không khác baseline ⇒ dừng, nhánh ngữ pháp về **bảng zero-shot trung thực** (probe V.5), người lực chuyển sang tầng chọn.
+5. **Go/no-go cuối tuần 2**: không kịp, không hội tụ, hoặc precision trên TUNE thấp không khác baseline ⇒ dừng, nhánh ngữ pháp về **bảng zero-shot trung thực** (probe V.5), người lực chuyển sang tầng chọn. Không dùng FINAL để quyết định go/no-go.
 
 ## V.5. Thang chạy và lịch tuần
 
@@ -190,7 +190,7 @@ Dự kiến theo kế hoạch chung I.7:
 
 | Tuần | Việc nhánh Việt |
 |---|---|
-| 1 | Sinh nhiễu 3 mức + vgec-forge; probe **zero-shot ngữ pháp 20 câu** theo khuôn G1–G5, chạy qua bmd1905, đếm tỷ lệ y nguyên — bằng chứng định lượng "checkpoint chính tả không đụng ngữ pháp"; đo jitter sbert/FastText 500 cặp |
+| 1 | Sinh nhiễu 3 mức + quy tắc ngữ pháp G1–G5; probe **zero-shot ngữ pháp 20 câu** theo khuôn G1–G5, chạy qua bmd1905, đếm tỷ lệ y nguyên (chỉ kết luận trên bộ probe); đo jitter sbert/FastText 500 cặp. Probe là tập chẩn đoán riêng, không dùng train/tune hoặc chọn ngưỡng, kể cả các ví dụ G4/G5. |
 | 2 | Train LoRA ngữ pháp (go/no-go cuối tuần); run B; đo đa dạng, phủ top-K, tỷ lệ vượt 512 theo câu và theo cửa sổ 2–3 câu |
 | 3 | Run C (+ hai ablation); Oracle; chọn `w₁, w₂, τ`, guardrail trên TUNE; AUC pre-check cho gain |
 | 4 | Run D luôn; E/F nếu được phép; khóa cấu hình, chạy FINAL một lần |
@@ -263,7 +263,7 @@ Nhánh tiếng Anh chạy **mức tối thiểu đủ mặt đề bài**: thang 
 ## Tham chiếu chính
 
 - bmd1905/vietnamese-correction-v2 — checkpoint và pipeline train (model card v2 rỗng; dataset 360k cặp một split, cặp nhiều câu, nhiễu bề mặt dày).
-- vgec-forge — sinh nhiễu ngữ pháp tiếng Việt theo quy tắc.
+- vgec-forge — đã kiểm tra revision `952a9c1`: dùng LLM, không phù hợp I.1.1; nhánh này dùng quy tắc G1–G5 cục bộ.
 - Salazar và cộng sự, ACL 2020 — pseudo-perplexity cho MLM scoring.
 - Omelianchuk và cộng sự, ACL 2020 — GECToR.
 - Chollampatt và cộng sự, ACL 2019; Yuan và Bryant, BEA 2021 — ngữ cảnh trong GEC.

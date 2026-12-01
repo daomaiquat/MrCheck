@@ -1,0 +1,29 @@
+{
+  "VSEC.jsonl": {
+    "url": "https://raw.githubusercontent.com/VSEC2021/VSEC/82e68012bac9d6a14e9b517ba449c9952d8fa0da/Dataset/VSEC.jsonl",
+    "revision": "82e68012bac9d6a14e9b517ba449c9952d8fa0da",
+    "sha256": "7034f103f7be6a9dddbae12222442926da74b1e3ab4634fcde85dc5e548afbc9"
+  },
+  "ViLexNorm/dev.csv": {
+    "url": "https://raw.githubusercontent.com/ngxtnhi/ViLexNorm/1070c6b9b00830fad278f48d9797df9ae1c942ac/data/dev.csv",
+    "revision": "1070c6b9b00830fad278f48d9797df9ae1c942ac",
+    "sha256": "c19c8334b903852ae0c549116a518ca8430a39b3042b6292a32b664dedd020d2"
+  },
+  "ViLexNorm/test.csv": {
+    "url": "https://raw.githubusercontent.com/ngxtnhi/ViLexNorm/1070c6b9b00830fad278f48d9797df9ae1c942ac/data/test.csv",
+    "revision": "1070c6b9b00830fad278f48d9797df9ae1c942ac",
+    "sha256": "a631e9a346e9de6144d87e6388b3a037830b63adf176d2ade187381f07df85bb"
+  },
+  "bmd1905/error-correction-vi/vi_processed.csv": {
+    "revision": "58cbba445c2f73bd0987318d9f2c35d1415f310c",
+    "sha256": "5838917164bc8dc5dceb234ca27ac98df2ee7a5a4b74e00d09b853f1d016cc0d"
+  },
+  "nrl-ai/vn-spell-correction-train/train.jsonl": {
+    "revision": "1fc4485f6757e2b31ced6a97d5140112dfdf44b7",
+    "sha256": "769e11b3969d164800aa839040c77efa13621d3d99bc9cd9adc3403b4a5b704b"
+  },
+  "nrl-ai/vn-spell-correction-train/val.jsonl": {
+    "revision": "1fc4485f6757e2b31ced6a97d5140112dfdf44b7",
+    "sha256": "4097291b0c478c9f6626d6d6ab54e996c85eea5940c116929df1b95a2583b287"
+  }
+}

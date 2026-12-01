@@ -3,3 +3,9 @@ __pycache__/
 *.py[cod]
 .env
 .venv/
+artifacts/
+.pytest_cache/
+data_vi/raw/
+data_vi/generated/
+runs/vi/*/selection.jsonl
+runs/vi/*/paragraphs_corrected.jsonl

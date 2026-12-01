@@ -1,6 +1,6 @@
 # STRUCTURE.md — Bản đồ cấu trúc code chung
 
-Toàn bộ file `.py` hiện là **skeleton trống (0 byte)**: chỉ chốt tên và vị trí, chưa có code.
+Các module dữ liệu Việt, tách–ghép/schema/manifest dùng chung, run A và probe/jitter tuần 1 đã được triển khai. Các file còn trống vẫn là skeleton cho tuần sau. Trạng thái và lệnh tái lập xem `vi/WEEK1.md`.
 Mỗi file ánh xạ tới một mục trong [`plan_v2.md`](plan_v2.md). Ai code file nào thì mở plan ở mục tương ứng.
 
 ## Luồng dữ liệu tổng quan (plan I.2)
@@ -83,7 +83,7 @@ Lưu ý: "hai nhánh" của dự án là **hai thư mục `vi/` và `en/` trong 
 | `data/vsec_loader.py` | Nạp VSEC, chia stratified TUNE/FINAL | V.3.1 |
 | `data/vilexnorm_loader.py` | Nạp ViLexNorm theo split công bố | V.3.2 |
 | `data/wiki_noise.py` | Đoạn Wikipedia + nhiễu chính tả 3 mức A/B/C + tập sạch | V.3.3 |
-| `data/grammar_noise.py` | Nhiễu ngữ pháp khuôn G1–G5 qua `vgec-forge`, khuôn hold-out cho FINAL | V.3.3 |
+| `data/grammar_noise.py` | Nhiễu ngữ pháp bằng quy tắc G1–G5 cục bộ, khuôn hold-out cho FINAL; không chạy vgec-forge dùng LLM | V.3.3 |
 | `data/ngram_overlap.py` | Kiểm trùng n-gram với dataset bmd1905 / nrl-ai | V.3.4 |
 | `finetune/prepare_dataset.py` | Chuẩn bị dữ liệu CPU, xuất JSONL Kaggle Dataset | V.4.3 |
 | `finetune/train_lora.py` | LoRA BARTpho trên Kaggle T4 (fp16) | V.4.2 |

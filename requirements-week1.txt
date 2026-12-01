@@ -1,0 +1,3 @@
+# CPU data preparation and invariant tests; ML packages are separate.
+pytest==9.2.0
+requests==2.34.2
