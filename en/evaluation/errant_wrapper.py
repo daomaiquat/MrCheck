@@ -189,19 +189,30 @@ def read_lines(path: Path) -> List[str]:
     return Path(path).read_text(encoding="utf-8").splitlines()
 
 
+def per_item_counts(hyp_m2: Path, ref_m2: Path, detection: bool = False) -> List[Tuple[int, int, int]]:
+    """(TP, FP, FN) từng câu/đoạn — dùng cho bootstrap."""
+    out = []
+    for h, r in zip(parse_m2(hyp_m2), parse_m2(ref_m2)):
+        hs, rs = _edit_set(h, 0, detection), _edit_set(r, 0, detection)
+        out.append((len(hs & rs), len(hs - rs), len(rs - hs)))
+    return out
+
+
 def evaluate(hyp: Sequence[str], split: str = "tune", name: str = "system",
              hyp_tokenized: bool = False, data_dir: Path = DATA_DIR, out_dir: Path = EVAL_DIR,
-             cat: Optional[int] = None, check: bool = True) -> Dict[str, object]:
-    """Chấm danh sách câu hệ thống (đúng thứ tự `<split>.src.txt`). Ghi hyp.m2 + kết quả JSON."""
+             cat: Optional[int] = None, check: bool = True, unit: str = "") -> Dict[str, object]:
+    """Chấm danh sách câu hệ thống (đúng thứ tự `<split><unit>.src.txt`). Ghi hyp.m2 + kết quả JSON.
+    unit = "" (mức câu, đơn vị M2) hoặc ".para" (mức đoạn, file do paragraph_builder tạo)."""
     data_dir, out_dir = Path(data_dir), Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
-    ref_m2 = data_dir / f"{split}.m2"
-    orig_tok = read_lines(data_dir / f"{split}.src.tok.txt")
-    hyp_m2 = out_dir / f"{name}.{split}.hyp.m2"
-    src_text = read_lines(data_dir / f"{split}.src.txt")
+    ref_m2 = data_dir / f"{split}{unit}.m2"
+    orig_tok = read_lines(data_dir / f"{split}{unit}.src.tok.txt")
+    hyp_m2 = out_dir / f"{name}.{split}{unit}.hyp.m2"
+    src_text = read_lines(data_dir / f"{split}{unit}.src.txt")
     hyp_m2.write_text(hyp_to_m2(orig_tok, list(hyp), hyp_tokenized, src_text=src_text), encoding="utf-8")
 
-    result: Dict[str, object] = {"name": name, "split": split, "n_sentences": len(orig_tok),
+    result: Dict[str, object] = {"name": name, "split": split, "unit": unit or "sentence",
+                                 "n_sentences": len(orig_tok), "hyp_m2": str(hyp_m2), "ref_m2": str(ref_m2),
                                  "correction": errant_compare(hyp_m2, ref_m2, cat=cat),
                                  "detection": errant_compare(hyp_m2, ref_m2, detection=True)}
     if check:  # đối chiếu với bản Python thuần: lệch nghĩa là có lỗi trong pipeline chấm
@@ -211,7 +222,7 @@ def evaluate(hyp: Sequence[str], split: str = "tune", name: str = "system",
             official = result[mode]
             same = all(mine[k] == official[k] for k in ("TP", "FP", "FN"))
             result[f"{mode}_crosscheck"] = "khớp" if same else f"LỆCH: python={mine}"
-    (out_dir / f"{name}.{split}.json").write_text(json.dumps(result, ensure_ascii=False, indent=2),
+    (out_dir / f"{name}.{split}{unit}.json").write_text(json.dumps(result, ensure_ascii=False, indent=2),
                                                  encoding="utf-8")
     return result
 

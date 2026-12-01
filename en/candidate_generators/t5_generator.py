@@ -143,21 +143,22 @@ def run(rows: List[dict], gen, split: str, out_tag: str = "t5", score: bool = Tr
     with (cand_dir / f"{out_tag}.{split}.jsonl").open("w", encoding="utf-8") as fh:
         for r, pool in zip(rows, pools):
             for c in pool:
-                fh.write(json.dumps(c.to_row(r["essay_id"], r["sent_id"], r["source_text"]),
+                fh.write(json.dumps(c.to_row(r.get("para_id", r.get("essay_id")), r["sent_id"], r["source_text"]),
                                     ensure_ascii=False) + "\n")
     (hyp_dir / f"{out_tag}_top1.{split}.txt").write_text("".join(t + "\n" for t in top1), encoding="utf-8")
 
     # ---- chẩn đoán pool (plan I.5.6) ----
     n = len(rows)
-    golds = [_norm(r["gold_text"]) for r in rows]
+    golds = [_norm(r["gold_text"]) if r.get("gold_text") is not None else None for r in rows]
     diag = {
         "sentences": n,
         "too_long_skipped": getattr(gen, "n_too_long", 0),
         "top1_unchanged": sum(_norm(t) == _norm(s) for t, s in zip(top1, sources)) / n,
         "pool_size_mean": sum(len(p) for p in pools) / n,
         "diverse_2plus_model_cands": sum(sum(c.gen_source != "original" for c in p) >= 2 for p in pools) / n,
-        "top1_exact_gold": sum(_norm(t) == g for t, g in zip(top1, golds)) / n,
-        "oracle_exact_gold": sum(any(_norm(c.candidate_text) == g for c in p) for p, g in zip(pools, golds)) / n,
+        "top1_exact_gold": sum(_norm(t) == g for t, g in zip(top1, golds)) / n if golds[0] is not None else None,
+        "oracle_exact_gold": (sum(any(_norm(c.candidate_text) == g for c in p) for p, g in zip(pools, golds)) / n
+                              if golds[0] is not None else None),
         "dropped": drop,
         "seconds": round(time.time() - t0, 1),
     }
@@ -175,8 +176,11 @@ def run(rows: List[dict], gen, split: str, out_tag: str = "t5", score: bool = Tr
     return diag
 
 
-def load_rows(split: str, data_dir: Path = DATA_DIR, limit: Optional[int] = None) -> List[dict]:
-    with (data_dir / "sentences.jsonl").open(encoding="utf-8") as fh:
+def load_rows(split: str, data_dir: Path = DATA_DIR, limit: Optional[int] = None,
+              input_path: Optional[Path] = None) -> List[dict]:
+    """Mặc định: câu M2 trong sentences.jsonl. --input: file câu khác (vd câu tách từ đoạn)."""
+    path = Path(input_path) if input_path else data_dir / "sentences.jsonl"
+    with path.open(encoding="utf-8") as fh:
         rows = [r for r in map(json.loads, fh) if r["split"] == split]
     return rows[:limit] if limit else rows
 
@@ -189,14 +193,16 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
     ap.add_argument("--batch-size", type=int, default=16)
     ap.add_argument("--limit", type=int, help="chỉ chạy N câu đầu (để thử)")
     ap.add_argument("--no-score", action="store_true", help="bỏ bước chấm logp (nhanh hơn)")
+    ap.add_argument("--input", type=Path, help="file câu khác sentences.jsonl, vd runs/en/data/para_sentences.jsonl")
+    ap.add_argument("--tag", default="t5", help="tiền tố tên file đầu ra")
     args = ap.parse_args(argv)
     if args.split == "final":
         print("⚠️  Sinh ứng viên cho FINAL: chỉ làm khi cấu hình đã khóa (plan I.8).")
 
-    rows = load_rows(args.split, limit=args.limit)
+    rows = load_rows(args.split, limit=args.limit, input_path=args.input)
     gen = T5Generator(num_beams=args.beams, num_return=args.k, batch_size=args.batch_size)
     print(f"{len(rows)} câu, thiết bị: {gen.device}")
-    tag = "t5" if not args.limit else f"t5_limit{args.limit}"
+    tag = args.tag if not args.limit else f"{args.tag}_limit{args.limit}"
     diag = run(rows, gen, args.split, out_tag=tag, score=not args.no_score)
     print(json.dumps(diag, ensure_ascii=False, indent=2))
     print(f"\nTop-1 ghi tại runs/en/hyp/{tag}_top1.{args.split}.txt")
