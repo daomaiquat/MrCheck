@@ -1,0 +1,229 @@
+{
+  "overall": {
+    "n": 20,
+    "unchanged": 20,
+    "unchanged_rate": 1.0,
+    "exact_gold": 0,
+    "exact_gold_rate": 0.0
+  },
+  "by_template": {
+    "G1": {
+      "n": 4,
+      "unchanged": 4,
+      "unchanged_rate": 1.0,
+      "exact_gold": 0,
+      "exact_gold_rate": 0.0
+    },
+    "G2": {
+      "n": 4,
+      "unchanged": 4,
+      "unchanged_rate": 1.0,
+      "exact_gold": 0,
+      "exact_gold_rate": 0.0
+    },
+    "G3": {
+      "n": 4,
+      "unchanged": 4,
+      "unchanged_rate": 1.0,
+      "exact_gold": 0,
+      "exact_gold_rate": 0.0
+    },
+    "G4": {
+      "n": 4,
+      "unchanged": 4,
+      "unchanged_rate": 1.0,
+      "exact_gold": 0,
+      "exact_gold_rate": 0.0
+    },
+    "G5": {
+      "n": 4,
+      "unchanged": 4,
+      "unchanged_rate": 1.0,
+      "exact_gold": 0,
+      "exact_gold_rate": 0.0
+    }
+  },
+  "interpretation": "Diagnostic only; unchanged rate is not a grammar-quality metric. Exact match uses one reference; other valid corrections may exist.",
+  "details": [
+    {
+      "id": "G1_1",
+      "template": "G1",
+      "source": "Tôi mua một chiếc gỗ bàn nhỏ.",
+      "gold": "Tôi mua một chiếc bàn gỗ nhỏ.",
+      "prediction": "Tôi mua một chiếc gỗ bàn nhỏ.",
+      "unchanged": true,
+      "exact_gold": false
+    },
+    {
+      "id": "G1_2",
+      "template": "G1",
+      "source": "Cô ấy mặc một chiếc đỏ áo mới.",
+      "gold": "Cô ấy mặc một chiếc áo đỏ mới.",
+      "prediction": "Cô ấy mặc một chiếc đỏ áo mới.",
+      "unchanged": true,
+      "exact_gold": false
+    },
+    {
+      "id": "G1_3",
+      "template": "G1",
+      "source": "Anh ấy đang tiếng Việt học.",
+      "gold": "Anh ấy đang học tiếng Việt.",
+      "prediction": "Anh ấy đang tiếng Việt học.",
+      "unchanged": true,
+      "exact_gold": false
+    },
+    {
+      "id": "G1_4",
+      "template": "G1",
+      "source": "Nhóm nghiên cứu đang dữ liệu phân tích.",
+      "gold": "Nhóm nghiên cứu đang phân tích dữ liệu.",
+      "prediction": "Nhóm nghiên cứu đang dữ liệu phân tích.",
+      "unchanged": true,
+      "exact_gold": false
+    },
+    {
+      "id": "G2_1",
+      "template": "G2",
+      "source": "Vì trời mưa to nên nhưng chúng tôi phải hoãn chuyến đi.",
+      "gold": "Vì trời mưa to nên chúng tôi phải hoãn chuyến đi.",
+      "prediction": "Vì trời mưa to nên nhưng chúng tôi phải hoãn chuyến đi.",
+      "unchanged": true,
+      "exact_gold": false
+    },
+    {
+      "id": "G2_2",
+      "template": "G2",
+      "source": "Nếu em chăm chỉ học thì nên em sẽ tiến bộ.",
+      "gold": "Nếu em chăm chỉ học thì em sẽ tiến bộ.",
+      "prediction": "Nếu em chăm chỉ học thì nên em sẽ tiến bộ.",
+      "unchanged": true,
+      "exact_gold": false
+    },
+    {
+      "id": "G2_3",
+      "template": "G2",
+      "source": "Không chỉ học giỏi mà nhưng còn Lan hát rất hay.",
+      "gold": "Không chỉ học giỏi mà Lan còn hát rất hay.",
+      "prediction": "Không chỉ học giỏi mà nhưng còn Lan hát rất hay.",
+      "unchanged": true,
+      "exact_gold": false
+    },
+    {
+      "id": "G2_4",
+      "template": "G2",
+      "source": "Mặc dù đường xa nhưng nên anh ấy vẫn đến đúng giờ.",
+      "gold": "Mặc dù đường xa nhưng anh ấy vẫn đến đúng giờ.",
+      "prediction": "Mặc dù đường xa nhưng nên anh ấy vẫn đến đúng giờ.",
+      "unchanged": true,
+      "exact_gold": false
+    },
+    {
+      "id": "G3_1",
+      "template": "G3",
+      "source": "Anh ấy đang đang làm bài tập.",
+      "gold": "Anh ấy đang làm bài tập.",
+      "prediction": "Anh ấy đang đang làm bài tập.",
+      "unchanged": true,
+      "exact_gold": false
+    },
+    {
+      "id": "G3_2",
+      "template": "G3",
+      "source": "Chúng tôi sẽ sẽ đi Hà Nội vào ngày mai.",
+      "gold": "Chúng tôi sẽ đi Hà Nội vào ngày mai.",
+      "prediction": "Chúng tôi sẽ sẽ đi Hà Nội vào ngày mai.",
+      "unchanged": true,
+      "exact_gold": false
+    },
+    {
+      "id": "G3_3",
+      "template": "G3",
+      "source": "Cô ấy đã đã hoàn thành báo cáo.",
+      "gold": "Cô ấy đã hoàn thành báo cáo.",
+      "prediction": "Cô ấy đã đã hoàn thành báo cáo.",
+      "unchanged": true,
+      "exact_gold": false
+    },
+    {
+      "id": "G3_4",
+      "template": "G3",
+      "source": "Các em vừa vừa mới về nhà.",
+      "gold": "Các em vừa mới về nhà.",
+      "prediction": "Các em vừa vừa mới về nhà.",
+      "unchanged": true,
+      "exact_gold": false
+    },
+    {
+      "id": "G4_1",
+      "template": "G4",
+      "source": "Cuộc họp diễn ra ở ngày hôm qua.",
+      "gold": "Cuộc họp diễn ra vào ngày hôm qua.",
+      "prediction": "Cuộc họp diễn ra ở ngày hôm qua.",
+      "unchanged": true,
+      "exact_gold": false
+    },
+    {
+      "id": "G4_2",
+      "template": "G4",
+      "source": "Tôi sinh ra ở năm 2000.",
+      "gold": "Tôi sinh ra vào năm 2000.",
+      "prediction": "Tôi sinh ra ở năm 2000.",
+      "unchanged": true,
+      "exact_gold": false
+    },
+    {
+      "id": "G4_3",
+      "template": "G4",
+      "source": "Chúng tôi sống trên Hà Nội.",
+      "gold": "Chúng tôi sống ở Hà Nội.",
+      "prediction": "Chúng tôi sống trên Hà Nội.",
+      "unchanged": true,
+      "exact_gold": false
+    },
+    {
+      "id": "G4_4",
+      "template": "G4",
+      "source": "Sự kiện diễn ra trên tháng 5.",
+      "gold": "Sự kiện diễn ra vào tháng 5.",
+      "prediction": "Sự kiện diễn ra trên tháng 5.",
+      "unchanged": true,
+      "exact_gold": false
+    },
+    {
+      "id": "G5_1",
+      "template": "G5",
+      "source": "Thì tôi sẽ ở nhà, nếu trời mưa.",
+      "gold": "Nếu trời mưa thì tôi sẽ ở nhà.",
+      "prediction": "Thì tôi sẽ ở nhà, nếu trời mưa.",
+      "unchanged": true,
+      "exact_gold": false
+    },
+    {
+      "id": "G5_2",
+      "template": "G5",
+      "source": "Nên cả đội nghỉ tập, vì sân bị ngập.",
+      "gold": "Vì sân bị ngập nên cả đội nghỉ tập.",
+      "prediction": "Nên cả đội nghỉ tập, vì sân bị ngập.",
+      "unchanged": true,
+      "exact_gold": false
+    },
+    {
+      "id": "G5_3",
+      "template": "G5",
+      "source": "Thì em sẽ tiến bộ, nếu em luyện tập mỗi ngày.",
+      "gold": "Nếu em luyện tập mỗi ngày thì em sẽ tiến bộ.",
+      "prediction": "Thì em sẽ tiến bộ, nếu em luyện tập mỗi ngày.",
+      "unchanged": true,
+      "exact_gold": false
+    },
+    {
+      "id": "G5_4",
+      "template": "G5",
+      "source": "Nên chúng tôi về sớm, vì trời sắp tối.",
+      "gold": "Vì trời sắp tối nên chúng tôi về sớm.",
+      "prediction": "Nên chúng tôi về sớm, vì trời sắp tối.",
+      "unchanged": true,
+      "exact_gold": false
+    }
+  ]
+}

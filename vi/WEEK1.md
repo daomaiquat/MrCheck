@@ -28,10 +28,10 @@ người nhánh tiếng Anh review chéo**. Chưa coi việc review này đã ho
 
 | Đại lượng trên 500 cặp | SBERT | FastText cc.vi.300 |
 |---|---:|---:|
-| Cosine sạch/nhiễu trung bình | 0,963847 | 0,986486 |
-| Trung bình `1 − cosine(sạch, nhiễu)` | 0,036153 | 0,013514 |
-| P95 của `1 − cosine(sạch, nhiễu)` | 0,099232 | 0,044340 |
-| P95 độ lệch tuyệt đối cosine với hàng xóm | 0,056681 | 0,040096 |
+| Cosine sạch/nhiễu trung bình | 0,963100 | 0,986486 |
+| Trung bình `1 − cosine(sạch, nhiễu)` | 0,036900 | 0,013514 |
+| P95 của `1 − cosine(sạch, nhiễu)` | 0,104837 | 0,044340 |
+| P95 độ lệch tuyệt đối cosine với hàng xóm | 0,064268 | 0,040096 |
 
 SBERT không cắt token ở 1.500 đầu vào (sạch/nhiễu/hàng xóm), giới hạn 256 token.
 FastText lấy trung bình vector âm tiết viết thường, có subword cho OOV; đây là

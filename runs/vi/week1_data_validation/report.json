@@ -1,0 +1,34 @@
+{
+  "hashes_valid": true,
+  "article_disjoint": true,
+  "holdout_isolated": true,
+  "unique_para_ids": 19510,
+  "counts": {
+    "train": {
+      "wiki_clean": 612,
+      "wiki_spell_A": 612,
+      "wiki_spell_B": 612,
+      "wiki_spell_C": 612,
+      "wiki_grammar_seen": 233
+    },
+    "tune": {
+      "wiki_clean": 589,
+      "wiki_spell_A": 589,
+      "wiki_spell_B": 589,
+      "wiki_spell_C": 589,
+      "wiki_grammar_seen": 231,
+      "vsec": 4671,
+      "vilexnorm": 1050
+    },
+    "final": {
+      "wiki_clean": 599,
+      "wiki_spell_A": 599,
+      "wiki_spell_B": 598,
+      "wiki_spell_C": 599,
+      "wiki_grammar_seen": 233,
+      "wiki_grammar_holdout": 178,
+      "vsec": 4670,
+      "vilexnorm": 1045
+    }
+  }
+}

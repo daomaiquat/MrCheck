@@ -1,0 +1,28 @@
+{
+  "schema_version": "I.3",
+  "run": "A",
+  "seed": 42,
+  "created_at": "2026-12-01T11:51:43.782560+00:00",
+  "pipeline_revision": "06c8f767028f9558f093ab019359ca091c2d60dc",
+  "pipeline_dirty": true,
+  "tracked_diff_sha256": "f3980e477cae376875d7d0243279ffa377d54436a74739b0d133fd218e9eb399",
+  "python": "3.14.3",
+  "libraries": {
+    "requests": "2.34.2",
+    "pytest": "9.2.0",
+    "torch": "2.15.0",
+    "transformers": "5.22.1",
+    "sentence-transformers": "5.7.0",
+    "huggingface-hub": "2.4.0",
+    "tokenizers": "0.23.3",
+    "sentencepiece": "0.2.3",
+    "numpy": "2.4.4"
+  },
+  "models": {},
+  "config": {
+    "selection": "original"
+  },
+  "inputs": {
+    "data_vi/sample_paragraphs.jsonl": "f00782dc71ed2e67242b99ea015171e081e53afd2241b7b418fe76bab98d7541"
+  }
+}
