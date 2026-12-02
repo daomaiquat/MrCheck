@@ -1,0 +1,68 @@
+{
+  "files": [
+    {
+      "file": "A.dev.json",
+      "essays": 130,
+      "paragraphs": 204,
+      "matched": 147,
+      "mismatched": 54,
+      "excluded": 3
+    },
+    {
+      "file": "A.train.json",
+      "essays": 1300,
+      "paragraphs": 1733,
+      "matched": 1148,
+      "mismatched": 531,
+      "excluded": 54
+    },
+    {
+      "file": "B.dev.json",
+      "essays": 100,
+      "paragraphs": 176,
+      "matched": 138,
+      "mismatched": 38,
+      "excluded": 0
+    },
+    {
+      "file": "B.train.json",
+      "essays": 1000,
+      "paragraphs": 2159,
+      "matched": 1739,
+      "mismatched": 388,
+      "excluded": 32
+    },
+    {
+      "file": "C.dev.json",
+      "essays": 70,
+      "paragraphs": 161,
+      "matched": 151,
+      "mismatched": 10,
+      "excluded": 0
+    },
+    {
+      "file": "C.train.json",
+      "essays": 700,
+      "paragraphs": 1875,
+      "matched": 1686,
+      "mismatched": 168,
+      "excluded": 21
+    },
+    {
+      "file": "N.dev.json",
+      "essays": 50,
+      "paragraphs": 101,
+      "matched": 73,
+      "mismatched": 26,
+      "excluded": 2
+    }
+  ],
+  "tune": {
+    "paragraphs": 4573,
+    "references": 4573
+  },
+  "final": {
+    "paragraphs": 509,
+    "references": 509
+  }
+}
