@@ -1,0 +1,157 @@
+{
+  "locked_at": "2026-11-30",
+  "seed": 42,
+  "vsec_tune_ratio": 0.5,
+  "vilexnorm_split_rule": {
+    "dev.csv": "tune",
+    "test.csv": "final"
+  },
+  "wiki_article_ratios": {
+    "train": 0.34,
+    "tune": 0.33,
+    "final": 0.33
+  },
+  "grammar_seen_templates": [
+    "G1",
+    "G2",
+    "G3",
+    "G6a",
+    "G6b"
+  ],
+  "grammar_holdout_templates": [
+    "G4",
+    "G5"
+  ],
+  "counts_by_split": {
+    "tune": {
+      "vsec": 4671,
+      "vilexnorm": 1050,
+      "wiki_clean": 478,
+      "wiki_spell_A": 478,
+      "wiki_spell_B": 478,
+      "wiki_spell_C": 478,
+      "wiki_grammar_seen": 730
+    },
+    "final": {
+      "vsec": 4670,
+      "vilexnorm": 1045,
+      "wiki_clean": 478,
+      "wiki_spell_A": 478,
+      "wiki_spell_B": 478,
+      "wiki_spell_C": 478,
+      "wiki_grammar_seen": 694,
+      "wiki_grammar_holdout": 163
+    }
+  },
+  "wiki_grammar_train_count": 654,
+  "files_sha256": {
+    "paragraphs.jsonl": "598274d110fbb6922a8386c95444bde0b5732a56bd83198e23d3e5b95850f181",
+    "paragraphs_tune.jsonl": "e09e33b26383558c620afe847674774def5d365edbdbfaae86e7a76c9ae47de4",
+    "paragraphs_final.jsonl": "d320cef4a3b27fab294126ff16d1abc22fd91e10fc7dd9883dc7cd81b040d331",
+    "vsec_all.jsonl": "2aba23748da3c925e35e0b57a2ed006d4c5dc48922baedf8c4310c361439e19f",
+    "vsec_tune.jsonl": "b6451df7be26dc666fe7658cb0a775fd6785d6deff81126c8a5b34b531db605c",
+    "vsec_final.jsonl": "aeb3a28f7d9bd08ccf7eaa220c6ea65dcdfc71d4e2f34c13ca2fa30b35c85e3e",
+    "vgec_probe.jsonl": "85c95fcb0a1703e5072ed2d247e304b8ad358a4785b0efdc619aa3ceb22c075f",
+    "vgec_probe_decision.jsonl": "ad2b42fc3bb7e437100ee3680d1ad3e5e24c6ddbcace2b545ba7afbd0d40a455",
+    "vgec_probe_locked.jsonl": "6e9e9cb0c55043ff6964b733e88d958af84da5f28311009aa0564ef5fb14e59d",
+    "wiki_spelling_train.jsonl": "e095e0ac977c4980cc2cc805157c131aafb0f97840b521136be4daf821f44b17",
+    "wiki_grammar_train.jsonl": "e62a5e6b2c8e9fe31461584c2e79e5ae940a147370095736ea77c9483da059d4",
+    "wiki_grammar_tune.jsonl": "453eabb71ee40ab45b9955db72d2258bef037e6cebd41964acb490b8c83e70d4",
+    "wiki_grammar_final.jsonl": "d5e6859ba639be06f7d8173831ca3bfdbf3c3cf90db4c9fb5d381736c8b08b63",
+    "wiki_grammar_finetune_train.jsonl": "6e62a6f13e2fc68aa129c1a3265804e985f99d8144fa206ce98023e985aaba04",
+    "sample_paragraphs.jsonl": "f00782dc71ed2e67242b99ea015171e081e53afd2241b7b418fe76bab98d7541",
+    "ngram_overlap_report.json": "65ae733579a66f2d6ed14672ab9049f623419fcdb87399529253281a328e4237"
+  },
+  "wiki_articles_by_split": {
+    "train": [
+      "wiki_13501698",
+      "wiki_13856",
+      "wiki_14010",
+      "wiki_1633",
+      "wiki_185522",
+      "wiki_19773491",
+      "wiki_2011",
+      "wiki_294814",
+      "wiki_3339820",
+      "wiki_362339",
+      "wiki_3673765",
+      "wiki_418067",
+      "wiki_4663",
+      "wiki_493334",
+      "wiki_59313",
+      "wiki_767380",
+      "wiki_7785",
+      "wiki_84742",
+      "wiki_981"
+    ],
+    "tune": [
+      "wiki_1022",
+      "wiki_1047",
+      "wiki_12314446",
+      "wiki_13199",
+      "wiki_1353",
+      "wiki_16690224",
+      "wiki_19859769",
+      "wiki_19889686",
+      "wiki_2128",
+      "wiki_22737",
+      "wiki_23699",
+      "wiki_24278",
+      "wiki_3345796",
+      "wiki_3386134",
+      "wiki_4072",
+      "wiki_521286",
+      "wiki_59251",
+      "wiki_70046",
+      "wiki_80"
+    ],
+    "final": [
+      "wiki_11244",
+      "wiki_13911722",
+      "wiki_1419",
+      "wiki_14893439",
+      "wiki_151863",
+      "wiki_16317",
+      "wiki_1638",
+      "wiki_16490",
+      "wiki_19815435",
+      "wiki_2424080",
+      "wiki_294574",
+      "wiki_3162004",
+      "wiki_331317",
+      "wiki_37315",
+      "wiki_39",
+      "wiki_46921",
+      "wiki_51438",
+      "wiki_76716",
+      "wiki_8570",
+      "wiki_999"
+    ]
+  },
+  "revised_at": "2026-12-01",
+  "revision_note": "Revision 2 (2026-12-01), truoc lan chay probe dau tien: (1) thiet ke lai G6 thanh ho G6a (dangling prep, thieu so — that 5/154 nhan 1) + G6b (\", cho nên\", dan dau theo phan loai thao tac that: nên/cho bi xoa 31 lan trong 154 cau nhan 1); (2) sua 3 bug phat hien bang parity Python-Node 9688 ban ghi: G2/G5 regex thieu case-sensitive, isdigit unicode (\"924 km²\"), JS \\b ASCII trong G6_START_BLOCK; (3) sua bug spacing G6b (\"Acho nên B\" -> \"A cho nên B\"); (4) corpus contract: G6a bi cap 12% (per-edit + window, hash blake2b deterministic), them negative control keep_prep cho cau sach bat dau Với/Qua/Nhờ — shortcut \"xoa prep dau cau\" giam 260:1 -> 9:1; (5) VGEC probe chia khoa theo nhan (seed 42, 50/50): vgec_probe_decision (228, duoc nhin nhieu lan cho go/no-go) + vgec_probe_locked (229, chi cham 1 lan trong bao cao cuoi); (6) split TUNE/FINAL giu nguyen, khoi grammar sinh lai deterministic.",
+  "finetune_pairs_count": 19426,
+  "train_expansion": {
+    "file": "data_vi/raw/wiki_expansion_train.jsonl",
+    "ngram_size": 8,
+    "references": [
+      "bmd1905/error-correction-vi/vi_processed.csv",
+      "nrl-ai/vn-spell-correction-train/train.jsonl",
+      "nrl-ai/vn-spell-correction-train/val.jsonl"
+    ],
+    "fetched_paragraphs": 9470,
+    "kept_after_ngram": 3746,
+    "flagged": 5724
+  },
+  "vgec_probe_split": {
+    "locked_at": "2026-12-01",
+    "seed": 42,
+    "decision_ratio": 0.5,
+    "stratified_by": "label",
+    "decision_file": "data_vi/vgec_probe_decision.jsonl",
+    "decision_count": 228,
+    "locked_file": "data_vi/vgec_probe_locked.jsonl",
+    "locked_count": 229,
+    "protocol": "Phan decision duoc nhin diem lap lai (zero-shot, go/no-go fine-tune, chon sieu tham so suy luan). Phan locked chi duoc cham DUNG MOT LAN trong bao cao cuoi, sau khi moi cau hinh da khoa. Moi he thong phai ghi ro chay tren phan nao."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "source": "Vietnamese Wikipedia via MediaWiki API",
+  "captured_date": "2026-12-01",
+  "license": "CC-BY-SA-4.0",
+  "attribution": "Each record retains Wikipedia title and article_id. Source URL: https://vi.wikipedia.org/?curid=<article_id_without_wiki_prefix>",
+  "revision_limitation": "API extracts were captured without per-page revision IDs; the gzip content SHA freezes the exact text used.",
+  "uncompressed_sha256": "03ad2e1cbd86f9244e7ba5c120569699125b9a6d94e754f95d140173259becf6",
+  "gzip_sha256": "4819b40f155984a42366a25762f3b1fe2ee86ccb80ea8417ba86e85afe64c67c",
+  "paragraphs": 1800
+}

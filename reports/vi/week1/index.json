@@ -1,0 +1,120 @@
+{
+  "summary.json": {
+    "full_source": "runs/vi/week1_summary.json",
+    "full_source_sha256": "ef54ce93c712e65643af00b100fe1c6223b5315bbd289d3ede1ede32e7637888",
+    "omitted_fields": [],
+    "export_sha256": "ef54ce93c712e65643af00b100fe1c6223b5315bbd289d3ede1ede32e7637888"
+  },
+  "jitter_sbert.json": {
+    "full_source": "runs/vi/week1_jitter_sbert/report.json",
+    "full_source_sha256": "b51c52f1bd41a2a09a850136bc6714d3688dd8655c111851a2049dea08f5945b",
+    "omitted_fields": [
+      "details"
+    ],
+    "export_sha256": "116b8a203a1660a306fa50f1036f5ce21b9aefbc03f81b85a1d61d7e82681570"
+  },
+  "jitter_fasttext.json": {
+    "full_source": "runs/vi/week1_jitter_fasttext/report.json",
+    "full_source_sha256": "04f18a56b589268ca2320d92b26909d4256a7ddf131daa2a93c2bab934c3c248",
+    "omitted_fields": [
+      "details"
+    ],
+    "export_sha256": "6d19fa40c9a1a7ee46f17592548ec0ce1210500aaa750314a5e5cf6a99d1dc30"
+  },
+  "overlap_all.json": {
+    "full_source": "runs/vi/week1_overlap_all/report.json",
+    "full_source_sha256": "5972cc14160e7b9658a65686e1bc61afd13081b167b525423675539d9493b9c2",
+    "omitted_fields": [
+      "flagged_ids"
+    ],
+    "export_sha256": "ee6910e4e54b663fe5e8b8f72c10bf9b22b6aa0823b081cffb986e7c1f966a49"
+  },
+  "overlap_tune.json": {
+    "full_source": "runs/vi/week1_overlap_tune/report.json",
+    "full_source_sha256": "ffc444cd923f39db2c3fff84048746f50a770b67c57b8da19db7ba69db6b4db9",
+    "omitted_fields": [
+      "flagged_ids"
+    ],
+    "export_sha256": "9c5761dd801de8ee691e5620bed7ed73561cab48cfd2d90950710d6a1226a851"
+  },
+  "probe.json": {
+    "full_source": "runs/vi/week1_probe/report.json",
+    "full_source_sha256": "3f58a71d55dba801ca9975ec116b89bff0a4425f9a423867daa7d58a65e16425",
+    "omitted_fields": [],
+    "export_sha256": "3f58a71d55dba801ca9975ec116b89bff0a4425f9a423867daa7d58a65e16425"
+  },
+  "fasttext_parity.json": {
+    "full_source": "runs/vi/week1_fasttext_parity/report.json",
+    "full_source_sha256": "a5ed06238f26bd651d2e429a11f11523cf6cfd29625ae2da56ff47b866b59730",
+    "omitted_fields": [],
+    "export_sha256": "a5ed06238f26bd651d2e429a11f11523cf6cfd29625ae2da56ff47b866b59730"
+  },
+  "data_validation.json": {
+    "full_source": "runs/vi/week1_data_validation/report.json",
+    "full_source_sha256": "7dbfe2d9238f16c16d3fa88c44663252a9f32c3e92f784f8c3f18a2ebc86b7da",
+    "omitted_fields": [],
+    "export_sha256": "7dbfe2d9238f16c16d3fa88c44663252a9f32c3e92f784f8c3f18a2ebc86b7da"
+  },
+  "run_A_full_tune.json": {
+    "full_source": "runs/vi/week1_A_full_tune/summary.json",
+    "full_source_sha256": "a66a239562a52a63bf952afe0ca6f29e8a560c570023440a2bfcf69b1704b12f",
+    "omitted_fields": [],
+    "export_sha256": "a66a239562a52a63bf952afe0ca6f29e8a560c570023440a2bfcf69b1704b12f"
+  },
+  "run_A_demo.json": {
+    "full_source": "runs/vi/week1_A_demo/summary.json",
+    "full_source_sha256": "717a4d49f7f58a544e7a77608fe6bd6fa09b420133ffade1d0683096256e6071",
+    "omitted_fields": [],
+    "export_sha256": "717a4d49f7f58a544e7a77608fe6bd6fa09b420133ffade1d0683096256e6071"
+  },
+  "manifests/week1_probe.json": {
+    "full_source": "runs/vi/week1_probe/manifest.json",
+    "full_source_sha256": "11335f544ff170d01104fd1edfda5a73340076ca1224e9a10280a90c5e577590",
+    "omitted_fields": [],
+    "export_sha256": "11335f544ff170d01104fd1edfda5a73340076ca1224e9a10280a90c5e577590"
+  },
+  "manifests/week1_jitter_sbert.json": {
+    "full_source": "runs/vi/week1_jitter_sbert/manifest.json",
+    "full_source_sha256": "fd72ca0f9dccf7ba00e2ab1ee7caf05ae7b7cb58364cfe7e346aa84975c6f517",
+    "omitted_fields": [],
+    "export_sha256": "fd72ca0f9dccf7ba00e2ab1ee7caf05ae7b7cb58364cfe7e346aa84975c6f517"
+  },
+  "manifests/week1_jitter_fasttext.json": {
+    "full_source": "runs/vi/week1_jitter_fasttext/manifest.json",
+    "full_source_sha256": "46cb5c00b7366d613cf9c5d787906de6058631057efc7b401dc1f1ed4ecc0bdb",
+    "omitted_fields": [],
+    "export_sha256": "46cb5c00b7366d613cf9c5d787906de6058631057efc7b401dc1f1ed4ecc0bdb"
+  },
+  "manifests/week1_A_full_tune.json": {
+    "full_source": "runs/vi/week1_A_full_tune/manifest.json",
+    "full_source_sha256": "7996a2b098e681fbe10a25925a8316583b44d865bcf2845df6d4a87482584802",
+    "omitted_fields": [],
+    "export_sha256": "7996a2b098e681fbe10a25925a8316583b44d865bcf2845df6d4a87482584802"
+  },
+  "manifests/week1_A_demo.json": {
+    "full_source": "runs/vi/week1_A_demo/manifest.json",
+    "full_source_sha256": "91ea81c97d0f9f0c26895a479fa5c828dd6d75170f2a7077db0255bfb32f85ab",
+    "omitted_fields": [],
+    "export_sha256": "91ea81c97d0f9f0c26895a479fa5c828dd6d75170f2a7077db0255bfb32f85ab"
+  },
+  "manifests/week1_overlap_all.json": {
+    "full_source": "runs/vi/week1_overlap_all/manifest.json",
+    "full_source_sha256": "9e6f36f4a56c1976e1345f42d1c4cdebc79b68644b6f4c478bfde5a8df8014c2",
+    "omitted_fields": [],
+    "export_sha256": "9e6f36f4a56c1976e1345f42d1c4cdebc79b68644b6f4c478bfde5a8df8014c2"
+  },
+  "manifests/week1_overlap_tune.json": {
+    "full_source": "runs/vi/week1_overlap_tune/manifest.json",
+    "full_source_sha256": "32210420fc17d95e4fd3f61e582cd9744a9dc58ff65b144705699d9ee32b303e",
+    "omitted_fields": [],
+    "export_sha256": "32210420fc17d95e4fd3f61e582cd9744a9dc58ff65b144705699d9ee32b303e"
+  },
+  "legacy_overlap.json": {
+    "full_source": "data_vi/ngram_overlap_report.json",
+    "full_source_sha256": "65ae733579a66f2d6ed14672ab9049f623419fcdb87399529253281a328e4237",
+    "omitted_fields": [
+      "flagged_ids"
+    ],
+    "export_sha256": "7ce0bc9af412fd4d7fa500f4afed8f474bb03ff724e14b24e1f99ef179fab7d9"
+  }
+}
