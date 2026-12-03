@@ -1,0 +1,132 @@
+{
+  "branch": "feat/vi-week1-complete",
+  "source_revision": "06c8f767028f9558f093ab019359ca091c2d60dc",
+  "implementation_revision": "3521a96",
+  "tests": {
+    "python_3_12": {
+      "passed": 40
+    },
+    "python_3_14": {
+      "passed": 40
+    }
+  },
+  "run_A": {
+    "run": "A",
+    "paragraphs": 8308,
+    "sentences": 15693,
+    "identity_passed": 8308,
+    "invariants_passed": 8308
+  },
+  "probe": {
+    "n": 20,
+    "unchanged": 20,
+    "unchanged_rate": 1.0,
+    "exact_gold": 0,
+    "exact_gold_rate": 0.0
+  },
+  "jitter": {
+    "sbert": {
+      "clean_noisy_cosine": {
+        "n": 500,
+        "mean": 0.963099834550975,
+        "min": 0.7709842593464704,
+        "p50": 0.9722902970829683,
+        "p95": 0.991316964502218,
+        "max": 0.9955439274965173
+      },
+      "embedding_distance": {
+        "n": 500,
+        "mean": 0.03690016544902491,
+        "min": 0.004456072503482678,
+        "p50": 0.02770970291703173,
+        "p95": 0.10483655225149205,
+        "max": 0.2290157406535296
+      },
+      "absolute_neighbor_drift": {
+        "n": 500,
+        "mean": 0.020530110145550725,
+        "min": 1.8049768050198978e-05,
+        "p50": 0.013576420004118225,
+        "p95": 0.06426772308371675,
+        "max": 0.21484673953212757
+      }
+    },
+    "fasttext": {
+      "clean_noisy_cosine": {
+        "n": 500,
+        "mean": 0.9864860429668959,
+        "min": 0.8457201994394934,
+        "p50": 0.99287234212064,
+        "p95": 0.9985641885679828,
+        "max": 0.9997968912406384
+      },
+      "embedding_distance": {
+        "n": 500,
+        "mean": 0.013513957033104118,
+        "min": 0.00020310875936158101,
+        "p50": 0.007127657879360039,
+        "p95": 0.04434019853587431,
+        "max": 0.1542798005605066
+      },
+      "absolute_neighbor_drift": {
+        "n": 500,
+        "mean": 0.011278879521558996,
+        "min": 3.4993791134807495e-06,
+        "p50": 0.006285743448976477,
+        "p95": 0.040095947182732156,
+        "max": 0.1181717500107452
+      }
+    },
+    "same_500_unique_TUNE_pairs_verified": true
+  },
+  "lambda": 0,
+  "data_validation": {
+    "hashes_valid": true,
+    "article_disjoint": true,
+    "holdout_isolated": true,
+    "unique_para_ids": 19510,
+    "counts": {
+      "train": {
+        "wiki_clean": 612,
+        "wiki_spell_A": 612,
+        "wiki_spell_B": 612,
+        "wiki_spell_C": 612,
+        "wiki_grammar_seen": 233
+      },
+      "tune": {
+        "wiki_clean": 589,
+        "wiki_spell_A": 589,
+        "wiki_spell_B": 589,
+        "wiki_spell_C": 589,
+        "wiki_grammar_seen": 231,
+        "vsec": 4671,
+        "vilexnorm": 1050
+      },
+      "final": {
+        "wiki_clean": 599,
+        "wiki_spell_A": 599,
+        "wiki_spell_B": 598,
+        "wiki_spell_C": 599,
+        "wiki_grammar_seen": 233,
+        "wiki_grammar_holdout": 178,
+        "vsec": 4670,
+        "vilexnorm": 1045
+      }
+    }
+  },
+  "remaining_gates": [
+    "cross_language_review_of_common_and_schema",
+    "grammar_corpus_below_400_per_condition_target",
+    "filter_or_stratify_reference_overlap_before_MAIN_FINAL_results",
+    "candidate_ranking_AUC_in_week_3"
+  ],
+  "report_sha256": {
+    "week1_data_validation/report.json": "7dbfe2d9238f16c16d3fa88c44663252a9f32c3e92f784f8c3f18a2ebc86b7da",
+    "week1_fasttext_parity/report.json": "a5ed06238f26bd651d2e429a11f11523cf6cfd29625ae2da56ff47b866b59730",
+    "week1_jitter_fasttext/report.json": "04f18a56b589268ca2320d92b26909d4256a7ddf131daa2a93c2bab934c3c248",
+    "week1_jitter_sbert/report.json": "b51c52f1bd41a2a09a850136bc6714d3688dd8655c111851a2049dea08f5945b",
+    "week1_overlap_all/report.json": "5972cc14160e7b9658a65686e1bc61afd13081b167b525423675539d9493b9c2",
+    "week1_overlap_tune/report.json": "ffc444cd923f39db2c3fff84048746f50a770b67c57b8da19db7ba69db6b4db9",
+    "week1_probe/report.json": "3f58a71d55dba801ca9975ec116b89bff0a4425f9a423867daa7d58a65e16425"
+  }
+}

@@ -3,4 +3,10 @@ __pycache__/
 *.py[cod]
 .env
 .venv/
+artifacts/
+.pytest_cache/
+data_vi/raw/
+data_vi/generated/
+# Generated experiment outputs; curated evidence is exported to reports/vi/week1/.
 runs/
+data_vi/ngram_overlap_report.json

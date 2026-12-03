@@ -9,252 +9,15 @@ import difflib
 import json
 import re
 import time
-import unicodedata
-from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Callable, Iterable, Sequence
 
-import requests
 
-SCHEMA_VERSION = "I.3"
-VALID_SPLITS = frozenset({"tune", "final", "train"})
+from common.schema import NoiseSlot, ParagraphRecord, SCHEMA_VERSION, VALID_SPLITS
+from common.sentence_splitter import split_sentences_with_spans
+from common.text_normalizer import normalize_nfc
 
-_ABBREVIATIONS = frozenset(
-    {
-        "tp",
-        "q",
-        "p",
-        "h",
-        "t",
-        "tx",
-        "tt",
-        "pgs",
-        "gs",
-        "ts",
-        "ths",
-        "bs",
-        "ks",
-        "cn",
-        "mr",
-        "mrs",
-        "ms",
-        "dr",
-        "prof",
-        "st",
-        "vs",
-        "vd",
-        "tr",
-        "trc",
-        "v",
-        "vv",
-        "v.v",
-        "tp.hcm",
-    }
-)
-
-_BLOCK_RE = re.compile(r"[^\r\n]+")
-_PUNCT_RE = re.compile(r"(\.{3}|…|[.!?])([\"'”’\)\]]*)")
-_CLOSING_ONLY = frozenset('"\'”’)]')
 _TOKEN_SPAN_RE = re.compile(r"\S+")
-
-
-def normalize_nfc(text: str) -> str:
-    """Normalize text to Unicode NFC once at ingestion."""
-    return unicodedata.normalize("NFC", text)
-
-
-def _prev_token_before(block: str, idx: int) -> str:
-    j = idx
-    while j > 0 and (block[j - 1].isalnum() or block[j - 1] in "._"):
-        j -= 1
-    return block[j:idx]
-
-
-def _next_nonspace_char(block: str, idx: int) -> str | None:
-    n = len(block)
-    while idx < n and block[idx].isspace():
-        idx += 1
-    return block[idx] if idx < n else None
-
-
-def split_sentences_with_spans(text: str) -> list[list[int]]:
-    """Split ``text`` into sentence character spans ``[start, end]`` using regex.
-
-    Returns exact UTF-8/Python character offsets directly without ``str.find``.
-    Handles ellipses, abbreviations (``TP.HCM``, ``PGS.TS.``), decimal/thousand
-    numbers (``1.000``, ``3.14``), quotation marks, internal newlines, and
-    trailing sentences without ending punctuation.
-    """
-    if not text or not text.strip():
-        return []
-
-    spans: list[list[int]] = []
-    for block_match in _BLOCK_RE.finditer(text):
-        b_start, b_end = block_match.span()
-        block = text[b_start:b_end]
-        b_len = len(block)
-        cur_start = 0
-
-        for m in _PUNCT_RE.finditer(block):
-            punct = m.group(1)
-            closing = m.group(2)
-            p_start = m.start()
-            p_end = m.end()
-
-            # Must be at end of line/block or followed by whitespace (not TP.HCM, 1.000, 3.14)
-            if p_end < b_len and not block[p_end].isspace():
-                continue
-
-            # Check ellipsis continuation (e.g. "Tôi đang nghĩ... rồi lại thôi.")
-            next_ch = _next_nonspace_char(block, p_end)
-            if punct in ("...", "…"):
-                if next_ch is not None and next_ch.islower():
-                    continue
-
-            # Check closing quote followed by lowercase continuation: e.g. '"Đi đi." anh nói.'
-            if closing and next_ch is not None and next_ch.islower():
-                continue
-
-            # Check abbreviations before single period (e.g. "TP. HCM", "PGS. TS.", "v.v.")
-            if punct == ".":
-                prev_tok = _prev_token_before(block, p_start).lower().strip(".")
-                if prev_tok in _ABBREVIATIONS:
-                    continue
-                # Single uppercase initial followed by space + uppercase (e.g. "N. V. An")
-                if len(prev_tok) == 1 and block[p_start - 1 : p_start].isupper():
-                    if next_ch is not None and next_ch.isupper():
-                        continue
-
-            # Valid sentence boundary
-            s = cur_start
-            e = p_end
-            while s < e and block[s].isspace():
-                s += 1
-            while e > s and block[e - 1].isspace():
-                e -= 1
-            if s < e:
-                spans.append([b_start + s, b_start + e])
-            cur_start = p_end
-
-        # Trailing segment without terminal punctuation
-        s = cur_start
-        e = b_len
-        while s < e and block[s].isspace():
-            s += 1
-        while e > s and block[e - 1].isspace():
-            e -= 1
-        if s < e:
-            spans.append([b_start + s, b_start + e])
-
-    return spans
-
-
-@dataclass
-class NoiseSlot:
-    """Single injected or annotated error slot in a paragraph (Plan I.3).
-
-    ``gold_alts`` (optional) carries the full multi-reference alternative list
-    when the source annotation allows several valid corrections (Plan V.3.1);
-    an empty string inside ``gold_alts`` marks deletion as an accepted
-    alternative. A slot with ``template="syllable_delete"`` and ``gold=""``
-    marks a deletion region whose removal restores the clean text.
-    """
-
-    pos: list[int]
-    type: str
-    level: str
-    template: str
-    gold: str
-    gold_alts: list[str] | None = None
-
-    def to_dict(self) -> dict[str, Any]:
-        data: dict[str, Any] = {
-            "pos": [int(self.pos[0]), int(self.pos[1])],
-            "type": self.type,
-            "level": self.level,
-            "template": self.template,
-            "gold": self.gold,
-        }
-        if self.gold_alts is not None:
-            data["gold_alts"] = [str(alt) for alt in self.gold_alts]
-        return data
-
-    def validate(self, text: str) -> None:
-        if len(self.pos) != 2:
-            raise ValueError(f"noise_slot.pos must have length 2, got {self.pos}")
-        start, end = self.pos
-        if not (0 <= start <= end <= len(text)):
-            raise ValueError(
-                f"noise_slot.pos {self.pos} out of bounds for text length {len(text)}"
-            )
-
-
-@dataclass
-class ParagraphRecord:
-    """Standard ``paragraphs.jsonl`` record conforming to Plan I.3."""
-
-    para_id: str
-    lang: str
-    text: str
-    split: str
-    origin: str
-    sent_spans: list[list[int]]
-    noise_slots: list[NoiseSlot] = field(default_factory=list)
-
-    def to_dict(self) -> dict[str, Any]:
-        return {
-            "para_id": self.para_id,
-            "lang": self.lang,
-            "text": self.text,
-            "split": self.split,
-            "origin": self.origin,
-            "sent_spans": [[int(s), int(e)] for s, e in self.sent_spans],
-            "noise_slots": [slot.to_dict() for slot in self.noise_slots],
-        }
-
-    def validate(self) -> None:
-        if not self.para_id:
-            raise ValueError("para_id must be non-empty")
-        if self.lang not in {"vi", "en"}:
-            raise ValueError(f"Invalid lang: {self.lang}")
-        if self.split not in VALID_SPLITS:
-            raise ValueError(f"Invalid split: {self.split}")
-        if self.text != normalize_nfc(self.text):
-            raise ValueError(f"Record {self.para_id} text is not NFC normalized")
-        prev_end = 0
-        for s, e in self.sent_spans:
-            if not (prev_end <= s < e <= len(self.text)):
-                raise ValueError(
-                    f"Invalid sent_span [{s}, {e}] in {self.para_id} (prev_end={prev_end}, len={len(self.text)})"
-                )
-            prev_end = e
-        if self.text.strip() and not self.sent_spans:
-            raise ValueError(f"Non-empty text in {self.para_id} has empty sent_spans")
-        for slot in self.noise_slots:
-            slot.validate(self.text)
-
-    @classmethod
-    def from_dict(cls, data: dict[str, Any]) -> "ParagraphRecord":
-        slots = [
-            NoiseSlot(
-                pos=list(item["pos"]),
-                type=str(item["type"]),
-                level=str(item["level"]),
-                template=str(item["template"]),
-                gold=str(item["gold"]),
-                gold_alts=[str(alt) for alt in item["gold_alts"]] if "gold_alts" in item and item["gold_alts"] is not None else None,
-            )
-            for item in data.get("noise_slots", [])
-        ]
-        return cls(
-            para_id=str(data["para_id"]),
-            lang=str(data["lang"]),
-            text=str(data["text"]),
-            split=str(data["split"]),
-            origin=str(data["origin"]),
-            sent_spans=[list(span) for span in data["sent_spans"]],
-            noise_slots=slots,
-        )
 
 
 def apply_span_replacements(
@@ -338,7 +101,7 @@ def write_paragraphs_jsonl(
     out = Path(output_path)
     out.parent.mkdir(parents=True, exist_ok=True)
     count = 0
-    with out.open("w", encoding="utf-8") as fh:
+    with out.open("w", encoding="utf-8", newline="\n") as fh:
         for rec in records:
             rec.validate()
             fh.write(json.dumps(rec.to_dict(), ensure_ascii=False) + "\n")
@@ -444,6 +207,8 @@ def download_file_with_retry(
     max_retries: int = 4,
 ) -> Path:
     """Download ``url`` to ``dest_path`` with transient-error retries."""
+    import requests
+
     dest = Path(dest_path)
     if dest.exists() and dest.stat().st_size > 0:
         return dest
