@@ -26,15 +26,19 @@ hai đầu, encoder chỉ cập nhật sau khi mở, lưu rồi nạp lại chec
 nhóm câu dev từ câu gốc. Manifest ghi microbatch, tỷ lệ cắt, peak VRAM, revision,
 seed, cấu hình — theo schema I.3 của `plan_v2.md`.
 
-Chạy smoke trên T4 (Kaggle):
-    PYTHONUTF8=1 python -m vi.finetune.train_gector \
+Chạy smoke với dữ liệu đã xuất bởi ``vi.finetune.prepare_dataset``:
+    python -X utf8 -m vi.finetune.train_gector \
+        --tags-dir runs/vi/gector_data/spelling_tags \
+        --spelling-dir runs/vi/gector_data/spelling_model \
         --revision 01daacda68afe13d83023d16ec647239e344a1e6 \
         --max-steps 100 --cold-steps 5 --micro-batch 8 --grad-accum 4 \
-        --out-dir runs/gector_smoke
+        --out-dir runs/vi/gector_smoke
 
 Chạy đầy đủ (3 epoch, cold phase 1 epoch ≈ 563 bước với batch hiệu dụng 32):
-    PYTHONUTF8=1 python -m vi.finetune.train_gector --max-steps 0 --epochs 3 \
-        --cold-steps 563 --warmup-steps 300 --out-dir runs/gector_v1
+    python -X utf8 -m vi.finetune.train_gector --max-steps 0 --epochs 3 \
+        --tags-dir runs/vi/gector_data/spelling_tags \
+        --spelling-dir runs/vi/gector_data/spelling_model \
+        --cold-steps 563 --warmup-steps 300 --out-dir runs/vi/gector_v1
 
 Ngưỡng ``τ_d``/``τ_t`` mặc định 0.5 được giữ cố định khi theo dõi dev.
 Hiệu chỉnh ngưỡng chạy trên ``select`` sau khi khóa checkpoint (mục 7).
@@ -671,7 +675,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="Train GECToR-PhoBERT hai đầu (spelling)")
     parser.add_argument("--tags-dir", default="data_vi/spelling_tags")
     parser.add_argument("--spelling-dir", default="data_vi/spelling_model")
-    parser.add_argument("--out-dir", default="runs/gector_smoke")
+    parser.add_argument("--out-dir", default="runs/vi/gector_smoke")
     parser.add_argument("--model", default=DEFAULT_MODEL)
     parser.add_argument("--revision", default=PHOBERT_REVISION, help="revision pin của encoder, ghi vào manifest")
     parser.add_argument("--max-steps", type=int, default=100, help="0 = chạy hết --epochs")

@@ -28,7 +28,7 @@ import requests
 
 from vi.data import (
     NoiseSlot,
-    ParagraphRecord,
+    ViParagraphRecord,
     apply_span_replacements,
     build_paragraph_record,
     normalize_nfc,
@@ -612,9 +612,9 @@ def build_wiki_spelling_dataset(
     levels: Sequence[str] = ("clean", "A", "B", "C"),
     seed: int = 42,
     splitter_fn: Callable[[str], list[list[int]]] = split_sentences_with_spans,
-) -> list[ParagraphRecord]:
+) -> list[ViParagraphRecord]:
     """Generate aligned clean and Level A/B/C spelling-noise ``ParagraphRecord`` objects."""
-    records: list[ParagraphRecord] = []
+    records: list[ViParagraphRecord] = []
     for idx, item in enumerate(articles):
         for lvl in levels:
             if lvl == "clean":

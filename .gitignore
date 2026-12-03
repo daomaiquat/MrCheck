@@ -10,3 +10,14 @@ data_vi/generated/
 # Generated experiment outputs; curated evidence is exported to reports/vi/week1/.
 runs/
 data_vi/ngram_overlap_report.json
+
+# Personal execution workspace and extracted experiment results.
+/local/kaggle/
+/results/
+/results.zip
+
+# Regenerable training inputs and experimental variants.
+/data_vi/spelling_tags/
+/data_vi/spelling_tags_split/
+/data_vi/spelling_model_vsecstyle/
+/data_vi/experiments_vsecstyle/

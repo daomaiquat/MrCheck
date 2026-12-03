@@ -124,7 +124,7 @@ def _vsec_template(slots: list[dict]) -> str:
 def _vsec_pairs(records: list[ParagraphRecord]) -> list[dict]:
     out: list[dict] = []
     for r in records:
-        slots = [s.to_dict() for s in r.noise_slots]
+        slots = [slot.model_dump(mode="json") for slot in r.noise_slots]
         target = rebuild_clean_text(r.text, slots)
         out.append(
             _pair(

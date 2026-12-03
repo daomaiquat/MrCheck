@@ -17,7 +17,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Iterable, Sequence
 
-from vi.data import ParagraphRecord, normalize_nfc
+from vi.data import ViParagraphRecord, normalize_nfc
 
 _WORD_TOKEN_RE = re.compile(r"\w+", flags=re.UNICODE)
 
@@ -192,7 +192,7 @@ class ReferenceNGramIndex:
         self.mark_unchecked(source_name, "unsupported file extension")
         return 0
 
-    def check_paragraph(self, record: ParagraphRecord, min_ngram_hits: int = 1) -> OverlapMatch:
+    def check_paragraph(self, record: ViParagraphRecord, min_ngram_hits: int = 1) -> OverlapMatch:
         """Check one ``ParagraphRecord`` (full text and its sentences) against the index."""
         tokens = _normalize_for_ngram(record.text)
         ngrams = list(_iter_ngram_hashes(tokens, self.ngram_size))
@@ -236,7 +236,7 @@ class ReferenceNGramIndex:
 
     def check_records(
         self,
-        records: Sequence[ParagraphRecord],
+        records: Sequence[ViParagraphRecord],
         min_ngram_hits: int = 1,
     ) -> OverlapReport:
         """Audit all ``records`` and produce an ``OverlapReport``."""
@@ -268,10 +268,10 @@ class ReferenceNGramIndex:
 
 
 def filter_overlapping_records(
-    records: Sequence[ParagraphRecord],
+    records: Sequence[ViParagraphRecord],
     index: ReferenceNGramIndex,
     min_ngram_hits: int = 1,
-) -> tuple[list[ParagraphRecord], OverlapReport]:
+) -> tuple[list[ViParagraphRecord], OverlapReport]:
     """Return ``(clean_non_overlapping_records, overlap_report)``."""
     report = index.check_records(records, min_ngram_hits=min_ngram_hits)
     flagged = set(report.flagged_ids)

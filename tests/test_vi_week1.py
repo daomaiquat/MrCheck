@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 import pytest
-from vi.data.schema import ParagraphRecord
+from common.schema import ParagraphRecord
 from scripts.run_experiment import run_a
 from vi.data import build_paragraph_record
 from vi.evaluation.zero_shot_probe import evaluate_probe, load_probe
@@ -61,9 +61,9 @@ def test_run_a_and_reject_stale_offsets(tmp_path):
 
 def test_train_not_allowed_in_exchange():
     rec = build_paragraph_record("train1", "Một câu.", "train", "wiki_clean")
-    rec.validate()
-    with pytest.raises(ValueError, match="tune/final"):
-        rec.validate_exchange()
+    assert rec.split == "train"
+    with pytest.raises(ValueError, match="tune.*final"):
+        ParagraphRecord.model_validate_json(rec.model_dump_json())
 
 
 def test_demo_has_six_sentences_and_all_spelling_levels():

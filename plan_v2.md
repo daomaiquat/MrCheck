@@ -29,10 +29,12 @@ Ba vai trò của transformer (xương kể khi bảo vệ): (1) denoising seq2s
 
 Hai nhóm trao đổi **duy nhất** qua các file JSONL dưới đây; đổi schema phải sửa Phần I và review chéo.
 
-- `paragraphs.jsonl` — mỗi dòng một đoạn: `para_id`, `lang`, `text`, `split` (`tune`/`final`), `origin` (nguồn dữ liệu), `sent_spans` (list `[start,end]` mỗi câu), và nếu là nhiễu tổng hợp: `noise_slots` (list `{pos, type, level, template, gold}` — mỗi slot nhiễu đã cài, biết trước vị trí và tham chiếu).
+- `paragraphs.jsonl` — mỗi dòng một đoạn với `para_id`, `lang`, `text`, `split` (`tune` hoặc `final`), `origin`, `sent_spans` và `noise_slots`. `sent_spans` và `noise_slots[].pos` dùng cặp `[start, end)` theo chỉ số ký tự Python trong chính `text`. Chuẩn hóa văn bản nguồn trước khi tính vị trí. Mỗi slot có `type`, `level`, `template`, `gold` và có thể có `gold_alts` là danh sách đáp án thay thế. Chuỗi rỗng trong `gold` hoặc `gold_alts` biểu thị phép xóa vùng đã đánh dấu. Phép chèn có thể dùng span rỗng `[i, i)`. Đoạn không có chú thích dùng `noise_slots: []`.
 - `candidates.jsonl` — mỗi dòng một ứng viên: `para_id`, `sent_id`, `source_text` (nguyên byte), `candidate_text` (đã qua chuẩn hóa đầu ra I.4.3), `gen_source` (tên checkpoint hoặc `original`/`canonical`), `beam_rank`, `seq_logp`, `logp_tok` (điểm mô hình theo token), `pll_tok` (điểm trôi chảy theo token).
 - `selection.jsonl` — kết quả tầng chọn: `para_id`, `selections` là list theo thứ tự câu, mỗi vị trí một mục `{sent_id, chosen, reason, n_filtered}` (`sent_id` từ 0), cờ `flags` chứa `{type, span, evidence}`.
 - `manifest.json` — mỗi lần chạy: revision mọi checkpoint và pipeline, cấu hình sinh (`num_beams`, `K`, `length_penalty`, `max_new_tokens`), trọng số, ngưỡng, seed, đường dẫn JSONL, phiên bản thư viện ghim.
+
+Hai pipeline dùng `common/schema.py` để kiểm tra định dạng trao đổi. Loader Anh và Việt xử lý định dạng nguồn trong thư mục `data/` của từng ngôn ngữ. Các split nội bộ `train`, `dev` và `select` giữ định dạng của pipeline huấn luyện tương ứng.
 
 Thư mục repo: `common/` (tách–ghép, tầng chọn, script đánh giá, schema — thuộc sở hữu chung, mọi thay đổi phải được người của nhánh kia review), `vi/`, `en/` (mỗi nhóm tự chịu). Bảng kết quả hai nhánh theo đúng một mẫu để ghép thành bảng cuối.
 

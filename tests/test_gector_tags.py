@@ -5,6 +5,9 @@ JSONL mà train sẽ đọc), không chỉ gọi ``refine`` tại chỗ — nế
 của vòng 2+ thì test vẫn phải đỏ.
 """
 
+import hashlib
+import json
+
 import pytest
 
 from vi.data.gector_tags import (
@@ -21,6 +24,7 @@ from vi.data.gector_tags import (
     tokenize_with_offsets,
     write_outputs,
 )
+from vi.finetune.prepare_dataset import prepare_gector_dataset
 
 
 def _samples(text: str, target: str, punct_mode: str = "keep") -> list[dict]:
@@ -134,7 +138,7 @@ def _write_fixture(tmp_path):
     for name, recs in rows.items():
         with open(spelling / f"{name}.jsonl", "w", encoding="utf-8") as f:
             for r in recs:
-                f.write(__import__("json").dumps(r, ensure_ascii=False) + "\n")
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
     return spelling
 
 
@@ -160,3 +164,35 @@ def test_vsec_check_uses_source_positions(tmp_path):
     check = stats["vsec_check"]
     assert check["n_slots"] == 1
     assert check["outside"] == 0
+
+
+def test_prepare_dataset_copies_splits_and_exports_tags(tmp_path):
+    source = _write_fixture(tmp_path)
+    before = {path.name: path.read_bytes() for path in source.glob("*.jsonl")}
+    output = tmp_path / "runs" / "prepared"
+    prepare_gector_dataset(source, output, punct_mode="split")
+
+    for name, data in before.items():
+        assert (source / name).read_bytes() == data
+        assert (output / "spelling_model" / name).read_bytes() == data
+        assert (output / "spelling_tags" / name).is_file()
+    manifest = json.loads((output / "dataset_manifest.json").read_text(encoding="utf-8"))
+    assert manifest["punct_mode"] == "split"
+    assert manifest["sentences_by_split"] == {"train": 2, "dev": 1, "select": 1}
+    for name, digest in manifest["files_sha256"].items():
+        assert hashlib.sha256((output / name).read_bytes()).hexdigest() == digest
+
+    with pytest.raises(FileExistsError, match="already exists"):
+        prepare_gector_dataset(source, output)
+
+
+def test_prepare_dataset_failure_publishes_no_partial_output(tmp_path):
+    source = _write_fixture(tmp_path)
+    (source / "select.jsonl").unlink()
+    output = tmp_path / "prepared"
+
+    with pytest.raises(FileNotFoundError):
+        prepare_gector_dataset(source, output)
+
+    assert not output.exists()
+    assert not list(tmp_path.glob(".prepared-*"))

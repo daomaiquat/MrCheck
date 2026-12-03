@@ -103,7 +103,7 @@ def test_apply_span_replacements_exact_roundtrip():
     noisy, slots = apply_span_replacements(clean, edits)
     assert len(slots) == 2
     for slot in slots:
-        slot.validate(noisy)
+        slot.validate_bounds(noisy)
     # Reconstruct from right to left
     reconstructed = noisy
     for slot in sorted(slots, key=lambda x: x.pos[0], reverse=True):
@@ -207,7 +207,7 @@ def test_wiki_noise_levels_and_article_split():
         assert noisy != articles[0].text
         assert len(slots) >= 1
         for slot in slots:
-            slot.validate(noisy)
+            slot.validate_bounds(noisy)
 
     ds = build_wiki_spelling_dataset(splits["tune"], split="tune", seed=42)
     assert any(r.origin == "wiki_clean" and r.noise_slots == [] for r in ds)

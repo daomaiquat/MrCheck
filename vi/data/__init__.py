@@ -13,9 +13,10 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Sequence
 
 
-from vi.data.schema import NoiseSlot, ParagraphRecord, SCHEMA_VERSION, VALID_SPLITS
+from common.schema import NoiseSlot, ParagraphRecord, SCHEMA_VERSION
 from common.sentence_splitter import split_sentences_with_spans
 from common.text_normalizer import normalize_nfc
+from vi.data.schema import VALID_SPLITS, ViParagraphRecord, parse_prepared_paragraph
 
 _TOKEN_SPAN_RE = re.compile(r"\S+")
 
@@ -76,25 +77,23 @@ def build_paragraph_record(
     noise_slots: Sequence[NoiseSlot] | None = None,
     lang: str = "vi",
     splitter_fn: Callable[[str], list[list[int]]] = split_sentences_with_spans,
-) -> ParagraphRecord:
+) -> ViParagraphRecord:
     """Create and validate a ``ParagraphRecord`` from NFC-normalized text."""
     text_nfc = normalize_nfc(text)
     sent_spans = splitter_fn(text_nfc)
-    rec = ParagraphRecord(
-        para_id=para_id,
-        lang=lang,
-        text=text_nfc,
-        split=split,
-        origin=origin,
-        sent_spans=sent_spans,
-        noise_slots=list(noise_slots or []),
-    )
-    rec.validate()
-    return rec
+    return parse_prepared_paragraph({
+        "para_id": para_id,
+        "lang": lang,
+        "text": text_nfc,
+        "split": split,
+        "origin": origin,
+        "sent_spans": sent_spans,
+        "noise_slots": list(noise_slots or []),
+    })
 
 
 def write_paragraphs_jsonl(
-    records: Iterable[ParagraphRecord],
+    records: Iterable[ViParagraphRecord],
     output_path: str | Path,
 ) -> int:
     """Validate and write ``ParagraphRecord`` items as UTF-8 JSONL."""
@@ -103,24 +102,22 @@ def write_paragraphs_jsonl(
     count = 0
     with out.open("w", encoding="utf-8", newline="\n") as fh:
         for rec in records:
-            rec.validate()
-            fh.write(json.dumps(rec.to_dict(), ensure_ascii=False) + "\n")
+            validated = parse_prepared_paragraph(rec.model_dump())
+            fh.write(json.dumps(validated.model_dump(mode="json"), ensure_ascii=False) + "\n")
             count += 1
     return count
 
 
-def read_paragraphs_jsonl(input_path: str | Path) -> list[ParagraphRecord]:
+def read_paragraphs_jsonl(input_path: str | Path) -> list[ViParagraphRecord]:
     """Read and validate a ``paragraphs.jsonl`` file."""
     path = Path(input_path)
-    records: list[ParagraphRecord] = []
+    records: list[ViParagraphRecord] = []
     with path.open("r", encoding="utf-8") as fh:
         for line in fh:
             line = line.strip()
             if not line:
                 continue
-            rec = ParagraphRecord.from_dict(json.loads(line))
-            rec.validate()
-            records.append(rec)
+            records.append(parse_prepared_paragraph(json.loads(line)))
     return records
 
 
@@ -232,6 +229,7 @@ __all__ = [
     "VALID_SPLITS",
     "NoiseSlot",
     "ParagraphRecord",
+    "ViParagraphRecord",
     "normalize_nfc",
     "split_sentences_with_spans",
     "apply_span_replacements",

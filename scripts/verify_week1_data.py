@@ -30,8 +30,6 @@ def verify(root):
             seen.add(record.para_id)
             if record.split != split:
                 raise ValueError("Split field does not match file")
-            if split != "train":
-                record.validate_exchange()
             if split != "final" and any(s.template in {"G4", "G5"} for s in record.noise_slots):
                 raise ValueError("Hold-out grammar leakage")
     return {"hashes_valid": True, "article_disjoint": True, "holdout_isolated": True,

@@ -5,8 +5,9 @@ import json
 from common.invariants import check_invariants
 from common.manifest import make_manifest, write_json
 from common.paragraph_merger import merge_sentence_spans
-from vi.data.schema import ParagraphRecord, validate_selection
+from common.schema import ParagraphRecord, SelectionItem, SelectionRecord
 from common.sentence_splitter import split_sentences_with_spans
+from vi.data.schema import validate_prepared_text
 
 
 def run_a(input_path, output_dir, seed=42):
@@ -20,22 +21,25 @@ def run_a(input_path, output_dir, seed=42):
         for line in source:
             if not line.strip():
                 continue
-            record = ParagraphRecord.from_dict(json.loads(line))
-            record.validate_exchange()
+            record = ParagraphRecord.model_validate_json(line)
+            validate_prepared_text(record)
             if record.para_id in ids:
                 raise ValueError(f"Duplicate para_id: {record.para_id}")
             ids.add(record.para_id)
             spans = split_sentences_with_spans(record.text)
-            if spans != record.sent_spans:
+            if [tuple(span) for span in spans] != record.sent_spans:
                 raise ValueError(f"Stale sentence spans: {record.para_id}")
             chosen = [record.text[s:e] for s, e in spans]
             corrected = merge_sentence_spans(record.text, spans, chosen)
             check_invariants(record.text, spans, chosen, corrected)
-            selection = {"para_id": record.para_id, "selections": [
-                {"sent_id": i, "chosen": text, "reason": "run_A_original", "n_filtered": 0}
-                for i, text in enumerate(chosen)], "flags": []}
-            validate_selection(selection)
-            selections.write(json.dumps(selection, ensure_ascii=False) + "\n")
+            selection = SelectionRecord(
+                para_id=record.para_id,
+                selections=[
+                    SelectionItem(sent_id=i, chosen=text, reason="run_A_original", n_filtered=0)
+                    for i, text in enumerate(chosen)
+                ],
+            )
+            selections.write(selection.model_dump_json() + "\n")
             outputs.write(json.dumps({"para_id": record.para_id, "text": corrected}, ensure_ascii=False) + "\n")
             count += 1
             sentences += len(spans)
