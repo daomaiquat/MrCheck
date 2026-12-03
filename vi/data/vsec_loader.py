@@ -101,11 +101,8 @@ def align_vsec_annotations(
 
         cursor = end
         is_correct = bool(item.get("is_correct", True))
-        raw_alts = [
-            normalize_nfc(str(alt))
-            for alt in item.get("alternative_syllables", [])
-            if str(alt) != ""
-        ]
+        full_alts = [normalize_nfc(str(alt)) for alt in item.get("alternative_syllables", [])]
+        raw_alts = [alt for alt in full_alts if alt != ""]
         if not is_correct and raw_alts:
             noise_slots.append(
                 NoiseSlot(
@@ -114,6 +111,7 @@ def align_vsec_annotations(
                     level="vsec",
                     template="syllable",
                     gold=raw_alts[0],
+                    gold_alts=full_alts if len(full_alts) > 1 else None,
                 )
             )
             multi_refs.append(
@@ -121,6 +119,27 @@ def align_vsec_annotations(
                     pos=[start, end],
                     current_syllable=text_nfc[start:end],
                     alternatives=raw_alts,
+                )
+            )
+        elif not is_correct:
+            # Empty-alternative annotation (deletion/merge error, e.g. duplicated
+            # words or a stray syllable whose only fix is removal). Emitting a
+            # deletion slot keeps I.8 honest: without it, a system that correctly
+            # removes the syllable is penalized as a false positive at an
+            # unannotated position. The slot span absorbs one adjacent space so
+            # applying ``gold=""`` reconstructs the clean sentence exactly.
+            del_start, del_end = start, end
+            if end < n and text_nfc[end].isspace():
+                del_end = end + 1
+            elif start > 0 and text_nfc[start - 1].isspace():
+                del_start = start - 1
+            noise_slots.append(
+                NoiseSlot(
+                    pos=[del_start, del_end],
+                    type="spell",
+                    level="vsec",
+                    template="syllable_delete",
+                    gold="",
                 )
             )
 
@@ -165,10 +184,14 @@ def load_vsec_entries(
                 continue
             raw_items.append((idx, text_nfc, slots, multi_refs))
 
-    # Stratified split by error-count stratum (Plan V.3.1)
+    # Stratified split by error-count stratum (Plan V.3.1).
+    # The stratum key counts *substitution* slots only (template="syllable"):
+    # deletion slots (syllable_delete) must not influence stratification, or
+    # the TUNE/FINAL assignment locked in split_lock.json would shift.
     by_stratum: dict[str, list[int]] = defaultdict(list)
     for pos_idx, (_, _, slots, _) in enumerate(raw_items):
-        by_stratum[_error_stratum(len(slots))].append(pos_idx)
+        n_subs = sum(1 for slot in slots if slot.template == "syllable")
+        by_stratum[_error_stratum(n_subs)].append(pos_idx)
 
     rng = random.Random(seed)
     split_by_idx: dict[int, str] = {}

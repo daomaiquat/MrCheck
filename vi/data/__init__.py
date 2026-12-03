@@ -151,22 +151,33 @@ def split_sentences_with_spans(text: str) -> list[list[int]]:
 
 @dataclass
 class NoiseSlot:
-    """Single injected or annotated error slot in a paragraph (Plan I.3)."""
+    """Single injected or annotated error slot in a paragraph (Plan I.3).
+
+    ``gold_alts`` (optional) carries the full multi-reference alternative list
+    when the source annotation allows several valid corrections (Plan V.3.1);
+    an empty string inside ``gold_alts`` marks deletion as an accepted
+    alternative. A slot with ``template="syllable_delete"`` and ``gold=""``
+    marks a deletion region whose removal restores the clean text.
+    """
 
     pos: list[int]
     type: str
     level: str
     template: str
     gold: str
+    gold_alts: list[str] | None = None
 
     def to_dict(self) -> dict[str, Any]:
-        return {
+        data: dict[str, Any] = {
             "pos": [int(self.pos[0]), int(self.pos[1])],
             "type": self.type,
             "level": self.level,
             "template": self.template,
             "gold": self.gold,
         }
+        if self.gold_alts is not None:
+            data["gold_alts"] = [str(alt) for alt in self.gold_alts]
+        return data
 
     def validate(self, text: str) -> None:
         if len(self.pos) != 2:
@@ -231,6 +242,7 @@ class ParagraphRecord:
                 level=str(item["level"]),
                 template=str(item["template"]),
                 gold=str(item["gold"]),
+                gold_alts=[str(alt) for alt in item["gold_alts"]] if "gold_alts" in item and item["gold_alts"] is not None else None,
             )
             for item in data.get("noise_slots", [])
         ]
