@@ -4,8 +4,8 @@ from pathlib import Path
 import json
 from common.invariants import check_invariants
 from common.manifest import make_manifest, write_json
-from common.paragraph_merger import merge_paragraph
-from common.schema import ParagraphRecord, validate_selection
+from common.paragraph_merger import merge_sentence_spans
+from vi.data.schema import ParagraphRecord, validate_selection
 from common.sentence_splitter import split_sentences_with_spans
 
 
@@ -29,7 +29,7 @@ def run_a(input_path, output_dir, seed=42):
             if spans != record.sent_spans:
                 raise ValueError(f"Stale sentence spans: {record.para_id}")
             chosen = [record.text[s:e] for s, e in spans]
-            corrected = merge_paragraph(record.text, spans, chosen)
+            corrected = merge_sentence_spans(record.text, spans, chosen)
             check_invariants(record.text, spans, chosen, corrected)
             selection = {"para_id": record.para_id, "selections": [
                 {"sent_id": i, "chosen": text, "reason": "run_A_original", "n_filtered": 0}

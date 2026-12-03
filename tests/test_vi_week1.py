@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 import pytest
-from common.schema import ParagraphRecord
+from vi.data.schema import ParagraphRecord
 from scripts.run_experiment import run_a
 from vi.data import build_paragraph_record
 from vi.evaluation.zero_shot_probe import evaluate_probe, load_probe

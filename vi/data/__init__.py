@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Sequence
 
 
-from common.schema import NoiseSlot, ParagraphRecord, SCHEMA_VERSION, VALID_SPLITS
+from vi.data.schema import NoiseSlot, ParagraphRecord, SCHEMA_VERSION, VALID_SPLITS
 from common.sentence_splitter import split_sentences_with_spans
 from common.text_normalizer import normalize_nfc
 

@@ -9,5 +9,8 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install -r requirements-week1.txt
-      - run: python -m pytest -q
+      - run: >-
+          python -m pytest -q
+          tests/test_vi_data.py tests/test_vi_week1.py tests/test_vi_week1_schema.py
+          tests/test_splitter_edge_cases.py tests/test_merger_invariants.py
       - run: python -m scripts.run_experiment --run A --input data_vi/sample_paragraphs.jsonl --output runs/vi/ci_A

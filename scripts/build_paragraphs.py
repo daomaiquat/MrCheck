@@ -1,84 +1,132 @@
-"""Reproducible CPU data build; existing locked data is never overwritten."""
 import argparse
-from collections import Counter
-from pathlib import Path
 import json
-from common.manifest import file_sha256, make_manifest, write_json
-from vi.data import build_paragraph_record, write_paragraphs_jsonl
-from vi.data.grammar_noise import build_grammar_dataset
-from vi.data.wiki_noise import (CleanArticleParagraph, build_wiki_spelling_dataset,
-                                fetch_wikipedia_paragraphs, load_clean_paragraphs_from_file,
-                                split_by_article)
+import sys
+from pathlib import Path
 
-SEED_TITLES = ["Việt Nam", "Hà Nội", "Thành phố Hồ Chí Minh", "Đà Nẵng", "Huế",
-               "Đà Lạt", "Hải Phòng", "Cần Thơ", "Vịnh Hạ Long", "Sông Hồng",
-               "Sông Cửu Long", "Lịch sử Việt Nam", "Văn hóa Việt Nam", "Tiếng Việt",
-               "Giáo dục Việt Nam", "Kinh tế Việt Nam", "Địa lý Việt Nam", "Sinh học",
-               "Vật lý học", "Hóa học", "Toán học", "Máy tính", "Internet", "Trái Đất",
-               "Mặt Trời", "Hệ Mặt Trời", "Nước", "Nông nghiệp", "Cà phê", "Lúa"]
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from common.jsonl import write_jsonl
+from common.schema import ParagraphRecord
+from common.sentence_splitter import split_sentences
+from en.data.paragraph_builder import ParagraphBuilder
 
 
-def build(args):
-    out = Path(args.output)
-    if out.exists() and any(out.iterdir()):
-        raise FileExistsError(f"Refuse to overwrite data directory: {out}")
-    out.mkdir(parents=True, exist_ok=True)
-    inputs = []
-    if args.wiki_input:
-        articles = load_clean_paragraphs_from_file(args.wiki_input)
-        inputs.append(args.wiki_input)
-    elif args.fetch_wiki:
-        articles = fetch_wikipedia_paragraphs(seed_titles=SEED_TITLES, n_random_pages=0,
-                                              max_paragraphs=2000)
-    else:
-        raise ValueError("Specify --wiki-input or --fetch-wiki")
-    if not articles:
-        raise ValueError("No usable Wikipedia paragraphs")
-    raw_path = out / "wiki_clean_source.jsonl"
-    raw_path.write_text("".join(json.dumps(vars(a), ensure_ascii=False) + "\n" for a in articles), encoding="utf-8", newline="\n")
-    split_articles = split_by_article(articles, ratios={"train": .34, "tune": .33, "final": .33}, seed=args.seed)
-    counts, files = {}, []
-    for split, subset in split_articles.items():
-        records = build_wiki_spelling_dataset(subset, split=split, seed=args.seed)
-        records += build_grammar_dataset(subset, split=split, seed=args.seed)
-        if args.vsec and split != "train":
-            from vi.data.vsec_loader import load_vsec_entries
-            records += [e.record for e in load_vsec_entries(args.vsec, seed=args.seed) if e.record.split == split]
-        if args.vilexnorm and split != "train":
-            from vi.data.vilexnorm_loader import load_vilexnorm_entries
-            records += [e.record for e in load_vilexnorm_entries(args.vilexnorm) if e.record.split == split]
-        path = out / f"paragraphs_{split}.jsonl"
-        write_paragraphs_jsonl(records, path)
-        files.append(path)
-        counts[split] = dict(Counter(r.origin for r in records))
-    if args.vsec:
-        inputs.append(args.vsec)
-    if args.vilexnorm:
-        inputs.extend(Path(args.vilexnorm) / f for f in ("dev.csv", "test.csv"))
-    inputs.append(raw_path)
-    write_json(out / "build_manifest.json", make_manifest(
-        run="data_build", seed=args.seed, inputs=inputs,
-        config={"source": "local" if args.wiki_input else "MediaWiki live snapshot",
-                "wiki_titles": SEED_TITLES if args.fetch_wiki else None,
-                "grammar_generator": "local_G1_G5_rules_no_LLM",
-                "counts": counts, "target_per_condition_split": 400,
-                "below_target": {s: {k: n for k, n in c.items() if k.startswith("wiki_") and n < 400}
-                                 for s, c in counts.items()},
-                "overlap_audit": "not_run_requires_reference_corpora"}))
-    write_json(out / "split_lock.json", {"seed": args.seed, "counts_by_split": counts,
-        "grammar_holdout_templates": ["G4", "G5"],
-        "wiki_articles_by_split": {s: sorted({a.article_id for a in subset}) for s, subset in split_articles.items()},
-        "files_sha256": {p.name: file_sha256(p) for p in [*files, raw_path]}})
-    return counts
+def build_english(input_dir: Path, output_dir: Path, annotator_id: int):
+    builder = ParagraphBuilder()
+    output_dir.mkdir(parents=True, exist_ok=True)
+
+    paragraphs_by_split = {"tune": [], "final": []}
+    references_by_split = {"tune": [], "final": []}
+    stats = {"files": [], "tune": {}, "final": {}}
+
+    files = sorted(input_dir.glob("*.json"))
+
+    for path in files:
+        if path.name.endswith(".train.json"):
+            split = "tune"
+        elif path.name.endswith(".dev.json"):
+            split = "final"
+        else:
+            continue
+
+        dataset = builder.build_dataset([path], annotator_id)
+
+        file_stats = dataset["file_stats"][0]
+        stats["files"].append(file_stats)
+
+        for item in dataset["paragraphs"]:
+            if item["excluded"] or not item["alignment"]["matched"]:
+                continue
+
+            source = item["source"]
+            gold = item["gold"]
+            spans = split_sentences(source)
+
+            para_id = (
+                f"{path.stem}:{item['essay_id']}:"
+                f"{item['paragraph_index']}"
+            )
+
+            record = ParagraphRecord(
+                para_id=para_id,
+                lang="en",
+                text=source,
+                split=split,
+                origin=f"wi+locness:{path.stem}",
+                sent_spans=spans,
+            )
+
+            paragraphs_by_split[split].append(record)
+
+            references_by_split[split].append({
+                "para_id": para_id,
+                "gold": gold,
+                "source_file": path.name,
+                "essay_id": item["essay_id"],
+                "paragraph_index": item["paragraph_index"],
+                "cefr": item["cefr"],
+            })
+
+    for split in ("tune", "final"):
+        paragraph_path = output_dir / f"{split}.paragraphs.jsonl"
+        reference_path = output_dir / f"{split}.references.jsonl"
+
+        write_jsonl(paragraphs_by_split[split], paragraph_path)
+
+        with reference_path.open("w", encoding="utf-8") as file:
+            for record in references_by_split[split]:
+                file.write(json.dumps(record, ensure_ascii=False) + "\n")
+
+        stats[split] = {
+            "paragraphs": len(paragraphs_by_split[split]),
+            "references": len(references_by_split[split]),
+        }
+
+    with (output_dir / "build_stats.json").open(
+        "w", encoding="utf-8"
+    ) as file:
+        json.dump(stats, file, ensure_ascii=False, indent=2)
+
+    print(json.dumps(stats, ensure_ascii=False, indent=2))
+
+
+def build(input_dir=None, output_dir=None, annotator_id=0, *, args=None):
+    """Build English data from paths or Vietnamese data from its CLI namespace."""
+    options = args if args is not None else input_dir
+    if isinstance(options, argparse.Namespace):
+        from scripts.build_vi_paragraphs import build as build_vietnamese
+
+        return build_vietnamese(options)
+    return build_english(input_dir, output_dir, annotator_id)
+
+
+def main():
+    vi_flags = {"--wiki-input", "--fetch-wiki", "--vsec", "--vilexnorm"}
+    if any(option.partition("=")[0] in vi_flags for option in sys.argv[1:]):
+        from scripts.build_vi_paragraphs import main as vn_main
+
+        return vn_main()
+    parser = argparse.ArgumentParser(
+        epilog="For Vietnamese data, use --wiki-input or --fetch-wiki. "
+               "See python -m scripts.build_vi_paragraphs --help."
+    )
+    parser.add_argument(
+        "--input-dir",
+        type=Path,
+        default=ROOT / "data_english_tham khảo" / "wi+locness" / "json",
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        default=ROOT / "data" / "processed" / "en",
+    )
+    parser.add_argument("--annotator-id", type=int, default=0)
+
+    args = parser.parse_args()
+
+    build(args.input_dir, args.output_dir, args.annotator_id)
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    group = parser.add_mutually_exclusive_group(required=True)
-    group.add_argument("--wiki-input")
-    group.add_argument("--fetch-wiki", action="store_true")
-    parser.add_argument("--vsec")
-    parser.add_argument("--vilexnorm")
-    parser.add_argument("--output", required=True)
-    parser.add_argument("--seed", type=int, default=42)
-    print(json.dumps(build(parser.parse_args()), ensure_ascii=False))
+    main()
