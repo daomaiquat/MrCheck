@@ -81,10 +81,49 @@ Hoàn thành khi có cặp báo cáo zero-shot/LoRA trên cùng VGEC decision, m
 
 ### 3. Ghép pipeline đoạn và đánh giá
 
-1. **Điền `vi/pipeline.py` theo schema dùng chung.** Tách câu lấy span trên đúng văn bản đã dùng để tính offset. Sinh ứng viên bmd1905 và GECToR, thêm LoRA nếu GO, đưa qua pool, điều kiện giữ tên/số/ngày, chấm điểm, chọn và ghép theo span. Tái sử dụng [run_template.py](https://github.com/daomaiquat/MrCheck/blob/65bf5936cb65cdc936baed7b6f15d6fdd3e5c824/common/run_template.py), [paragraph_merger.py](https://github.com/daomaiquat/MrCheck/blob/65bf5936cb65cdc936baed7b6f15d6fdd3e5c824/common/paragraph_merger.py) và [invariants.py](https://github.com/daomaiquat/MrCheck/blob/65bf5936cb65cdc936baed7b6f15d6fdd3e5c824/common/invariants.py). Trả `SelectionRecord` cùng đoạn đã sửa.
-2. **Bổ sung điểm và lý do loại.** Hoàn thiện `vi/fluency_scorer.py` cho PhoBERT PLL hoặc tái sử dụng phần chấm trong [topk_pool_eval.py](https://github.com/daomaiquat/MrCheck/blob/3df5d0974528c488155afffeb94ab1a9bcb4a968/vi/evaluation/topk_pool_eval.py). Ghi điểm mô hình gốc riêng và hiệu chỉnh theo nguồn trước khi gộp. Điểm sinh của bmd1905 và xác suất tag của GECToR có thang khác nhau. Lưu số ứng viên bị loại theo lý do, dự phòng câu gốc và số ca cắt token để debug.
-3. **Chạy A, B, C và Oracle trên Wiki paragraph TUNE.** A kiểm tách–ghép. B đo từng nguồn, độ phủ top‑K và ứng viên trùng. C chọn trọng số, margin và guardrail trên Wiki paragraph TUNE. Chấm slot P/R/F₁ theo nhóm chính tả, ngữ pháp cùng tỷ lệ câu sạch bị sửa. Sau khi C ổn, chạy D bằng cách đưa ứng viên thuật ngữ chuẩn từ [term_normalizer.py](https://github.com/daomaiquat/MrCheck/blob/65bf5936cb65cdc936baed7b6f15d6fdd3e5c824/common/term_normalizer.py) vào cùng pool. Thử E/F theo điều kiện AUC và jitter đã ghi trong plan. [Thang chạy Việt](plan_v2.md#v5-thang-chạy-và-lịch-tuần)
-4. **Khóa từng cấu hình trước FINAL.** VSEC FINAL dùng cho bảng slot chính tả, có tách cặp đã gặp và chưa gặp. VGEC locked **229 câu** dùng cho bảng lỗi thật cuối cùng. Ghi một lượt chấm cho mỗi cấu hình đã khóa, giữ nguyên các tệp trong [split_lock.json](https://github.com/daomaiquat/MrCheck/blob/3df5d0974528c488155afffeb94ab1a9bcb4a968/data_vi/split_lock.json).
+#### Gói demo để ghép pipeline
+
+Để bắt đầu ghép pipeline trên CPU, dùng một đoạn nhiều câu và ứng viên đã sinh từ **một checkpoint, top‑1**. Có thể dùng đoạn `demo_vi_six` trong fixture sẵn có. Lưu các tệp dưới đây, chẳng hạn trong `runs/vi/demo_handoff/`. [Fixture demo](data_vi/fixtures/demo_paragraphs.jsonl)
+
+| Tệp | Nội dung |
+| --- | --- |
+| `paragraphs.jsonl` | Đoạn đầu vào UTF‑8 theo `ParagraphRecord`, kèm `para_id`, `text`, `sent_spans` và `noise_slots` nếu có. |
+| `candidates.jsonl` | Một dòng `CandidateRecord` cho mỗi ứng viên. `sent_id` bắt đầu từ 0, `source_text` khớp chính xác với `text[start:end]` của câu, `gen_source` nhận diện nguồn. Điểm chưa có có thể để `null` hoặc bỏ trường. Pool tự thêm câu gốc ở mọi vị trí. |
+| `manifest.json` | Phiên bản hoặc checksum checkpoint, tokenizer, mã nguồn và cấu hình giải mã đã dùng để xuất ứng viên. |
+
+Ví dụ minh họa định dạng `paragraphs.jsonl` với hai câu.
+
+```jsonl
+{"para_id":"demo_vi_two","lang":"vi","split":"tune","origin":"demo_fixture","text":"Lan mua 2 quyển sắch.\nLan giữ hóa đơn.","sent_spans":[[0,21],[22,38]],"noise_slots":[{"pos":[16,20],"type":"spell","level":"A","template":"demo_typo","gold":"sách"}]}
+```
+
+Ví dụ `candidates.jsonl` tương ứng. Câu 0 có một ứng viên, câu 1 được giữ nguyên nhờ câu gốc trong pool.
+
+```jsonl
+{"para_id":"demo_vi_two","sent_id":0,"source_text":"Lan mua 2 quyển sắch.","candidate_text":"Lan mua 2 quyển sách.","gen_source":"gector","beam_rank":0}
+```
+
+Khi cập nhật checkpoint, đổi ngưỡng hoặc tăng top‑K, xuất lại ứng viên theo cùng schema JSONL và ghi revision, cấu hình mới trong manifest. Với cùng đoạn đầu vào, giữ `para_id`, `sent_id` và `source_text` để chạy lại cùng pipeline. Nếu đổi kiến trúc hoặc tokenizer, cập nhật adapter phía sinh ứng viên. Khi đưa nhiều nguồn hoặc nhiều bản checkpoint vào cùng pool, đặt `gen_source` riêng cho từng nguồn hoặc bản. [Schema JSONL](common/schema.py)
+
+#### Các bước ghép và kiểm thử
+
+1. **Chạy A trên fixture của repo.** Runner hiện có nhận `--run A` và trả `selection.jsonl`, `paragraphs_corrected.jsonl`, `summary.json`, `manifest.json`. Kỳ vọng `identity_passed` và `invariants_passed` bằng số đoạn. [Runner](scripts/run_experiment.py) · [Báo cáo Run A mẫu](reports/vi/week1/run_A_demo.json)
+
+   ```powershell
+   python -X utf8 -m scripts.run_experiment --run A --input data_vi/fixtures/demo_paragraphs.jsonl --output runs/vi/paragraph_demo_a
+   ```
+
+2. **Thêm đường chạy đọc ứng viên từ file trong `vi/pipeline.py`.** Dùng `read_jsonl(path, model)` để kiểm schema. Ghép ứng viên vào đoạn theo `para_id`, rồi dùng `sent_id` và span sẵn có để kiểm câu nguồn. Với đầu vào văn bản mới, chuẩn hóa NFC trước khi tách câu và tính span. Loại đầu ra rỗng hoặc tách thành nhiều câu, rồi tạo pool. Để lọc tên/số/ngày, lấy nhóm `ENTITY` và `NUM_DATE` từ `multiset_signature` của câu gốc và ứng viên, giữ cả các giá trị lặp khi điền `CandidateFeatures` theo khóa `(sent_id, candidate_text)`. Sau khi chọn, tạo một `SelectionItem` cho mỗi câu theo thứ tự, ghép bằng `merge_paragraph`, kiểm bằng `check_invariants` và trả `SelectionRecord` cùng đoạn đã sửa. [JSONL](common/jsonl.py) · [Pool](common/candidate_pool.py) · [NER Việt](vi/ner_extractor.py) · [Bộ lọc](common/constraints.py) · [Ghép đoạn](common/paragraph_merger.py) · [Bất biến](common/invariants.py)
+3. **Làm Run B trước khi nối điểm.** Với từng nguồn, chọn ứng viên hợp lệ có `beam_rank` nhỏ nhất và giữ câu gốc khi hết ứng viên. Gói demo ở trên phải sửa `sắch` thành `sách`, giữ nguyên `Lan`, số `2`, câu thứ hai và dấu xuống dòng. Kiểm thêm ca ứng viên đổi `2` thành `3` bị loại, hai câu trùng nhau giữ đủ vị trí và ứng viên trùng được gộp trong pool. Đo độ phủ và độ trùng **theo nguồn từ dữ liệu trước khi gộp**, vì pool chung chỉ giữ một bản khi hai nguồn sinh cùng câu.
+
+#### Sau khi demo chạy
+
+| Bước | Việc và tiêu chí bàn giao |
+| --- | --- |
+| **B và Oracle** | Cố định danh sách `para_id` từ các đoạn có `origin` bắt đầu bằng `wiki_` trong `paragraphs_tune.jsonl`. Chạy B theo nguồn và Oracle chọn theo gold trên cùng tập ứng viên đã lưu, báo độ phủ trước/sau lọc. Giữ một danh sách đoạn chung cho các bảng so sánh và ghi rõ ID thiếu nếu có. [Tập TUNE](data_vi/paragraphs_tune.jsonl) |
+| **C và đối chứng** | Nối PhoBERT PLL vào pipeline, có thể tái sử dụng phần chấm ở `topk_pool_eval.py`. Dùng `run_paragraph` làm mẫu luồng xử lý. Bộ chấm hiện tại chuẩn hóa cả pool theo câu. Với C, hiệu chỉnh điểm theo nguồn trên Wiki paragraph TUNE, tính điểm cho câu gốc và áp margin trước khi chọn. Chạy hai đối chứng bỏ PLL và bỏ lọc multiset, cùng đối chứng đổi LM chấm PLL khi pool có GECToR theo plan. [Luồng mẫu](common/run_template.py) · [PLL](vi/evaluation/topk_pool_eval.py) · [Thang chạy Việt](plan_v2.md#v5-thang-chạy-và-lịch-tuần) |
+| **D, E/F** | Sau khi C ổn, thêm ứng viên thuật ngữ chuẩn vào pool của D để qua chung bước lọc/chọn. Chạy E/F nếu AUC và jitter đạt điều kiện trong plan. [Thuật ngữ](common/term_normalizer.py) · [Thang chạy Việt](plan_v2.md#v5-thang-chạy-và-lịch-tuần) |
+| **Lưu bảng và khóa** | Lưu `candidates.jsonl`, `selection.jsonl`, `paragraphs_corrected.jsonl` và manifest dưới `runs/vi/<run>/`. Báo slot P/R/F₁ theo chính tả/ngữ pháp, tỷ lệ câu sạch bị sửa, số ứng viên bị loại theo lý do và số ca câu vượt giới hạn token. Khóa cấu hình trên TUNE rồi chấm một lượt cho mỗi cấu hình đã khóa. Dùng VSEC FINAL cho bảng chính tả có tách cặp đã gặp/chưa gặp, dùng VGEC locked **229 câu** cho lỗi thật và giữ nguyên checksum dữ liệu. [Khóa dữ liệu](data_vi/split_lock.json) |
 
 **Tái lập lượt FINAL chính tả theo khóa cũ.** [Lệnh `gector_experiment final`](https://github.com/daomaiquat/MrCheck/blob/3df5d0974528c488155afffeb94ab1a9bcb4a968/vi/evaluation/gector_experiment.py) kiểm tra cả SHA‑256 code, dữ liệu, checkpoint, tokenizer và cài đặt chạy. Mã trong workspace đã thay đổi từ lúc tạo khóa. Bundle gốc (tệp cục bộ) đã được đối chiếu và chứa đủ **8/8 tệp code** khớp khóa. Dùng bản nguồn và môi trường tương ứng trong thư mục chạy riêng nếu tái lập khóa này. Giữ nguyên manifest cũ. Pipeline mới cần kiểm chứng TUNE và khóa riêng trước lượt FINAL của nó.
 
