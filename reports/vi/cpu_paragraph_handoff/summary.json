@@ -1,0 +1,167 @@
+{
+  "scope": "CPU integration smoke; not full TUNE or FINAL",
+  "branch": "feat/vi-cpu-paragraph-handoff",
+  "implementation_revision": "7ad3111f12d8c9498a8dd69f7615b8090356cb18",
+  "tests": {
+    "passed": 137,
+    "skipped": 1,
+    "skip_reason": "conditional test requires exported tag-keep data"
+  },
+  "run_A": {
+    "run": "A",
+    "paragraphs": 2,
+    "sentences": 12,
+    "identity_passed": 2,
+    "invariants_passed": 2
+  },
+  "contract_fixture": {
+    "paragraphs": 1,
+    "sentences": 2,
+    "correction": {
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "n_paragraphs": 1,
+      "n_changed_paragraphs": 1,
+      "n_exact_paragraphs": 1
+    },
+    "gold_slot_candidate_coverage": {
+      "gold_slots": 1,
+      "covered_before_multiset": 1,
+      "covered_after_multiset": 1,
+      "recall_before_multiset": 1.0,
+      "recall_after_multiset": 1.0,
+      "note": "Union over structurally valid candidates, not a realizable joint oracle selection."
+    },
+    "raw_candidate_position_coverage": 0.5,
+    "valid_candidate_position_coverage": 0.5,
+    "raw_duplicate_rate": 0.0,
+    "totals": {
+      "sentences": 2,
+      "raw_rows": 1,
+      "raw_covered_positions": 1,
+      "valid_covered_positions": 1,
+      "raw_duplicate_rows": 0,
+      "normalized_duplicate_rows": 0,
+      "pool_generated_rows": 1,
+      "selected_changes": 1
+    },
+    "rejections": {},
+    "clean_sentences": 1,
+    "changed_clean_sentences": 0,
+    "clean_sentence_change_rate": 0.0,
+    "clean_paragraphs": 0,
+    "changed_clean_paragraphs": 0
+  },
+  "checkpoint_demo": {
+    "paragraphs": 2,
+    "sentences": 12,
+    "correction": {
+      "tp": 7,
+      "fp": 2,
+      "fn": 26,
+      "precision": 0.7777777777777778,
+      "recall": 0.21212121212121213,
+      "f1": 0.3333333333333333,
+      "n_paragraphs": 2,
+      "n_changed_paragraphs": 2,
+      "n_exact_paragraphs": 0
+    },
+    "gold_slot_candidate_coverage": {
+      "gold_slots": 33,
+      "covered_before_multiset": 8,
+      "covered_after_multiset": 7,
+      "recall_before_multiset": 0.24242424242424243,
+      "recall_after_multiset": 0.21212121212121213,
+      "note": "Union over structurally valid candidates, not a realizable joint oracle selection."
+    },
+    "raw_candidate_position_coverage": 0.75,
+    "valid_candidate_position_coverage": 0.5,
+    "raw_duplicate_rate": 0.0,
+    "totals": {
+      "sentences": 12,
+      "raw_rows": 9,
+      "raw_covered_positions": 9,
+      "valid_covered_positions": 6,
+      "raw_duplicate_rows": 0,
+      "normalized_duplicate_rows": 0,
+      "pool_generated_rows": 8,
+      "selected_changes": 6
+    },
+    "rejections": {
+      "paragraph_boundary": 1,
+      "entity_multiset": 2
+    },
+    "clean_sentences": 3,
+    "changed_clean_sentences": 0,
+    "clean_sentence_change_rate": 0.0,
+    "clean_paragraphs": 0,
+    "changed_clean_paragraphs": 0
+  },
+  "live_demo_parity": {
+    "bundle_candidate_parity": true,
+    "rows": 9,
+    "comparison_fields": [
+      "para_id",
+      "sent_id",
+      "source_text",
+      "candidate_text",
+      "beam_rank"
+    ],
+    "gen_source": "renamed_gector_keep_0p5_e8_to_identify_checkpoint"
+  },
+  "TUNE": {
+    "source": "gector_keep_0p5_e8",
+    "configuration": {
+      "preserve_entities": true,
+      "preserve_numbers": true,
+      "protect_initial_capital": true
+    },
+    "overall": {
+      "paragraphs": 20,
+      "sentences": 73,
+      "correction": {
+        "tp": 20,
+        "fp": 5,
+        "fn": 33,
+        "precision": 0.8,
+        "recall": 0.37735849056603776,
+        "f1": 0.5128205128205128,
+        "n_paragraphs": 20,
+        "n_changed_paragraphs": 10,
+        "n_exact_paragraphs": 5
+      },
+      "gold_slot_candidate_coverage": {
+        "gold_slots": 53,
+        "covered_before_multiset": 20,
+        "covered_after_multiset": 20,
+        "recall_before_multiset": 0.37735849056603776,
+        "recall_after_multiset": 0.37735849056603776,
+        "note": "Union over structurally valid candidates, not a realizable joint oracle selection."
+      },
+      "raw_candidate_position_coverage": 0.2328767123287671,
+      "valid_candidate_position_coverage": 0.2328767123287671,
+      "raw_duplicate_rate": 0.0,
+      "totals": {
+        "sentences": 73,
+        "raw_rows": 17,
+        "raw_covered_positions": 17,
+        "valid_covered_positions": 17,
+        "raw_duplicate_rows": 0,
+        "normalized_duplicate_rows": 0,
+        "pool_generated_rows": 17,
+        "selected_changes": 17
+      },
+      "rejections": {},
+      "clean_sentences": 39,
+      "changed_clean_sentences": 1,
+      "clean_sentence_change_rate": 0.02564102564102564,
+      "clean_paragraphs": 4,
+      "changed_clean_paragraphs": 0
+    }
+  },
+  "FINAL": "not_run; inference ZIP has no selection_lock and lacks 3 of 8 legacy experiment code paths"
+}

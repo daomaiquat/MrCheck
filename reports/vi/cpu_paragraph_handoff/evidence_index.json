@@ -1,0 +1,46 @@
+{
+  "bundle_audit.json": {
+    "full_source": "runs/vi/cpu_handoff_bundle_audit/report.json",
+    "source_sha256": "23d06b680a0c1ab1feebbed08cc4b77131325a1aa3480977b84ac430c03796fd",
+    "export_sha256": "23d06b680a0c1ab1feebbed08cc4b77131325a1aa3480977b84ac430c03796fd"
+  },
+  "tune_list.json": {
+    "full_source": "runs/vi/cpu_handoff_tune_list/tune_list.json",
+    "source_sha256": "3acd2167c7f4f01f25c8acbcceb6d23f052e82414cd8fe1144b10b6a114ec269",
+    "export_sha256": "3acd2167c7f4f01f25c8acbcceb6d23f052e82414cd8fe1144b10b6a114ec269"
+  },
+  "tune_manifest.json": {
+    "full_source": "runs/vi/cpu_handoff_committed_B_tune/manifest.json",
+    "source_sha256": "c07cc5dd2917280a5bfaf09a95d1cd028eb99a08f212dcbd18e79de7252a0aa9",
+    "export_sha256": "c07cc5dd2917280a5bfaf09a95d1cd028eb99a08f212dcbd18e79de7252a0aa9"
+  },
+  "demo_manifest.json": {
+    "full_source": "runs/vi/cpu_handoff_committed_bundle_demo/manifest.json",
+    "source_sha256": "d330812390dec477e5250fc4adb054c06e910ec9294d92145f3c9b80132dc88a",
+    "export_sha256": "d330812390dec477e5250fc4adb054c06e910ec9294d92145f3c9b80132dc88a"
+  },
+  "demo_selection.jsonl": {
+    "full_source": "runs/vi/cpu_handoff_committed_bundle_demo/source_00/selection.jsonl",
+    "source_sha256": "53f417b221c01a7b95c1f3f7bd94c70147d854d049d7f9db93efe9d47be2920c",
+    "export_sha256": "d863e390a9c3b900fb4341591e01ef55d0af2ef31921239bfab912670b6199fe"
+  },
+  "demo_corrected.jsonl": {
+    "full_source": "runs/vi/cpu_handoff_committed_bundle_demo/source_00/paragraphs_corrected.jsonl",
+    "source_sha256": "528f61dfdda1cf44dc761a609fcbb3dde1c60437d230caf22a07e0418c428d39",
+    "export_sha256": "528f61dfdda1cf44dc761a609fcbb3dde1c60437d230caf22a07e0418c428d39"
+  },
+  "demo_candidates.jsonl": {
+    "full_source": "artifacts/vi_keep_0p5_infer/demo/candidates.jsonl",
+    "source_sha256": "2b9af150d4d1986b4987aa2bf5eabe7c23f27336a2daca2d46fef2e9443c8508",
+    "export_sha256": "2b9af150d4d1986b4987aa2bf5eabe7c23f27336a2daca2d46fef2e9443c8508"
+  },
+  "requirements-freeze.txt": {
+    "full_source": "artifacts/cpu_handoff_environment.txt",
+    "source_sha256": "2af2a803167be005e63954d805025c9b5535a9989041e08feb05912f4b1aacca",
+    "export_sha256": "284734a6d64bf263ee36a0586d840df9b4f55977f9d54d5017834932f2de05cb"
+  },
+  "original_archive": {
+    "path": "D:/mrcheck_vi_keep_0p5_infer.zip",
+    "sha256": "a81c157690ea5735bea57e4174bd63debd3befc5c76b4145b0954d0a393f4cdc"
+  }
+}
