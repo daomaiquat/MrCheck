@@ -21,3 +21,6 @@ data_vi/ngram_overlap_report.json
 /data_vi/spelling_tags_split/
 /data_vi/spelling_model_vsecstyle/
 /data_vi/experiments_vsecstyle/
+
+# Local execution journal, as requested by the paragraph handoff.
+/progress.md
