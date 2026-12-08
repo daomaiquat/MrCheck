@@ -14,8 +14,10 @@ __pycache__/
 
 # Local run outputs, downloaded/promoted checkpoints and demo bundles
 /artifacts/
+artifacts/
 /checkpoints/
 /runs/
+runs/
 *.pt
 *.safetensors
 
@@ -23,6 +25,19 @@ __pycache__/
 /data/vi/raw/*
 !/data/vi/raw/wiki_expansion_train.jsonl
 /data/vi/generated/
+data_vi/raw/
+data_vi/generated/
+data_vi/ngram_overlap_report.json
 
 # Legacy data locations
 /VGEC 2026_v*.json
+
+# Personal execution workspace and extracted experiment results.
+/local/kaggle/
+/results.zip
+
+# Regenerable training inputs and experimental variants.
+/data_vi/spelling_tags/
+/data_vi/spelling_tags_split/
+/data_vi/spelling_model_vsecstyle/
+/data_vi/experiments_vsecstyle/
