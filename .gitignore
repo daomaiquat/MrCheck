@@ -14,3 +14,6 @@ __pycache__/
 .env
 .venv/
 .ipynb_checkpoints/
+
+*.zip
+.pytest_cache/
