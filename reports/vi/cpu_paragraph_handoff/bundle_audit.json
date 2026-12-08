@@ -1,0 +1,59 @@
+{
+  "inference_bundle_valid": true,
+  "bundle_code_hashes": {
+    "common/__init__.py": true,
+    "common/schema.py": true,
+    "common/jsonl.py": true,
+    "common/paragraph_merger.py": true,
+    "common/sentence_splitter.py": true,
+    "common/text_normalizer.py": true,
+    "vi/__init__.py": true,
+    "vi/data/__init__.py": true,
+    "vi/data/schema.py": true,
+    "vi/data/gector_tags.py": true,
+    "vi/evaluation/__init__.py": true,
+    "vi/evaluation/calibrate_gector.py": true,
+    "vi/evaluation/slot_metrics.py": true,
+    "vi/finetune/__init__.py": true,
+    "vi/finetune/train_gector.py": true
+  },
+  "checkpoint_hashes": {
+    "model.pt": true,
+    "tokenizer_config.json": true,
+    "vocab.txt": true,
+    "bpe.codes": true,
+    "added_tokens.json": true
+  },
+  "demo_hashes": {
+    "paragraphs.jsonl": true,
+    "candidates.jsonl": true,
+    "selection.jsonl": true,
+    "paragraphs_corrected.jsonl": true
+  },
+  "legacy_FINAL": {
+    "selection_lock_present": false,
+    "code_files_present": [
+      "vi/data/__init__.py",
+      "vi/data/gector_tags.py",
+      "vi/finetune/train_gector.py",
+      "vi/evaluation/calibrate_gector.py",
+      "vi/evaluation/slot_metrics.py"
+    ],
+    "code_files_missing": [
+      "vi/data/spelling_dataset.py",
+      "vi/evaluation/gector_experiment.py",
+      "vi/candidate_generators/bmd1905_generator.py"
+    ],
+    "runtime_required_by_demo": {
+      "device": "cpu",
+      "threads": 2,
+      "python": "3.12.6",
+      "torch": "2.12.1+cpu",
+      "transformers": "5.14.1",
+      "pydantic": "2.14.1",
+      "offline": true
+    },
+    "status": "not_reproduced"
+  },
+  "decision": "Use inference bundle for TUNE integration; original lock, full original source, locked data and scoring runtime are required to reproduce legacy FINAL. Do not replace or relax old checksums."
+}

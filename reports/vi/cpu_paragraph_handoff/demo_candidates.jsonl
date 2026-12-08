@@ -1,0 +1,9 @@
+{"para_id":"demo_vi_six","sent_id":2,"source_text":"Chúng tôi nghien cuu ngôn ngữ học tại trường đại học.","candidate_text":"Chúng tôi nghĩa của ngôn ngữ học tại trường đại học.","gen_source":"gector","beam_rank":0}
+{"para_id":"demo_vi_six","sent_id":3,"source_text":"Mọi người ko thể bỏ qua việc phát triển giáo dục.","candidate_text":"Mọi người không thể bỏ qua việc phát triển giáo dục.","gen_source":"gector","beam_rank":0}
+{"para_id":"demo_vi_six","sent_id":4,"source_text":"Nguyễn Văn An đang làm bài tập trnog thư viện.","candidate_text":"Nguyễn Văn An đang làm bài tập trong thư viện.","gen_source":"gector","beam_rank":0}
+{"para_id":"demo_vi_dense","sent_id":0,"source_text":"TP.HCM ccó 1.000 học sinh thaam gxia chương trình từ năm 1970.","candidate_text":"TP.HCM có 1.000 học sinh thaam gia chương trình từ năm 1970.","gen_source":"gector","beam_rank":0}
+{"para_id":"demo_vi_dense","sent_id":1,"source_text":"Hinệ nnay, TPHCM tjếp tục mở rộng chương trnh giáo dục.","candidate_text":"Hinệ nnay, TPHCM tjếp tục mở rộng chương trình giáo dục.","gen_source":"gector","beam_rank":0}
+{"para_id":"demo_vi_dense","sent_id":2,"source_text":"Chhúng ôti nghwiên ứcu ngn gnữ hrọc tại trường đại hsọc.","candidate_text":"Trời ông nghwiên ứcu người gia hrọc tại trường đại học","gen_source":"gector","beam_rank":0}
+{"para_id":"demo_vi_dense","sent_id":3,"source_text":"ọMi ngời không tểh bỏ qua việ phát triển giá dục.","candidate_text":"ọMi ngời không thể bỏ qua việc phát triển giá dục.","gen_source":"gector","beam_rank":0}
+{"para_id":"demo_vi_dense","sent_id":4,"source_text":"Nguyễễn Vnă An đsng lsàm bào tập trong thư viện.","candidate_text":"Nguyễễn Việt An được lsàm bào tập trong thư viện.","gen_source":"gector","beam_rank":0}
+{"para_id":"demo_vi_dense","sent_id":5,"source_text":"AAnh ấy sfẽ công bốố kế quả vào ngà mai.","candidate_text":"Anh ấy sinh công bốố kế quả vào ngà mai.","gen_source":"gector","beam_rank":0}
