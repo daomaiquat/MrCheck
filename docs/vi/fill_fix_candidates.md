@@ -2,7 +2,7 @@
 
 Cập nhật 2026-12-05. Tài liệu thiết kế để đọc lại trước khi làm: mở rộng nguồn ứng viên cho hai loại slot **sai** (thay từ) và **thiếu** (điền từ), đo bằng CPU trước khi đụng tới huấn luyện. [Kế hoạch chung](../../plan_v2.md) · [Kiến trúc GECToR tiếng Việt](spelling_model_architecture.md) · [progress.md](../../progress.md)
 
-Tài liệu này **độc lập với lượt GPU đối chứng bmd1905-v2** (gói và notebook bàn giao tại `local/kaggle/gector/bmd1905_v2/`, đang chờ chạy trên Kaggle). Khi `sacrebleu_test.json` về, đối chiếu thêm trần OOV bên dưới với delta thực tế.
+Tài liệu này **không còn phụ thuộc lượt GPU đối chứng bmd1905-v2**. Theo quyết định ngân sách 2026-12-08, lượt Kaggle 105.000 bước trên bmd1905-v2 **đã hủy**; trần OOV 14,99% đo trên CPU (mục 1) vẫn là tham chiếu, không chờ `sacrebleu_test.json`. Ưu tiên dồn vào hoàn thiện model chính tả GECToR (tầng chọn + bucket B + FINAL).
 
 ## 1. Vì sao làm: nút thắt đã đo, không phải phỏng đoán
 
@@ -87,6 +87,6 @@ Tầng 2/3 không gỡ được detect (bucket B, +25,9) và unseen (5,39%): hai
 - **Train seq2seq mới từ đầu** cho vai trò này: bmd1905 đã là đối chứng sẵn; nếu cần sinh tự do, hướng đúng là tag-then-generate (tagger xử lý phần lớn, slot OOV chuyển cho generator nhỏ) — chỉ mở khi tầng 2/3 hết dư địa.
 - **Đổi checkpoint, decoder hoặc SELECT đã khóa** giữa lượt đo — mọi so sánh mất nghĩa.
 
-## 7. Ghi chú chờ kết quả Kaggle
+## 7. Ghi chú: lượt đối chứng bmd1905-v2 đã hủy
 
-Khi `sacrebleu_test.json` về (lượt GPU 105.000 bước, `local/kaggle/gector/bmd1905_v2/exports/`): đọc `model_gector.sacrebleu`, `model_bmd1905.sacrebleu`, `delta`; đối chiếu trần OOV 14,99% — nếu khoảng cách nằm trong trần đó thì kiến trúc được xác nhận ở quy mô lớn và tài liệu này là đúng việc ưu tiên tiếp theo.
+Theo quyết định ngân sách 2026-12-08, **không chạy** lượt GPU 105.000 bước trên bmd1905-v2, nên sẽ không có `sacrebleu_test.json`. Các số đo CPU của lượt chuẩn bị vẫn giữ làm tham chiếu: trần OOV 14,99% và phân loại nhãn thiếu (mục 1). bmd1905 giữ vai zero-shot đã đo (baseline + nguồn ứng viên). Không chờ kết quả Kaggle; tiếp tục thẳng theo thứ tự: đo/ghép tầng chọn (mục 4), song song train nhiễu 2 seed cho bucket B (mục 5), rồi khóa cấu hình và chấm VSEC FINAL một lần.

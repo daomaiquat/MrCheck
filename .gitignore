@@ -36,6 +36,10 @@ data_vi/ngram_overlap_report.json
 /local/kaggle/
 /results.zip
 
+# Kaggle bundles for long-running tasks (zips, notebooks, manifests) — local only,
+# built by scripts/package_kaggle_bundle.py.
+/kaggle/
+
 # Regenerable training inputs and experimental variants.
 /data_vi/spelling_tags/
 /data_vi/spelling_tags_split/

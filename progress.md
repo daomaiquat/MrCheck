@@ -1,6 +1,45 @@
 # Progress — MrCheck (nhánh tiếng Việt)
 
-Cập nhật 2026-12-05. [Kế hoạch chung](plan_v2.md) · [Hợp đồng trainer GECToR](docs/vi/spelling_model_architecture.md)
+Cập nhật 2026-12-09. [Kế hoạch chung](plan_v2.md) · [Hợp đồng trainer GECToR](docs/vi/spelling_model_architecture.md)
+
+## Bàn giao phiên mới — trạng thái nhánh tiếng Việt (2026-12-05)
+
+Tài liệu dẫn đường: `docs/vi/fill_fix_candidates.md` (thiết kế ba tầng + gate 60/70), `plan_v2.md` mục I.5–I.8. Bốn kết quả đo của chu kỳ vừa rồi (chi tiết ở các mục dưới): (1) quy tắc phủ 97,3% nhóm A, chỉ 5/1.185 slot FN cần sinh tự do thật; (2) kho âm tiết 28.002/5.694 attested, nhóm A 98,0%; (3) trần oracle mở rộng 67,19% (tau_option 0,01); (4) **mở k thật + n-gram: 72,35% (1.206/1.667) — vượt gate 70%, tầng chọn được phép xây**.
+
+**Quyết định đã chốt:** dữ liệu train nhánh chính = tự tổng hợp; MLM giữ hai vai chấm-trong-pool và sinh-top-k-tại-slot; không train seq2seq mới; FINAL nguyên trạng cho tới khi cấu hình mới khóa xong.
+
+**Cập nhật ngân sách (2026-12-08):** **hủy lượt đối chứng Kaggle 105.000 bước trên bmd1905-v2** vì không đủ ngân sách GPU. Toàn bộ những phần đã đo trên CPU của lượt chuẩn bị (kiểm dữ liệu, nối CSV vào trainer, trần OOV 14,99%) vẫn giữ làm tham chiếu; bmd1905 chỉ còn vai **zero-shot đã đo** (baseline + nguồn ứng viên). Mọi ưu tiên dồn vào hoàn thiện model chính tả GECToR.
+
+**Việc kế tiếp, theo thứ tự:**
+
+| # | Việc | Dấu hiệu xong |
+|---|---|---|
+| 1 | **Tầng chọn mức slot, bản tuyến tính** trên pool của lượt 4: điểm = w1·z(model) + z(PLL); đặc trưng model cho ứng viên quy tắc = p_MLM tại slot + tiền nghiệm bảng nhầm lẫn + p_detect; KEEP luôn là ứng viên; quét w1/margin trên SELECT; cap nguồn theo điểm; guardrail Wiki sạch và bmd1905; 2 ablation I.7 | **Đã chạy full SELECT trên Kaggle (2026-12-09): F₁ 41,95%, +2,42 điểm so lượt khóa; Wiki sạch 1/43, bmd1905 không tệ hơn; wrapper khớp 100%.** |
+| 2 | (Song song, độc lập với 1) **Nâng cấp `vi/data/vsec_style_noise.py` sinh cặp CHƯA GẶP** bằng permutation trên kho âm tiết (`vi/data/syllable_inventory.py` — kho dùng chung) → `extra_train` mới + manifest + test → 4 lượt GPU qua `vi/evaluation/gector_seed_experiment.py` | gỡ bucket B: 337 slot dưới detect 0,05 mà không nguồn ứng viên với tới |
+| 3 | Sau 1 nếu còn dư địa: **ranker logistic** — train trên nhiễu tổng hợp (wiki TUNE + vsec_style_noise), grouped CV theo cặp sai→đúng VÀ câu gốc; KHÔNG train trên SELECT | — |
+| 4 | Sau khi khóa cấu hình tầng chọn + checkpoint: **chấm VSEC FINAL đúng một lần**, tách cặp đã gặp/chưa gặp trong train, báo sửa oan Wiki sạch | bảng chính thức FINAL + manifest khóa |
+
+**Lệnh tái lập các phép đo** (CPU, từ gốc repo):
+`python -X utf8 -m vi.evaluation.fn_source_coverage --output runs/vi/gector_diagnosis/fn_source_coverage.json` ·
+`python -X utf8 -m vi.data.syllable_inventory` (xuất `data/vi/generated/syllable_inventory.json`, gitignored) ·
+`python -X utf8 -m vi.evaluation.topk_pool_eval --checkpoint-dir checkpoints/vi/gector_followup/keep_0p5 --output runs/vi/gector_diagnosis/topk_ext_openk_select.json --skip-pll --extended --tau-option 0.001 --threads 8` (full SELECT ~30 phút; smoke: thêm `--limit 60`).
+
+**File của chu kỳ này** (chưa commit — working tree còn các thay đổi `en/`, `.github/`, `STRUCTURE.md`, `common/schema.py` không thuộc việc này, rà trước khi commit): `vi/evaluation/fn_source_coverage.py`, `vi/evaluation/topk_pool_eval.py` (chế độ `--extended` + `BigramContinuation`), `vi/data/syllable_inventory.py`, `tests/test_syllable_inventory.py`, báo cáo trong `runs/vi/gector_diagnosis/` (`fn_source_coverage.json`, `syllable_inventory.json` tại `data/vi/generated/`, `topk_ext_select.json`, `topk_ext_openk_select.json` + 2 smoke). Toàn repo 358 test pass ở cuối chu kỳ.
+
+## Bước 0 xong + Việc 1 lên Kaggle: wrapper tái lập khóa, tier tuyến tính đóng gói (2026-12-08)
+
+**Bước 0 — xong.** Wrapper `vi/candidate_generators/gector_generator.py` tái lập đúng **482 TP / 290 FP / 1.185 FN** trên SELECT qua toàn bộ đường wrapper (đóng 1.393 dòng thành paragraph I.3 → export ứng viên → ghép `merge_sentence_spans` → VsecScorer), 0/1.393 row lệch so decoder khóa; decode trực tiếp cùng lúc cũng tái lập 482/290/1185. **Lỗi tìm thấy và đã sửa**: wrapper áp `normalize_generated` (I.4.3) lên đầu ra GECToR — phép gộp khoảng trắng trước dấu câu méo token (9 row, "người dân ." → "người dân.") và làm lệch còn 480/320/1187 (F1 38,91). Tagger mức token phải xuất đúng `" ".join(tokens)` nguyên văn; chuẩn hóa I.4.3 chỉ dành cho sinh văn tự do (bmd1905_generator giữ nguyên). Script kiểm chứng `vi/evaluation/verify_gector_wrapper.py`, báo cáo `runs/vi/gector_wrapper_check/report.json`; `decoder.json` cạnh checkpoint được sinh idempotent từ selection_lock.json và hash-check mỗi lượt chạy.
+
+**Việc 1 — tier tuyến tính viết xong, lượt chấm full SELECT chuyển sang Kaggle.** `vi/evaluation/slot_selection.py`: pool vòng 0 đúng trần 72,35% (vị trí detect ≥ 0,05 có thẻ p ≥ 0,001) + nguồn quy tắc skeleton/confusion/edit1/copy_case (tái dùng `RuleCandidates`) + MLM PhoBERT mask-tại-slot (một forward/vị trí, cấp p cho ứng viên quy tắc) + n-gram tiếp nối, **cap theo điểm từng nguồn** (mỗi nguồn giữ top theo model_raw — edit1 từ ~68 xuống 3/vị trí; tag top-5, MLM top-5, insert top-3), KEEP luôn là ứng viên. Điểm = **w1·z(model) + z(PLL)**, z hoá trong pool của câu; ứng viên quy tắc mang model_raw = log p_MLM(tại slot) + log prior(bảng nhầm lẫn cặp VSEC train, sàn 1/tổng cặp) + log p_detect; thẻ GECToR dùng log p_thẻ, KEEP dùng log p_keep; kích hoạt sửa khi hơn KEEP một margin (fire trên mọi vị trí cùng lúc, vòng 0). Cổng PLL giữ top-4/vị trí theo model-margin (kèm thẻ tốt nhất). Quét w1 ∈ {0, 0,5, 1, 2, 4, 8} × margin ∈ {0…2}; guardrail câu sạch Wiki 43 câu cùng đường ống (bank PLL riêng), sàn bmd1905 27,74; **2 ablation plan I.7**: bỏ PLL, và PLL bằng BARTpho-syllable teacher-forced (ghim revision `36eee8b`, logp per-row từ logits — không dùng loss trung bình batch; riêng lược bỏ `<s>` khỏi labels). Smoke 60 câu nhất quán giữa repo và bundle (baseline 25/11/35; tier chọn w1=4/m=1,5 F1 50,51 vs 52,08 — smoke nhỏ, không khái quát).
+
+Lượt SELECT full (bundle Kaggle GPU, nguồn kết quả đã tải về `results (8)/`) giữ đúng baseline khóa trên 1.393 câu: **482 TP / 290 FP / 1.185 FN, P 62,44% / R 28,91% / F₁ 39,52%**. Pool gồm 1.923 vị trí, 165.453 ứng viên quy tắc trước cap và 7.692 ứng viên sống sót sau cap; tầng chọn quét 6 trọng số × 7 margin. Cấu hình được chọn theo guardrail: **w1=4, margin=0,75, PLL bật**, 1.003 vị trí sửa; SELECT **560 TP / 443 FP / 1.107 FN, P 55,83% / R 33,59% / F₁ 41,95%**, tăng **2,42 điểm F₁** so lượt khóa và cao hơn bmd1905 zero-shot **27,74%**. Số câu Wiki sạch bị sửa là **1**, bằng ngưỡng khóa 1/43.
+
+- Tốt nhất trong grid có PLL trước guardrail: w1=4, margin=0, F₁ **42,31%** (571/461/1.096); cấu hình được chọn ở margin 0,75 vẫn đạt F₁ 41,95% và giữ Wiki sạch ở mức cho phép.
+- Ablation bỏ PLL đạt tối đa **40,91%** (w1=8, margin=0,25; 548/464/1.119), thấp hơn cấu hình PLL được chọn. Ablation dùng BARTpho làm PLL đạt tối đa **35,02%**; không thay PLL PhoBERT.
+- Theo bucket ở cấu hình chọn: 438/482 lỗi vốn được sửa vẫn đúng (90,87%); nhóm thẻ gold dưới ngưỡng tăng từ 0 lên 81/209; nhóm chọn sai thẻ 39/392; nhóm chưa phát hiện 0/435; nhóm không biểu diễn được 2/149. Kết quả cải thiện recall chủ yếu đến từ mở rộng pool/tầng chọn, còn FN do chưa phát hiện vẫn là trần chính.
+- Báo cáo đầy đủ, gồm grid/ablation và checksum: `results (8)/slot_selection_select.json`. Kiểm wrapper trong `results (8)/verify_wrapper/report.json`: 1.393/1.393 dòng khớp, 0 khác biệt; direct decode và wrapper đều **482/290/1.185**, F₁ 39,52%. Checkpoint/model hash: `e708c44d977ed52952dff2fdadb267eabce2d601539a93e1b5dd0996ff1e78f6`; SELECT hash: `246d0116baa42c82a65b2e691dd2ad37a42ac25d7491a2d8bc2f5bf4d1fb6920`.
+
+Quy ước mới ghi vào **AGENTS.md** ("Long-Running Tasks and Kaggle Bundles"): việc đo/train dự kiến >1 giờ CPU phải tự đóng gói bằng `scripts/package_kaggle_bundle.py` chạy trên Kaggle, local chỉ giữ smoke `--limit`; `/kaggle/` đã vào .gitignore. Test mới `tests/test_slot_selection.py` + `tests/test_verify_gector_wrapper.py` (13 test, gồm regression chặn normalize trong wrapper); `test_vietnamese_pipeline` + `test_gector_experiment` 31 test pass.
 
 ## Mở k thật + n-gram tiếp nối: trần oracle vượt gate 70% (2026-12-05, CPU, không train)
 

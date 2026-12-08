@@ -8,7 +8,6 @@ from pathlib import Path
 from common.jsonl import read_jsonl, write_jsonl
 from common.manifest import file_sha256, make_manifest, write_json
 from common.schema import CandidateRecord, ParagraphRecord
-from common.text_normalizer import normalize_generated
 
 
 def read_decoder(checkpoint):
@@ -79,7 +78,10 @@ def export_candidates(paragraphs_path, checkpoint, output, *, source="gector_kee
         if before == after:
             counts["unchanged_decode"] += 1
             continue
-        candidate = normalize_generated(" ".join(after), text)
+        # GECToR là tagger mức token: chuỗi token sau giải mã đã là dạng chuẩn —
+        # không áp normalize_generated của I.4.3 (sinh văn tự do) vì phép gộp
+        # "dấu câu rời" làm méo token và phá tái lập SELECT đã khóa.
+        candidate = " ".join(after)
         if not candidate.strip():
             counts["empty"] += 1
             continue
@@ -87,7 +89,7 @@ def export_candidates(paragraphs_path, checkpoint, output, *, source="gector_kee
             counts["sentence_count"] += 1
             continue
         if candidate == text:
-            counts["unchanged_after_normalization"] += 1
+            counts["unchanged_after_join"] += 1
             continue
         rows.append(CandidateRecord(para_id=para_id, sent_id=sent_id, source_text=text,
             candidate_text=candidate, gen_source=source, beam_rank=0))
