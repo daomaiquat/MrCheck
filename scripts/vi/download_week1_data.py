@@ -9,11 +9,11 @@ from common.manifest import file_sha256, write_json
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--lock", default="data_vi/week1_sources.json")
+    parser.add_argument("--lock", default="data/vi/snapshots/week1_sources.json")
     args = parser.parse_args()
     lock_path = Path(args.lock)
     locked = json.loads(lock_path.read_text(encoding="utf-8")) if lock_path.exists() else {}
-    root = Path("data_vi/raw")
+    root = Path("data/vi/raw")
     root.mkdir(parents=True, exist_ok=True)
     provenance = {}
     sources = [("VSEC2021/VSEC", "Dataset/VSEC.jsonl", "VSEC.jsonl"),
@@ -29,7 +29,10 @@ def main():
         url = f"https://raw.githubusercontent.com/{repo}/{revision}/{source}"
         response = requests.get(url, timeout=60)
         response.raise_for_status()
-        path = root / target
+        target_path = Path(target)
+        if target.startswith("ViLexNorm/"):
+            target_path = Path("vilexnorm", target_path.name)
+        path = root / target_path
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(response.content)
         provenance[target] = {"url": url, "revision": revision, "sha256": file_sha256(path)}

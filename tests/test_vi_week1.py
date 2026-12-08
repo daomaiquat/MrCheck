@@ -1,7 +1,7 @@
 import json
 from pathlib import Path
 import pytest
-from vi.data.schema import ParagraphRecord
+from common.schema import ParagraphRecord
 from scripts.run_experiment import run_a
 from vi.data import build_paragraph_record
 from vi.evaluation.zero_shot_probe import evaluate_probe, load_probe
@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_probe_fixed_templates_and_metric_denominators():
-    rows = load_probe(ROOT / "data_vi/fixtures/grammar_probe_20.jsonl")
+    rows = load_probe(ROOT / "data/vi/fixtures/grammar_probe_20.jsonl")
     result = evaluate_probe(rows, lambda text: text)
     assert result["overall"] == {"n": 20, "unchanged": 20, "unchanged_rate": 1,
                                   "exact_gold": 0, "exact_gold_rate": 0}
@@ -48,10 +48,10 @@ def test_jitter_measures_pair_and_neighbor_drift():
 
 
 def test_run_a_and_reject_stale_offsets(tmp_path):
-    result = run_a(ROOT / "data_vi/sample_paragraphs.jsonl", tmp_path / "run")
+    result = run_a(ROOT / "data/vi/benchmarks/sample_paragraphs.jsonl", tmp_path / "run")
     assert result["paragraphs"] == 16
     assert result["identity_passed"] == 16
-    rows = [json.loads(x) for x in (ROOT / "data_vi/sample_paragraphs.jsonl").read_text(encoding="utf-8").splitlines()]
+    rows = [json.loads(x) for x in (ROOT / "data/vi/benchmarks/sample_paragraphs.jsonl").read_text(encoding="utf-8").splitlines()]
     rows[0]["sent_spans"][0][1] -= 1
     bad = tmp_path / "stale.jsonl"
     bad.write_text(json.dumps(rows[0]), encoding="utf-8")
@@ -61,21 +61,21 @@ def test_run_a_and_reject_stale_offsets(tmp_path):
 
 def test_train_not_allowed_in_exchange():
     rec = build_paragraph_record("train1", "Một câu.", "train", "wiki_clean")
-    rec.validate()
-    with pytest.raises(ValueError, match="tune/final"):
-        rec.validate_exchange()
+    assert rec.split == "train"
+    with pytest.raises(ValueError, match="tune.*final"):
+        ParagraphRecord.model_validate_json(rec.model_dump_json())
 
 
 def test_demo_has_six_sentences_and_all_spelling_levels():
     from vi.data import read_paragraphs_jsonl
-    records = read_paragraphs_jsonl(ROOT / "data_vi/fixtures/demo_paragraphs.jsonl")
+    records = read_paragraphs_jsonl(ROOT / "data/vi/fixtures/demo_paragraphs.jsonl")
     assert len(records) == 2
     assert all(len(r.sent_spans) == 6 for r in records)
     assert {slot.level for slot in records[0].noise_slots} == {"A", "B", "C"}
 
 
 def test_streaming_overlap_matches_known_reference(tmp_path):
-    from scripts.audit_week1_overlap import audit
+    from scripts.vi.audit_week1_overlap import audit
     record = build_paragraph_record("p", "Hệ thống giao thông công cộng phát triển rất nhanh. Một câu khác.", "tune", "wiki_clean")
     path = tmp_path / "reference.jsonl"
     path.write_text(json.dumps({"input": "Hệ thống giao thông công cộng phát triển rất nhanh."}), encoding="utf-8")
@@ -87,9 +87,9 @@ def test_streaming_overlap_matches_known_reference(tmp_path):
 def test_frozen_gzip_snapshot_and_rebuild(tmp_path):
     from argparse import Namespace
     from scripts.build_paragraphs import build
-    from scripts.verify_week1_data import verify
+    from scripts.vi.verify_week1_data import verify
     from vi.data.wiki_noise import load_clean_paragraphs_from_file
-    snapshot = ROOT / "data_vi/snapshots/wiki_week1.jsonl.gz"
+    snapshot = ROOT / "data/vi/snapshots/wiki_week1.jsonl.gz"
     articles = load_clean_paragraphs_from_file(snapshot)
     assert len(articles) == 1800
     # Three source articles suffice to test all splits without rebuilding the full corpus in CI.

@@ -26,18 +26,25 @@ def get_sentences(text, spans=None):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--split", choices=["tune", "final"], default="tune")
-    parser.add_argument("--data-dir", type=Path, default=ROOT / "data" / "processed" / "en")
+    parser.add_argument("--data-dir", type=Path, help="Paragraphs and references (default: data/en/processed)")
+    parser.add_argument(
+        "--prediction-dir",
+        type=Path,
+        help="Corrected paragraphs (default: --data-dir when provided, else runs/en/baseline)",
+    )
     args = parser.parse_args()
+    data_dir = args.data_dir or ROOT / "data" / "en" / "processed"
+    prediction_dir = args.prediction_dir or args.data_dir or ROOT / "runs" / "en" / "baseline"
 
     paragraphs = read_jsonl(
-        args.data_dir / f"{args.split}.paragraphs.jsonl",
+        data_dir / f"{args.split}.paragraphs.jsonl",
         ParagraphRecord,
     )
     references = read_jsonl_dict(
-        args.data_dir / f"{args.split}.references.jsonl"
+        data_dir / f"{args.split}.references.jsonl"
     )
     predictions = read_jsonl_dict(
-        args.data_dir / f"{args.split}.corrected.jsonl"
+        prediction_dir / f"{args.split}.corrected.jsonl"
     )
 
     reference_map = {item["para_id"]: item["gold"] for item in references}

@@ -50,12 +50,12 @@ Mô hình nhỏ này chỉ kiểm bộ đọc; số liệu jitter dùng cc.vi.30
 
 ## Dữ liệu và các giới hạn còn lại
 
-`data_vi/split_lock.json` và báo cáo overlap của branch gốc được giữ nguyên.
+`data/vi/benchmarks/split_lock.json` và báo cáo overlap của branch gốc được giữ nguyên.
 Lock được track trong Git; báo cáo overlap đầy đủ chỉ giữ ở máy, bản tổng hợp
 không chứa danh sách ID nằm ở `reports/vi/week1/legacy_overlap.json`.
 Do file đầy đủ của lần chạy cũ không được commit, không tuyên bố khôi phục đúng
-hash cũ. Bộ mới là snapshot độc lập ở `data_vi/generated/week1_release/`, có lock
-riêng `data_vi/week1_split_lock.json`, seed 42 và Wikipedia chia theo bài.
+hash cũ. Bộ mới là snapshot độc lập ở `data/vi/generated/week1_release/`, có lock
+riêng `data/vi/snapshots/week1_split_lock.json`, seed 42 và Wikipedia chia theo bài.
 
 | Nguồn | TRAIN | TUNE | FINAL |
 |---|---:|---:|---:|
@@ -114,31 +114,31 @@ thành đường dẫn interpreter tương ứng; các lệnh dưới đây dùn
 ```powershell
 python -m pip install -r requirements-week1.txt
 python -m pytest -q
-python -m scripts.download_week1_data
-python -m scripts.build_paragraphs --wiki-input data_vi/snapshots/wiki_week1.jsonl.gz --vsec data_vi/raw/VSEC.jsonl --vilexnorm data_vi/raw/ViLexNorm --output data_vi/generated/rebuild
-python -m scripts.verify_week1_data --data-dir data_vi/generated/rebuild
-python -m scripts.run_experiment --run A --input data_vi/generated/rebuild/paragraphs_tune.jsonl --output runs/vi/rebuild_A
+python -m scripts.vi.download_week1_data
+python -m scripts.build_paragraphs --wiki-input data/vi/snapshots/wiki_week1.jsonl.gz --vsec data/vi/raw/VSEC.jsonl --vilexnorm data/vi/raw/vilexnorm --output data/vi/generated/rebuild
+python -m scripts.vi.verify_week1_data --data-dir data/vi/generated/rebuild
+python -m scripts.run_experiment --run A --input data/vi/generated/rebuild/paragraphs_tune.jsonl --output runs/vi/rebuild_A
 ```
 
-Downloader dùng revision và SHA-256 trong `data_vi/week1_sources.json`; không
+Downloader dùng revision và SHA-256 trong `data/vi/snapshots/week1_sources.json`; không
 dùng HEAD mới khi đã có lock. Builder từ chối ghi đè thư mục dữ liệu không rỗng.
 File JSONL sinh mới dùng LF để hash nhất quán giữa Windows và Linux.
 Đã dựng lại độc lập từ snapshot: lock và toàn bộ hash JSONL giống hệt bản bàn giao.
 
 ```powershell
 python -m pip install -r requirements-week1-ml.txt
-python -m scripts.download_week1_assets
-python -m vi.evaluation.zero_shot_probe --model-path artifacts/models/bmd1905--vietnamese-correction-v2 --revision a3d342348d39d87622aa58aabd07de38ade8c17b --local-files-only
-python -m vi.evaluation.gain_precheck --input data_vi/generated/rebuild/paragraphs_tune.jsonl --output runs/vi/rebuild_jitter_sbert --backend sbert --model-path artifacts/models/keepitreal--vietnamese-sbert --revision a9467ef2ef47caa6448edeabfd8e5e5ce0fa2a23 --local-files-only
-python -m scripts.download_fasttext
-python -m vi.evaluation.gain_precheck --input data_vi/generated/rebuild/paragraphs_tune.jsonl --output runs/vi/rebuild_jitter_fasttext --backend fasttext --model-path artifacts/models/fasttext/cc.vi.300.bin
-python -m scripts.audit_week1_overlap --input data_vi/generated/rebuild/paragraphs_tune.jsonl --output runs/vi/rebuild_overlap
+python -m scripts.vi.download_week1_assets
+python -m vi.evaluation.zero_shot_probe --model-path checkpoints/vi/bmd1905--vietnamese-correction-v2 --revision a3d342348d39d87622aa58aabd07de38ade8c17b --local-files-only
+python -m vi.evaluation.gain_precheck --input data/vi/generated/rebuild/paragraphs_tune.jsonl --output runs/vi/rebuild_jitter_sbert --backend sbert --model-path checkpoints/vi/keepitreal--vietnamese-sbert --revision a9467ef2ef47caa6448edeabfd8e5e5ce0fa2a23 --local-files-only
+python -m scripts.vi.download_fasttext
+python -m vi.evaluation.gain_precheck --input data/vi/generated/rebuild/paragraphs_tune.jsonl --output runs/vi/rebuild_jitter_fasttext --backend fasttext --model-path checkpoints/vi/fasttext/cc.vi.300.bin
+python -m scripts.vi.audit_week1_overlap --input data/vi/generated/rebuild/paragraphs_tune.jsonl --output runs/vi/rebuild_overlap
 ```
 
 FastText chính thức: [nguồn và license CC-BY-SA-3.0](https://fasttext.cc/docs/en/crawl-vectors.html).
 Tệp nén tải 4,5 GB; checkpoint/binary/raw và JSONL lớn ở workspace, không commit.
 Kiểm parity tùy chọn dùng Python có `fasttext-wheel==0.9.2`, `numpy==2.2.6` rồi chạy
-`python -m scripts.check_fasttext_reader`. Các số liệu báo cáo không dùng giả lập.
+`python -m scripts.vi.check_fasttext_reader`. Các số liệu báo cáo không dùng giả lập.
 
 Kết quả đọc được ở `runs/vi/week1_probe/`, `week1_jitter_sbert/`,
 `week1_jitter_fasttext/`, `week1_A_full_tune/`, `week1_A_demo/`,
@@ -153,5 +153,5 @@ fixture, lock và snapshot nguồn nhỏ vẫn được track.
 Sau khi có đủ kết quả ở các đường dẫn chuẩn, xuất lại bằng:
 
 ```powershell
-python -m scripts.export_week1_reports
+python -m scripts.vi.export_week1_reports
 ```

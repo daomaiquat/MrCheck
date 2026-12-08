@@ -36,7 +36,7 @@ from typing import Callable, Sequence
 
 from vi.data import (
     NoiseSlot,
-    ParagraphRecord,
+    ViParagraphRecord,
     apply_span_replacements,
     build_paragraph_record,
     diff_text_to_slots,
@@ -382,7 +382,7 @@ def build_grammar_dataset(
     templates: Sequence[str] | None = None,
     seed: int = 42,
     splitter_fn: Callable[[str], list[list[int]]] = split_sentences_with_spans,
-) -> list[ParagraphRecord]:
+) -> list[ViParagraphRecord]:
     """Generate grammar-noise ``ParagraphRecord`` objects respecting hold-out splits.
 
     When ``templates`` is None:
@@ -400,7 +400,7 @@ def build_grammar_dataset(
             (HOLDOUT_GRAMMAR_TEMPLATES, "wiki_grammar_holdout"),
         ]
 
-    records: list[ParagraphRecord] = []
+    records: list[ViParagraphRecord] = []
     for group_templates, origin in groups:
         for idx, item in enumerate(articles):
             noisy_text, slots = inject_grammar_noise(
@@ -483,7 +483,7 @@ def build_grammar_dataset_scaled(
     max_variants: int = 2,
     max_edits: int = 2,
     splitter_fn: Callable[[str], list[list[int]]] = split_sentences_with_spans,
-) -> list[ParagraphRecord]:
+) -> list[ViParagraphRecord]:
     """Generate up to ``max_variants`` deterministic grammar-noise records per paragraph.
 
     Variant 0 keeps the legacy ``_gram_seen`` / ``_gram_holdout`` para_id suffix;
@@ -499,7 +499,7 @@ def build_grammar_dataset_scaled(
             (HOLDOUT_GRAMMAR_TEMPLATES, "wiki_grammar_holdout"),
         ]
 
-    records: list[ParagraphRecord] = []
+    records: list[ViParagraphRecord] = []
     for group_templates, origin in groups:
         suffix = "holdout" if origin.endswith("holdout") else "seen"
         for idx, item in enumerate(articles):
@@ -817,13 +817,13 @@ def load_vgec_forge_jsonl(
     split: str = "tune",
     template_override: str | None = None,
     splitter_fn: Callable[[str], list[list[int]]] = split_sentences_with_spans,
-) -> list[ParagraphRecord]:
+) -> list[ViParagraphRecord]:
     """Convert raw ``vgec-forge`` JSONL records into schema-I.3 ``ParagraphRecord`` objects."""
     if template_override is not None:
         validate_templates_for_split(split, [template_override])
 
     path = Path(jsonl_path)
-    records: list[ParagraphRecord] = []
+    records: list[ViParagraphRecord] = []
     with path.open("r", encoding="utf-8") as fh:
         for idx, line in enumerate(fh):
             line = line.strip()

@@ -1,28 +1,8 @@
-"""So đo 2 cấu hình dữ liệu × 2 seed trên cùng SELECT — Bước 2.
+"""Compare baseline and VSEC-style training pairs on the locked SELECT split.
 
-Kết quả Bước 1 (chẩn đoán slot bỏ sót): nhóm chọn-sai-thẻ C (520 slot, 335
-unseen) và không-phát-hiện B (432) chiếm 80% số slot bị bỏ sót; chuẩn hoá
-PhoBERT chỉ đổi 0,42% token (bỏ qua theo quy tắc đề bài). Thí nghiệm dữ liệu
-được chọn theo đó: **+nhiễu kiểu VSEC** từ bảng nhầm lẫn train (Bước 2b) so với
-baseline, mỗi cấu hình chạy 2 seed — chênh lệch cấu hình trước đây chỉ ~1,2
-điểm trên một seed nên một lượt không đủ kết luận.
-
-Mỗi lần chạy (config, seed): train ``keep_0p5`` (thắng ở lượt đối chứng) đủ 10
-epoch với patience 3, hiệu chỉnh ngưỡng trên SELECT bằng đúng ``calibrate`` của
-lượt khóa, rồi chấm: micro edit-F1 VSEC dev (chọn checkpoint), F1 SELECT sau
-guardrail bmd1905 (đúng luật ``choose_decoder``), số câu Wiki sạch bị sửa, và
-gold top-5 non-KEEP. Báo cáo cuối gộp theo cấu hình: trung bình ± hiệu hai seed.
-
-Dữ liệu baseline là bản đã khóa (sha256 SELECT phải khớp); dữ liệu vsecstyle
-là bản sinh thêm từ ``vi/data/vsec_style_noise.py`` với dev/SELECT copy byte
-của bản khóa — mọi phép đo SELECT so trên đúng 1.393 câu.
-
-Chạy (Kaggle T4, từ gốc bundle):
-    python -X utf8 -m vi.evaluation.gector_seed_experiment \
-        --baseline-tags spelling_tags --baseline-spelling spelling_model \
-        --vsecstyle-tags vsecstyle_tags --vsecstyle-spelling vsecstyle_model \
-        --baseline-report bmd1905_select.json \
-        --experiment-dir /kaggle/working/runs/vi/gector_seeds --device cuda
+Train both variants with the same seeds and hyperparameters, choose the
+checkpoint on dev, and calibrate each checkpoint against the same baseline.
+Use prepared dataset directories and pass all experiment paths via the CLI.
 """
 
 from __future__ import annotations
@@ -32,6 +12,7 @@ import json
 import subprocess
 import sys
 from datetime import datetime, timezone
+from math import ceil
 from pathlib import Path
 
 import torch
@@ -59,18 +40,19 @@ GRAD_ACCUM = 2
 def train_once(config: str, seed: int, tags_dir: Path, spelling_dir: Path, trial: Path, device: str) -> None:
     """Train một (cấu hình, seed) — tham số khóa theo lượt đối chứng trừ seed và dữ liệu."""
     n_samples = len(load_train_rounds(tags_dir))
+    cold_steps = ceil(n_samples / (MICRO_BATCH * GRAD_ACCUM))
     command = [
         sys.executable, "-B", "-X", "utf8", "-m", "vi.finetune.train_gector",
         "--tags-dir", str(tags_dir), "--spelling-dir", str(spelling_dir),
         "--out-dir", str(trial), "--device", device,
         "--max-steps", "0", "--epochs", str(EPOCHS),
-        "--cold-steps", str(-(-n_samples // 32)),
+        "--cold-steps", str(cold_steps),
         "--warmup-steps", "300", "--micro-batch", str(MICRO_BATCH),
         "--grad-accum", str(GRAD_ACCUM), "--tag-keep-weight", "0.5",
         "--early-stopping-patience", str(PATIENCE), "--seed", str(seed),
         "--no-count-guard",
     ]
-    print(f"[TRAIN] {config} seed {seed}: {n_samples:,} mẫu, cold steps {-(-n_samples // 32)}", flush=True)
+    print(f"[TRAIN] {config} seed {seed}: {n_samples:,} mẫu, cold steps {cold_steps}", flush=True)
     subprocess.run(command, check=True)
 
 
@@ -113,8 +95,8 @@ def run_config(name: str, tags_dir: Path, spelling_dir: Path, experiment_dir: Pa
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Thí nghiệm 2 cấu hình × 2 seed")
-    parser.add_argument("--baseline-tags", type=Path, default=Path("data_vi/spelling_tags"))
-    parser.add_argument("--baseline-spelling", type=Path, default=Path("data_vi/spelling_model"))
+    parser.add_argument("--baseline-tags", type=Path, default=Path("data/vi/generated/spelling_tags"))
+    parser.add_argument("--baseline-spelling", type=Path, default=Path("data/vi/training/spelling_model"))
     parser.add_argument("--vsecstyle-tags", type=Path, required=True)
     parser.add_argument("--vsecstyle-spelling", type=Path, required=True)
     parser.add_argument("--baseline-report", type=Path, required=True,

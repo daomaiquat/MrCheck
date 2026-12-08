@@ -22,7 +22,7 @@ def main():
     dense, dense_slots = inject_spelling_noise(clean, level="C", n_errors=30, seed=42)
     records = [build_paragraph_record("demo_vi_six", noisy, "tune", "demo_fixture", slots),
                build_paragraph_record("demo_vi_dense", dense, "tune", "demo_fixture_dense", dense_slots)]
-    root = Path("data_vi/fixtures")
+    root = Path("data/vi/fixtures")
     write_paragraphs_jsonl(records, root / "demo_paragraphs.jsonl")
     write_json(root / "demo_expectations.json", {"clean_reference": clean,
         "expected_sentences": 6, "spelling_levels": ["A", "B", "C"],

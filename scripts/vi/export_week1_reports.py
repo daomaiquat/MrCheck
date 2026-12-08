@@ -1,6 +1,6 @@
 """Export compact Week-1 evidence for Git, preserving full reports locally.
 
-Run after the diagnostics: python -m scripts.export_week1_reports
+Run after the diagnostics: python -m scripts.vi.export_week1_reports
 Only per-observation details and long flagged-ID lists are omitted. Aggregates,
 model/data provenance, the complete 20-sentence probe and source hashes remain.
 """
@@ -51,7 +51,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--runs-dir", default="runs/vi")
     parser.add_argument("--output", default="reports/vi/week1")
-    parser.add_argument("--legacy-report", default="data_vi/ngram_overlap_report.json")
+    parser.add_argument("--legacy-report", default="data/vi/benchmarks/ngram_overlap_report.json")
     args = parser.parse_args()
     index = export_reports(args.runs_dir, args.output, args.legacy_report)
     print(f"Exported {len(index)} compact artifacts to {args.output}")

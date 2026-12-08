@@ -30,7 +30,7 @@ không trùng tuyệt đối FP của DP scorer, ghi rõ trong báo cáo.
 
 Chạy (từ gốc repo):
     python -X utf8 -m vi.evaluation.missed_slot_diagnosis \
-        --checkpoint-dir results/runs/vi/gector_followup/keep_0p5 \
+        --checkpoint-dir checkpoints/vi/gector_followup/keep_0p5 \
         --output runs/vi/gector_diagnosis/keep_0p5_select.json
 """
 
@@ -374,8 +374,8 @@ def diagnose(args) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Chẩn đoán slot gold bị bỏ sót trên SELECT")
     parser.add_argument("--checkpoint-dir", type=Path, required=True)
-    parser.add_argument("--spelling-dir", type=Path, default=Path("data_vi/spelling_model"))
-    parser.add_argument("--tags-dir", type=Path, default=Path("data_vi/spelling_tags"))
+    parser.add_argument("--spelling-dir", type=Path, default=Path("data/vi/training/spelling_model"))
+    parser.add_argument("--tags-dir", type=Path, default=Path("data/vi/generated/spelling_tags"))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--batch-size", type=int, default=24)

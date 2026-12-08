@@ -3,7 +3,7 @@ from collections import defaultdict
 from pathlib import Path
 import sys
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from common.jsonl import read_jsonl
@@ -14,9 +14,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--split", choices=["tune", "final"], default="tune")
     parser.add_argument("--limit", type=int, default=500)
+    parser.add_argument("--run-dir", type=Path, default=ROOT / "runs" / "en" / "baseline")
     args = parser.parse_args()
 
-    path = ROOT / "data" / "processed" / "en" / f"{args.split}.scored_candidates.jsonl"
+    path = args.run_dir / f"{args.split}.scored_candidates.jsonl"
     records = read_jsonl(path, CandidateRecord)
 
     groups = defaultdict(list)

@@ -124,7 +124,7 @@ def _vsec_template(slots: list[dict]) -> str:
 def _vsec_pairs(records: list[ParagraphRecord]) -> list[dict]:
     out: list[dict] = []
     for r in records:
-        slots = [s.to_dict() for s in r.noise_slots]
+        slots = [slot.model_dump(mode="json") for slot in r.noise_slots]
         target = rebuild_clean_text(r.text, slots)
         out.append(
             _pair(
@@ -161,14 +161,20 @@ def _write_jsonl(path: Path, records: list[dict]) -> None:
 
 
 def build_spelling_dataset(
-    data_dir: str | Path = "data_vi",
+    data_dir: str | Path = "data/vi",
 ) -> dict[str, dict[str, int]]:
-    """Dựng data_vi/spelling_model/{train,dev,select}.jsonl và data_vi/grammar_model/train.jsonl."""
+    """Build spelling splits and the grammar corpus copy from the supplied data root."""
     data_dir = Path(data_dir)
-    spelling_dir = data_dir / "spelling_model"
-    grammar_dir = data_dir / "grammar_model"
+    benchmarks = data_dir / "benchmarks"
+    training = data_dir / "training"
+    if not benchmarks.is_dir():
+        # Standalone datasets can put the benchmark and training files at their root.
+        benchmarks = training = data_dir
+    spelling_dir = training / "spelling_model"
+    grammar_dir = training / "grammar_model"
 
-    corpus = _read_jsonl(data_dir / "wiki_grammar_finetune_train.jsonl")
+    grammar_corpus = benchmarks / "wiki_grammar_finetune_train.jsonl"
+    corpus = _read_jsonl(grammar_corpus)
     spell_pairs = [p for p in corpus if p["template"] in ("spell_A", "spell_B", "spell_C")]
     clean_pairs = [p for p in corpus if p["template"] == "clean"]
 
@@ -188,7 +194,7 @@ def build_spelling_dataset(
                 )
             )
 
-    vsec_tune = [r for r in read_paragraphs_jsonl(data_dir / "vsec_all.jsonl") if r.split == "tune"]
+    vsec_tune = [r for r in read_paragraphs_jsonl(benchmarks / "vsec_all.jsonl") if r.split == "tune"]
     slices = split_vsec_gector(vsec_tune)
 
     # --- train
@@ -231,7 +237,7 @@ def build_spelling_dataset(
 
     # --- grammar: copy byte-đồng nhất corpus đã khóa
     grammar_dir.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(data_dir / "wiki_grammar_finetune_train.jsonl", grammar_dir / "train.jsonl")
+    shutil.copyfile(grammar_corpus, grammar_dir / "train.jsonl")
 
     stats: dict[str, dict[str, int]] = {}
     for name, records in (("train", train), ("dev", dev), ("select", select)):

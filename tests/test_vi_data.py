@@ -103,7 +103,7 @@ def test_apply_span_replacements_exact_roundtrip():
     noisy, slots = apply_span_replacements(clean, edits)
     assert len(slots) == 2
     for slot in slots:
-        slot.validate(noisy)
+        slot.validate_bounds(noisy)
     # Reconstruct from right to left
     reconstructed = noisy
     for slot in sorted(slots, key=lambda x: x.pos[0], reverse=True):
@@ -207,7 +207,7 @@ def test_wiki_noise_levels_and_article_split():
         assert noisy != articles[0].text
         assert len(slots) >= 1
         for slot in slots:
-            slot.validate(noisy)
+            slot.validate_bounds(noisy)
 
     ds = build_wiki_spelling_dataset(splits["tune"], split="tune", seed=42)
     assert any(r.origin == "wiki_clean" and r.noise_slots == [] for r in ds)
@@ -318,7 +318,7 @@ def test_ner_extractor_stub_and_multiset():
 
 
 def test_sample_paragraphs_fixture_if_present(tmp_path: Path):
-    sample_path = Path(__file__).resolve().parent.parent / "data_vi" / "sample_paragraphs.jsonl"
+    sample_path = Path(__file__).resolve().parent.parent / "data" / "vi" / "benchmarks" / "sample_paragraphs.jsonl"
     if sample_path.exists():
         records = read_paragraphs_jsonl(sample_path)
         assert len(records) >= 12
@@ -604,7 +604,11 @@ def test_split_vsec_gector_ratios_and_determinism():
     assert sum(1 for r in s1["train"] if r.para_id not in plain) == 6
 
 
-def test_build_spelling_dataset_end_to_end(tmp_path):
+@pytest.mark.parametrize("use_repo_layout", [False, True], ids=["standalone", "repo"])
+def test_build_spelling_dataset_end_to_end(tmp_path, use_repo_layout):
+    benchmarks = tmp_path / "benchmarks" if use_repo_layout else tmp_path
+    training = tmp_path / "training" if use_repo_layout else tmp_path
+    benchmarks.mkdir(exist_ok=True)
     # --- dữ liệu giả nhỏ: vsec tune/final, corpus spell+clean, vilexnorm csv
     vsec_records = []
     for i in range(30):
@@ -621,7 +625,7 @@ def test_build_spelling_dataset_end_to_end(tmp_path):
              "sent_spans": [[0, len(text)]],
              "noise_slots": [{"pos": [0, 5], "type": "spell", "level": "vsec", "template": "syllable", "gold": f"yy{i:03d}"}]}
         )
-    with open(tmp_path / "vsec_all.jsonl", "w", encoding="utf-8") as f:
+    with open(benchmarks / "vsec_all.jsonl", "w", encoding="utf-8") as f:
         for r in vsec_records:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
 
@@ -632,7 +636,7 @@ def test_build_spelling_dataset_end_to_end(tmp_path):
     for i in range(12):
         corpus.append({"text": f"câu sạch số {i}", "target": f"câu sạch số {i}", "template": "clean",
                        "para_id": f"wiki_t_train_000{i}_c", "sent_idx": 0, "origin": "wiki_grammar_finetune"})
-    corpus_path = tmp_path / "wiki_grammar_finetune_train.jsonl"
+    corpus_path = benchmarks / "wiki_grammar_finetune_train.jsonl"
     with open(corpus_path, "w", encoding="utf-8") as f:
         for r in corpus:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
@@ -646,7 +650,7 @@ def test_build_spelling_dataset_end_to_end(tmp_path):
 
     stats = build_spelling_dataset(tmp_path)
 
-    spell_dir = tmp_path / "spelling_model"
+    spell_dir = training / "spelling_model"
     def load(name):
         with open(spell_dir / f"{name}.jsonl", encoding="utf-8") as f:
             return [json.loads(line) for line in f]
@@ -681,7 +685,7 @@ def test_build_spelling_dataset_end_to_end(tmp_path):
             assert rebuild_clean_text(r["text"], r["noise_slots"]) == r["target"]
 
     # grammar_model = copy byte-đồng nhất corpus
-    assert (tmp_path / "grammar_model" / "train.jsonl").read_bytes() == corpus_path.read_bytes()
+    assert (training / "grammar_model" / "train.jsonl").read_bytes() == corpus_path.read_bytes()
     assert stats["spelling_train"]["total"] == len(train)
 
     # tái lập: build lần 2 ra file y hệt
@@ -755,9 +759,9 @@ def test_gector_merge_and_split_conventions():
 
 
 def test_gector_real_data_invariants():
-    path = Path("data_vi/spelling_model/train.jsonl")
+    path = Path("data/vi/training/spelling_model/train.jsonl")
     if not path.exists():
-        pytest.skip("chưa có data_vi/spelling_model/train.jsonl")
+        pytest.skip("chưa có data/vi/training/spelling_model/train.jsonl")
     with open(path, encoding="utf-8") as f:
         records = [json.loads(line) for line in f][:600]
     samples, vocab = convert_records(records, "keep")
@@ -801,8 +805,8 @@ def test_gector_real_data_invariants():
 
 def test_gector_output_jsonl_matches_target():
     """Kiểm tra file JSONL đã ghi, không chỉ hàm trong bộ nhớ."""
-    tag_path = Path("data_vi/spelling_tags/train.jsonl")
-    pair_path = Path("data_vi/spelling_model/train.jsonl")
+    tag_path = Path("data/vi/generated/spelling_tags/train.jsonl")
+    pair_path = Path("data/vi/training/spelling_model/train.jsonl")
     if not tag_path.exists() or not pair_path.exists():
         pytest.skip("cần cặp câu gốc và bản tag keep đã xuất")
 

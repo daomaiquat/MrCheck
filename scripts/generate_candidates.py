@@ -89,12 +89,12 @@ def main():
     parser.add_argument(
         "--input-dir",
         type=Path,
-        default=ROOT / "data" / "processed" / "en",
+        default=ROOT / "data" / "en" / "processed",
     )
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=ROOT / "data" / "processed" / "en",
+        default=ROOT / "runs" / "en" / "baseline",
     )
     parser.add_argument("--num-beams", type=int, default=5)
     parser.add_argument("--num-return-sequences", type=int, default=3)

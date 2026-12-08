@@ -18,7 +18,7 @@ cho cả ``text`` lẫn ``target``, kèm số nhãn đích trong ``tag_vocab.jso
 
 Chạy (từ gốc repo):
     python -X utf8 -m vi.data.measure_normalization \
-        --vocab results/runs/vi/gector_followup/keep_0p5/vocab.txt \
+        --vocab checkpoints/vi/gector_followup/keep_0p5/vocab.txt \
         --output runs/vi/gector_diagnosis/normalization_measure.json
 """
 
@@ -120,9 +120,9 @@ def pct(part: int, whole: int) -> float:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Đo % token đổi khi chuẩn hoá kiểu PhoBERT")
-    parser.add_argument("--vocab", type=Path, default=Path("results/runs/vi/gector_followup/keep_0p5/vocab.txt"))
-    parser.add_argument("--data-dir", type=Path, default=Path("data_vi"))
-    parser.add_argument("--tags-dir", type=Path, default=Path("data_vi/spelling_tags"))
+    parser.add_argument("--vocab", type=Path, default=Path("checkpoints/vi/gector_followup/keep_0p5/vocab.txt"))
+    parser.add_argument("--data-dir", type=Path, default=Path("data/vi/training"), help="Directory containing spelling_model/")
+    parser.add_argument("--tags-dir", type=Path, default=Path("data/vi/generated/spelling_tags"))
     parser.add_argument("--output", type=Path, default=Path("runs/vi/gector_diagnosis/normalization_measure.json"))
     args = parser.parse_args()
 

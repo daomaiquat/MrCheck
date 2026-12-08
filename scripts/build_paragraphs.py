@@ -95,7 +95,7 @@ def build(input_dir=None, output_dir=None, annotator_id=0, *, args=None):
     """Build English data from paths or Vietnamese data from its CLI namespace."""
     options = args if args is not None else input_dir
     if isinstance(options, argparse.Namespace):
-        from scripts.build_vi_paragraphs import build as build_vietnamese
+        from scripts.vi.build_vi_paragraphs import build as build_vietnamese
 
         return build_vietnamese(options)
     return build_english(input_dir, output_dir, annotator_id)
@@ -104,22 +104,22 @@ def build(input_dir=None, output_dir=None, annotator_id=0, *, args=None):
 def main():
     vi_flags = {"--wiki-input", "--fetch-wiki", "--vsec", "--vilexnorm"}
     if any(option.partition("=")[0] in vi_flags for option in sys.argv[1:]):
-        from scripts.build_vi_paragraphs import main as vn_main
+        from scripts.vi.build_vi_paragraphs import main as vn_main
 
         return vn_main()
     parser = argparse.ArgumentParser(
         epilog="For Vietnamese data, use --wiki-input or --fetch-wiki. "
-               "See python -m scripts.build_vi_paragraphs --help."
+               "See python -m scripts.vi.build_vi_paragraphs --help."
     )
     parser.add_argument(
         "--input-dir",
         type=Path,
-        default=ROOT / "data_english_tham khảo" / "wi+locness" / "json",
+        default=ROOT / "data" / "en" / "raw" / "wi+locness" / "json",
     )
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=ROOT / "data" / "processed" / "en",
+        default=ROOT / "data" / "en" / "processed",
     )
     parser.add_argument("--annotator-id", type=int, default=0)
 

@@ -3,7 +3,7 @@
 Đề bài: GECToR đang học nhiễu từ cùng bộ sinh Wikipedia. Module này sinh thêm
 nhiễu **theo kiểu VSEC** trên câu sạch, dùng **bảng nhầm lẫn dựng từ đúng phần
 train 60% của VSEC TUNE** (các bản ghi ``source="vsec"`` trong
-``data_vi/spelling_model/train.jsonl``) — tuyệt đối không dùng dev hay SELECT.
+``data/vi/training/spelling_model/train.jsonl``) — tuyệt đối không dùng dev hay SELECT.
 
 Ba phép nhiễu một câu sạch (đề bài: "chọn khoảng 8% âm tiết, thay bằng âm tiết
 nhầm lẫn, thỉnh thoảng xoá hoặc lặp"), mirror đúng semantics slot VSEC đã đo
@@ -30,7 +30,7 @@ n-gram 8). Không file đã khóa nào bị sửa — mọi output là file mớ
 
 Chạy (từ gốc repo):
     python -X utf8 -m vi.data.vsec_style_noise \
-        --output data_vi/spelling_model_vsecstyle/extra_train.jsonl
+        --output runs/vi/vsecstyle_noise/extra_train.jsonl
 """
 
 from __future__ import annotations
@@ -289,9 +289,9 @@ def load_eval_texts(spelling_dir: Path) -> set[str]:
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Sinh nhiễu kiểu VSEC cho train GECToR")
-    parser.add_argument("--train-pairs", type=Path, default=Path("data_vi/spelling_model/train.jsonl"),
+    parser.add_argument("--train-pairs", type=Path, default=Path("data/vi/training/spelling_model/train.jsonl"),
                         help="nguồn bảng nhầm lẫn: CHỈ phần train 60% của VSEC TUNE")
-    parser.add_argument("--wiki-expansion", type=Path, default=Path("data_vi/raw/wiki_expansion_train.jsonl"))
+    parser.add_argument("--wiki-expansion", type=Path, default=Path("data/vi/raw/wiki_expansion_train.jsonl"))
     parser.add_argument("--n-wiki", type=int, default=6000, help="số câu Wikipedia train-only lấy làm nền")
     parser.add_argument("--rate", type=float, default=DEFAULT_RATE)
     parser.add_argument("--seed", type=int, default=101)

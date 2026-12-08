@@ -118,9 +118,9 @@ def build_features(records, ner, embedding):
     return features
 
 
-def run(split, input_dir, output_dir, limit=None):
+def run(split, input_dir, output_dir, limit=None, *, paragraph_dir=None):
     paragraphs = read_jsonl(
-        input_dir / f"{split}.paragraphs.jsonl",
+        (paragraph_dir or input_dir) / f"{split}.paragraphs.jsonl",
         ParagraphRecord,
     )
     candidates = read_jsonl(
@@ -275,12 +275,17 @@ def main():
     parser.add_argument(
         "--input-dir",
         type=Path,
-        default=ROOT / "data" / "processed" / "en",
+        help="Directory containing candidates (default: runs/en/baseline)",
+    )
+    parser.add_argument(
+        "--paragraph-dir",
+        type=Path,
+        help="Directory containing paragraphs (default: --input-dir when provided, else data/en/processed)",
     )
     parser.add_argument(
         "--output-dir",
         type=Path,
-        default=ROOT / "data" / "processed" / "en",
+        default=ROOT / "runs" / "en" / "baseline",
     )
     parser.add_argument("--limit", type=int, default=None)
 
@@ -291,9 +296,10 @@ def main():
 
     run(
         split=args.split,
-        input_dir=args.input_dir,
+        input_dir=args.input_dir or ROOT / "runs" / "en" / "baseline",
         output_dir=args.output_dir,
         limit=args.limit,
+        paragraph_dir=args.paragraph_dir or args.input_dir or ROOT / "data" / "en" / "processed",
     )
 
 

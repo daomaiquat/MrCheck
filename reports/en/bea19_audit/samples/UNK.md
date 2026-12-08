@@ -1,0 +1,32 @@
+# 30 mẫu UNK
+
+- C.train:33076 [10,11) → `extravagant` | This is why , although we have the luxury of extravagant knowledge under our feet because of internet , we encounter complications and complexities in the decoding of our relationships and in deciphering this perennial flow of knowledge .
+- B.train:30423 [2,3) → `unfortunate` | It is unfortunate for Michael to get access to her because she is a Southerner .
+- A.train:44805 [3,7) → `unspeakably for public readings` | If it is unspeakably for public readings , thus mention in the email .
+- B.train:3732 [19,27) → `signs where you can see the time less` | I prefer to use the train or the tube , because they are punctual and because there are a signs where you can see the time less .
+- B.train:14443 [5,11) → `get your nerves out of you` | I think this thriller will get your nerves out of you , the movie reveals many things as it continues it 's actually so good and for those that are scared about thrillers , this movie is more like suspense and I really think you can enjoy it .
+- A.train:27684 [12,15) → `for that time` | Least but no less , family perception , has being changed and for that time everything will be different because will be the effect of the decisions that women are making right now about having kinds .
+- B.train:7032 [12,13) → `desperate` | Sometimes , your shopping turn out to be unsuccessful and you are desperate because you wasted money .
+- A.dev:4979 [7,10) → `the development .` | i think that it all depands from the development .
+- B.train:19846 [4,5) → `bushy` | Megastars can run into bushy problems .
+- B.train:14517 [5,8) → `take care of` | So , we have to take care of it .
+- A.train:33778 [0,3) → `If it so` | If it so their will a time when single people will not interested for public transport .
+- B.train:7934 [13,18) → `hoped to have more flows` | Nevertheless , it remains a good way to reserve and supply information which hoped to have more flows in the future .
+- B.train:52360 [25,38) → `I think that is many reasons to consider both of this options .` | The Home of the Future - in what ways homes will be different in the future and in what ways will be the same ? I think that is many reasons to consider both of this options .
+- A.train:46585 [9,12) → `prove all the` | Only by talking your points with your parents can prove all the problem .
+- B.train:14675 [11,12) → `near` | Last , I 'll propose a solution of a common and near problem .
+- A.train:38141 [8,9) → `create` | This is a time , when parents could create behaviour of their children , because when they grow up , they are beginning rebel and do things which are good in their opinion .
+- A.train:30580 [3,8) → `should take some considerations in` | First , it should take some considerations in design , including background colour , artwork , security issues .
+- B.train:22117 [5,6) → `repetitions` | I watch some football matches repetitions and Comedy Shows .
+- A.train:6260 [3,4) → `harvest` | We have diversified harvest like in the rest of the world , not only in the houses but also in every public building .
+- B.train:25016 [10,17) → `at the road and join me .` | If you have days off I hope we can meet at the road and join me .
+- A.train:27878 [5,7) → `investigate prison` | the investigation accuse them and investigate prison .
+- A.train:38490 [10,11) → `enclosure` | Then he saw a woman started to jump over the enclosure !
+- C.train:10006 [9,11) → `have proven` | • 40% of those interviewed , most of which have proven to be young people , declared they watch English - language TV programmes at least five times a week ;
+- B.train:53187 [32,35) → `luminous language solution` | I attended many training courses in different fields like computer , human resources , English language that held in Baghdad , British council in Amman and last one was in London at luminous language solution .
+- A.train:34046 [0,3) → `To turn to` | To turn to , alredy people cook the food in form organic o with products more naturally without chemical .
+- B.train:43872 [2,3) → `appliances` | There are appliances as treadmills , bikes , weightlifting and many others .
+- A.train:49859 [1,1) → `` | Many people has no vehicles , they only depends on public transport due to some reasons .
+- A.train:19549 [8,8) → `` | The reason for choosing this specifically English language in September future I would like to get to know more information about an English language course .
+- C.train:16190 [2,3) → `well` | I must well admit this has not always been so .
+- B.train:3502 [6,7) → `option` | For one person that would be option yaht you have car which is parked along your road or on your drivway and on any time you could go whenever you want , for the orher that would be pleasur that they coud enjoy the trip without thinking about any car 's issues , They are faitfull that they could meet some new people and take part with others life .

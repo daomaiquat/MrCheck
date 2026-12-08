@@ -289,8 +289,8 @@ def diagnose(experiment_dir: Path, spelling_dir: Path, tags_dir: Path, device: s
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--experiment-dir", type=Path, required=True)
-    parser.add_argument("--spelling-dir", type=Path, default=Path("data_vi/spelling_model"))
-    parser.add_argument("--tags-dir", type=Path, default=Path("data_vi/spelling_tags"))
+    parser.add_argument("--spelling-dir", type=Path, default=Path("data/vi/training/spelling_model"))
+    parser.add_argument("--tags-dir", type=Path, default=Path("data/vi/generated/spelling_tags"))
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--threads", type=int, default=6)
     parser.add_argument("--batch-size", type=int, default=24)

@@ -58,7 +58,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", required=True)
     parser.add_argument("--output", required=True)
-    parser.add_argument("--raw-dir", default="data_vi/raw")
+    parser.add_argument("--raw-dir", default="data/vi/raw")
     args = parser.parse_args()
     raw = Path(args.raw_dir)
     sources = [(raw / "bmd1905--error-correction-vi/vi_processed.csv", ["correct_text", "error_text"]),

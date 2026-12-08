@@ -235,8 +235,8 @@ def calibrate(checkpoint_dir: Path, spelling_dir: Path, tags_dir: Path, device: 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("checkpoint_dir", type=Path)
-    parser.add_argument("--spelling-dir", type=Path, default=Path("data_vi/spelling_model"))
-    parser.add_argument("--tags-dir", type=Path, default=Path("data_vi/spelling_tags"))
+    parser.add_argument("--spelling-dir", type=Path, default=Path("data/vi/training/spelling_model"))
+    parser.add_argument("--tags-dir", type=Path, default=Path("data/vi/generated/spelling_tags"))
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--threads", type=int, default=4)

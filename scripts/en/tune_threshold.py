@@ -4,7 +4,7 @@ import sys
 from collections import defaultdict
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
 from common.constraints import CandidateFeatures, ConstraintConfig
@@ -24,6 +24,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--split", choices=["tune", "final"], default="tune")
     parser.add_argument("--limit", type=int, default=20)
+    parser.add_argument("--data-dir", type=Path, default=ROOT / "data" / "en" / "processed")
+    parser.add_argument("--run-dir", type=Path, default=ROOT / "runs" / "en" / "baseline")
+    parser.add_argument("--output-dir", type=Path, default=ROOT / "runs" / "en" / "baseline")
     parser.add_argument(
         "--thresholds",
         nargs="+",
@@ -32,20 +35,18 @@ def main():
     )
     args = parser.parse_args()
 
-    data_dir = ROOT / "data" / "processed" / "en"
-
     paragraphs = read_jsonl(
-        data_dir / f"{args.split}.paragraphs.jsonl",
+        args.data_dir / f"{args.split}.paragraphs.jsonl",
         ParagraphRecord,
     )[:args.limit]
 
     candidates = read_jsonl(
-        data_dir / f"{args.split}.scored_candidates.jsonl",
+        args.run_dir / f"{args.split}.scored_candidates.jsonl",
         CandidateRecord,
     )
 
     references = {}
-    with (data_dir / f"{args.split}.references.jsonl").open(
+    with (args.data_dir / f"{args.split}.references.jsonl").open(
         encoding="utf-8"
     ) as file:
         for line in file:
@@ -186,7 +187,8 @@ def main():
             f"P={precision:.4f} R={recall:.4f} F0.5={f05:.4f}"
         )
 
-    output_path = data_dir / f"{args.split}.threshold_results.json"
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    output_path = args.output_dir / f"{args.split}.threshold_results.json"
     output_path.write_text(
         json.dumps(results, indent=2),
         encoding="utf-8",

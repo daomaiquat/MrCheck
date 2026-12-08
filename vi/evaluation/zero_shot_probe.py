@@ -40,7 +40,7 @@ def evaluate_probe(rows, predict):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--input", default="data_vi/fixtures/grammar_probe_20.jsonl")
+    parser.add_argument("--input", default="data/vi/fixtures/grammar_probe_20.jsonl")
     parser.add_argument("--output", default="runs/vi/week1_probe")
     parser.add_argument("--model-path", default="bmd1905/vietnamese-correction-v2")
     parser.add_argument("--revision", required=True)

@@ -24,7 +24,7 @@ Two-part protocol (locked before the first model run touches the probe):
   inspected repeatedly: zero-shot probes, go/no-go fine-tune decisions) and a
   **locked** part (scored exactly once in the final report, after every
   configuration choice is frozen). Both parts are sha256-locked in
-  ``data_vi/split_lock.json``.
+  ``data/vi/benchmarks/split_lock.json``.
 """
 
 from __future__ import annotations
@@ -133,7 +133,7 @@ def split_vgec_probe(
     (zero-shot probes, go/no-go fine-tune decisions); the **locked** part is
     scored exactly once in the final report, after every configuration choice
     is frozen. Export both files and sha256-lock them in
-    ``data_vi/split_lock.json`` before the first model run touches any probe
+    ``data/vi/benchmarks/split_lock.json`` before the first model run touches any probe
     sentence. Assignment is deterministic given the input order and ``seed``.
     """
     if not 0.0 < decision_ratio < 1.0:
@@ -219,7 +219,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     parser = argparse.ArgumentParser(description="Load VGEC 2026 corpus and export the probe JSONL")
     parser.add_argument("source", help="Path to VGEC 2026_v1.json or VGEC 2026_v2.json")
-    parser.add_argument("output", nargs="?", default="data_vi/vgec_probe.jsonl", help="Probe JSONL output path")
+    parser.add_argument("output", nargs="?", default="data/vi/benchmarks/vgec_probe.jsonl", help="Probe JSONL output path")
     args = parser.parse_args(argv)
 
     records = load_vgec_records(args.source)

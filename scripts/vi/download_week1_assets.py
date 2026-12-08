@@ -10,7 +10,7 @@ REVISIONS = {"bmd1905/vietnamese-correction-v2": "a3d342348d39d87622aa58aabd07de
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", default="artifacts/models")
+    parser.add_argument("--output", default="checkpoints/vi")
     args = parser.parse_args()
     root = Path(args.output)
     models = {}
