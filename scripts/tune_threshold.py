@@ -68,99 +68,107 @@ def main():
         evaluated = 0
 
         for paragraph in paragraphs:
-            records = candidates_by_paragraph.get(paragraph.para_id, [])
-            if not records:
+            para_id = paragraph.para_id
+
+            if para_id not in references:
                 continue
 
-            original_by_sent = {
-                record.sent_id: record
-                for record in records
-                if record.gen_source == "original"
-            }
+            records = candidates_by_paragraph.get(para_id, [])
+            prediction = paragraph.text
 
-            filtered_records = []
-            for record in records:
-                if record.gen_source == "original":
-                    filtered_records.append(record)
-                    continue
+            if records:
+                original_by_sent = {
+                    record.sent_id: record
+                    for record in records
+                    if record.gen_source == "original"
+                }
 
-                original = original_by_sent.get(record.sent_id)
-                if original is None:
-                    continue
+                filtered_records = []
 
-                if (
-                    record.logp_tok is not None
-                    and original.logp_tok is not None
-                    and record.logp_tok - original.logp_tok >= tau
-                ):
-                    filtered_records.append(record)
+                for record in records:
+                    if record.gen_source == "original":
+                        filtered_records.append(record)
+                        continue
 
-            features = build_features(filtered_records, ner, embedding)
+                    original = original_by_sent.get(record.sent_id)
 
-            config = RunConfig(
-                constraints=ConstraintConfig(
-                    preserve_entities=True,
-                    preserve_numbers=True,
-                ),
-                scoring=ScoringConfig(logp_weight=1.0, pll_weight=0.0),
-                selection=SelectionConfig(
-                    transition_weight=0.0,
-                    change_budget=None,
-                ),
-            )
+                    if original is None:
+                        continue
 
-            result = run_paragraph(
-                paragraph=paragraph,
-                candidates=filtered_records,
-                features=features,
-                config=config,
-            )
+                    if (
+                        record.logp_tok is not None
+                        and original.logp_tok is not None
+                        and record.logp_tok - original.logp_tok >= tau
+                    ):
+                        filtered_records.append(record)
 
-            selections = [
-                SelectionItem(
-                    sent_id=sent_id,
-                    chosen=record.candidate_text,
-                    reason=(
-                        "kept_original"
-                        if record.gen_source == "original"
-                        else f"selected_{record.gen_source}"
-                    ),
-                    n_filtered=result.filtered_counts.get(sent_id, 0),
+                features = build_features(
+                    filtered_records,
+                    ner,
+                    embedding,
                 )
-                for sent_id, record in sorted(result.selection.selected.items())
-            ]
 
-            selection = SelectionRecord(
-                para_id=paragraph.para_id,
-                selections=selections,
+                config = RunConfig(
+                    constraints=ConstraintConfig(
+                        preserve_entities=True,
+                        preserve_numbers=True,
+                    ),
+                    scoring=ScoringConfig(
+                        logp_weight=1.0,
+                        pll_weight=0.0,
+                    ),
+                    selection=SelectionConfig(
+                        transition_weight=0.0,
+                        change_budget=None,
+                    ),
+                )
+
+                result = run_paragraph(
+                    paragraph=paragraph,
+                    candidates=filtered_records,
+                    features=features,
+                    config=config,
+                )
+
+                selections = [
+                    SelectionItem(
+                        sent_id=sent_id,
+                        chosen=record.candidate_text,
+                        reason=(
+                            "kept_original"
+                            if record.gen_source == "original"
+                            else f"selected_{record.gen_source}"
+                        ),
+                        n_filtered=result.filtered_counts.get(
+                            sent_id, 0
+                        ),
+                    )
+                    for sent_id, record in sorted(
+                        result.selection.selected.items()
+                    )
+                ]
+
+                selection = SelectionRecord(
+                    para_id=para_id,
+                    selections=selections,
+                )
+
+                prediction = merge_paragraph(
+                    paragraph,
+                    selection,
+                )
+
+                changed += result.selection.changed_count
+
+            score = scorer.score_sentence(
+                paragraph.text,
+                prediction,
+                references[para_id],
             )
-            prediction = merge_paragraph(paragraph, selection)
 
-            source_sentences = [
-                paragraph.text[start:end]
-                for start, end in paragraph.sent_spans
-            ]
-            from common.sentence_splitter import split_sentences
+            for key in totals:
+                totals[key] += score[key]
 
-            pred_spans = split_sentences(prediction)
-            gold_spans = split_sentences(references[paragraph.para_id])
-
-            if not (
-                len(source_sentences) == len(pred_spans) == len(gold_spans)
-            ):
-                continue
-
-            for source, pred_span, gold_span in zip(
-                source_sentences, pred_spans, gold_spans
-            ):
-                pred = prediction[pred_span[0]:pred_span[1]]
-                gold = references[paragraph.para_id][gold_span[0]:gold_span[1]]
-                score = scorer.score_sentence(source, pred, gold)
-
-                for key in totals:
-                    totals[key] += score[key]
-
-            changed += result.selection.changed_count
             evaluated += 1
 
         tp, fp, fn = totals["tp"], totals["fp"], totals["fn"]
@@ -186,11 +194,12 @@ def main():
             f"P={precision:.4f} R={recall:.4f} F0.5={f05:.4f}"
         )
 
-    output_path = data_dir / f"{args.split}.threshold_results.json"
-    output_path.write_text(
-        json.dumps(results, indent=2),
-        encoding="utf-8",
-    )
+        output_path = data_dir / f"{args.split}.threshold_results.json"
+        output_path.write_text(
+            json.dumps(results, indent=2),
+            encoding="utf-8",
+        )
+        
     print(f"Saved: {output_path}")
 
 

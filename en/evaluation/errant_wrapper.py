@@ -8,9 +8,9 @@ class ERRANTScorer:
         self.annotator = errant.load(language)
 
     def score_sentence(self, source, prediction, reference):
-        source_doc = self.annotator.parse(source)
-        prediction_doc = self.annotator.parse(prediction)
-        reference_doc = self.annotator.parse(reference)
+        source_doc = self.annotator.parse(source, tokenise=True)
+        prediction_doc = self.annotator.parse(prediction, tokenise=True)
+        reference_doc = self.annotator.parse(reference, tokenise=True)
 
         predicted_edits = self.annotator.annotate(
             source_doc,
