@@ -30,6 +30,7 @@ from common.paragraph_merger import merge_sentence_spans
 from common.text_normalizer import normalize_generated, normalize_nfc
 from vi.data import ParagraphRecord, read_paragraphs_jsonl
 from vi.data.gector_tags import tokenize
+from vi.data.grammar_split_guard import check_experiment_path, is_holdout_template
 from vi.data.spelling_dataset import rebuild_clean_text
 from vi.data.vgec_loader import VGEC_ERROR_TYPE_NAMES, VGECRecord
 from vi.evaluation.slot_metrics import _edit_distance, token_edits
@@ -38,7 +39,6 @@ from vi.evaluation.zero_shot_probe import load_probe
 DEFAULT_MODEL_ID = "bmd1905/vietnamese-correction-v2"
 DEFAULT_REVISION = "a3d342348d39d87622aa58aabd07de38ade8c17b"
 BMD_MAX_TOKENS = 512
-HOLDOUT_TEMPLATES = frozenset({"G4", "G5"})
 
 
 # ---------------------------------------------------------------------------
@@ -48,9 +48,7 @@ HOLDOUT_TEMPLATES = frozenset({"G4", "G5"})
 
 def assert_not_final_or_locked(path: str | Path) -> None:
     """Reject FINAL or locked-probe file paths before reading any evaluation input."""
-    low = str(path).lower().replace("\\", "/")
-    if "final" in low or "vgec_probe_locked" in low:
-        raise ValueError(f"Refusing to evaluate on FINAL/locked input path: {path}")
+    check_experiment_path(path)
 
 
 def wilson_ci(successes: int, total: int, z: float = 1.96) -> tuple[float, float] | None:
@@ -171,7 +169,7 @@ def load_tune_paragraph_cases(
         if forbid_holdout and "holdout" in rec.origin.lower():
             raise ValueError(f"Hold-out origin found in TUNE record {rec.para_id}: {rec.origin}")
         for slot in rec.noise_slots:
-            if forbid_holdout and slot.template in HOLDOUT_TEMPLATES:
+            if forbid_holdout and is_holdout_template(slot.template):
                 raise ValueError(
                     f"Hold-out template {slot.template!r} found in TUNE record {rec.para_id}"
                 )
@@ -234,6 +232,7 @@ def load_flagged_ids(overlap_report_path: str | Path | None) -> set[str]:
     if overlap_report_path is None:
         return set()
     p = Path(overlap_report_path)
+    check_experiment_path(p)
     if not p.exists():
         raise FileNotFoundError(f"Overlap report not found: {p}")
     data = json.loads(p.read_text(encoding="utf-8"))

@@ -1,0 +1,92 @@
+"""Vietnamese grammar candidate selection and paragraph smoke CLI."""
+
+import argparse
+import json
+
+from common.invariants import check_invariants, validate_paragraph_selection
+from common.paragraph_merger import merge_sentence_spans
+from common.schema import ParagraphRecord
+from common.sentence_splitter import split_sentences_with_spans
+from vi.candidate_generators.bartpho_generator import DEFAULT_HANDOFF, BartphoGrammarGenerator
+from vi.evaluation.grammar_edits import edit_spans, edit_tokens, is_function_word
+
+
+def _rewrites_content_span(source: str, candidate: str) -> bool:
+    """Reject a single replacement that rewrites two or more content tokens."""
+    src, dst = edit_tokens(source), edit_tokens(candidate)
+    return any(
+        kind == "replace" and sum(
+            token.isalpha() and not is_function_word(token) for token in src[start:end]
+        ) >= 2
+        for kind, start, end, _, _ in edit_spans(src, dst)
+    )
+
+
+class VietnamesePipeline:
+    def __init__(self, generator: BartphoGrammarGenerator):
+        self.generator = generator
+
+    def process_paragraph(self, text: str, para_id: str = "inference") -> dict:
+        paragraph = ParagraphRecord(
+            para_id=para_id, lang="vi", text=text, origin="user", split="tune",
+            sent_spans=split_sentences_with_spans(text),
+        )
+        pool = self.generator.candidate_pool(paragraph)
+        selected = {sent_id: candidates[0] for sent_id, candidates in pool.items()}
+        rejected = {sent_id: [] for sent_id in pool}
+        replacements = [record.candidate_text for record in selected.values()]
+
+        for sent_id, candidates in pool.items():
+            ranked = sorted(candidates[1:], key=lambda item: item.logp_tok, reverse=True)
+            for candidate in ranked:
+                if _rewrites_content_span(candidate.source_text, candidate.candidate_text):
+                    rejected[sent_id].append({"text": candidate.candidate_text, "reason": "content_span_rewrite"})
+                    continue
+                replacements[sent_id] = candidate.candidate_text
+                try:
+                    merged = merge_sentence_spans(text, paragraph.sent_spans, replacements)
+                    check_invariants(text, paragraph.sent_spans, replacements, merged)
+                except (ValueError, AssertionError):
+                    replacements[sent_id] = selected[sent_id].candidate_text
+                    rejected[sent_id].append({"text": candidate.candidate_text, "reason": "sentence_boundaries"})
+                    continue
+                selected[sent_id] = candidate
+                break
+
+        validate_paragraph_selection(pool, selected)
+        return {
+            "para_id": para_id,
+            "source_text": text,
+            "corrected_text": merge_sentence_spans(text, paragraph.sent_spans, replacements),
+            "selections": [
+                {
+                    "sent_id": sent_id,
+                    "source": choice.source_text,
+                    "chosen": choice.candidate_text,
+                    "gen_source": choice.gen_source,
+                    "eligible_alternatives": len(pool[sent_id]) - 1,
+                    "pipeline_rejections": rejected[sent_id],
+                }
+                for sent_id, choice in selected.items()
+            ],
+        }
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--text", required=True)
+    parser.add_argument("--handoff", default=DEFAULT_HANDOFF)
+    parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
+    parser.add_argument("--batch-size", type=int, default=4)
+    parser.add_argument("--local-files-only", action="store_true")
+    args = parser.parse_args()
+    generator = BartphoGrammarGenerator(
+        args.handoff, device=args.device, batch_size=args.batch_size,
+        local_files_only=args.local_files_only,
+    )
+    result = VietnamesePipeline(generator).process_paragraph(args.text)
+    print(json.dumps(result, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
