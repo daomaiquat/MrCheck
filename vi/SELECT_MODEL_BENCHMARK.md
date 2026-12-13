@@ -5,6 +5,12 @@ CPU. Công việc mới chạy riêng từng model trên snapshot SELECT trong
 `model_pool_select_handoff_20261212.zip`. Không thay pipeline Run B, code chung,
 checkpoint GECToR, ngưỡng cũ hoặc khóa FINAL.
 
+Đã chạy đủ ba model trên **Google Colab Tesla T4 ngày 13/12/2026** và tải
+artifacts về, kiểm hash/ID rồi chấm lại local khớp toàn bộ kết quả. Báo cáo:
+[`reports/vi/model_pool_select_full/`](../reports/vi/model_pool_select_full/README.md).
+F0.5: NRL 75,95%, TungCan ViT5 5,88%, ProtonX v1.4 81,49%; mỗi lượt đủ
+1.393 câu. FINAL chưa mở.
+
 ## Phạm vi và dữ liệu
 
 Ba model ưu tiên được hỗ trợ: `nrl`, `tungcan_vit5`, `protonx_v14`. Danh sách
@@ -161,5 +167,13 @@ không điền điểm full bằng 0. Mỗi kết quả được ghi ngay vào `
 
 Bao gồm snapshot/hash/ID/source, tách input khỏi gold, đa tham chiếu, whitespace,
 fallback không truncate, token/EOS/cap và artifacts. Không cần tải model khi test.
-Điểm và bằng chứng smoke thực nằm trong `reports/vi/model_pool_select/`; chưa
-có kết quả full SELECT hoặc FINAL trong phần bàn giao này.
+Điểm và bằng chứng smoke CPU thực nằm trong `reports/vi/model_pool_select/`.
+Kết quả đầy đủ SELECT và phân tích từng model nằm trong
+`reports/vi/model_pool_select_full/`. ZIP đầy đủ local:
+`runs/vi/colab_select_full_20261213.zip`; chạy lại kiểm tra bằng:
+
+```powershell
+.\.venv\Scripts\python.exe -X utf8 -m scripts.verify_vi_select_results runs/vi/colab_select_full_20261213.zip --output runs/vi/colab_select_reverify
+```
+
+Không có kết quả FINAL trong bàn giao này.

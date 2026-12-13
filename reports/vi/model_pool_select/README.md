@@ -7,7 +7,9 @@ trên đúng **6 input đầu SELECT**. Đây là kiểm tra tích hợp, **khô
 Code suy luận/chấm: `e5d93f639676925ad8e4df9c4d2ee54b41f86269`, working tree
 sạch trong cả ba lượt. Mọi checksum output đã được kiểm lại; source thực và
 requirements có trong `runs/vi/select_colab_delivery_smoke.zip` local.
-GPU/Colab chưa được thực thi; gói notebook đã được tạo và kiểm checksum/AST.
+Tại thời điểm smoke CPU, GPU/Colab chưa thực thi. Sau đó đã chạy đầy đủ trên
+Colab T4; xem [kết quả đầy đủ](../model_pool_select_full/README.md). Thư mục
+smoke này vẫn giữ đúng phạm vi sáu câu và full metrics `null`.
 
 | Model | N / slot | TP / FP / FN | P | R | F0.5 | F1 | Exact primary / multi-ref | Inference CPU |
 |---|---:|---|---:|---:|---:|---:|---|---:|

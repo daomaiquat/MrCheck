@@ -1,0 +1,244 @@
+{
+  "split": "select",
+  "scope": "full",
+  "n": 1393,
+  "gold_slots": 1667,
+  "n_clean": 0,
+  "colab_url": "https://colab.research.google.com/drive/1nQCg2rEtOZeZGnDg4BYzXYBM1ExUN8WZ",
+  "models": {
+    "nrl": {
+      "metrics": {
+        "tp": 1099,
+        "fp": 293,
+        "fn": 568,
+        "precision": 0.7895114942528736,
+        "recall": 0.6592681463707258,
+        "f1": 0.7185354691075515,
+        "n_sentences": 1393,
+        "n_exact_primary": 803,
+        "n_changed_tokens": 1081,
+        "n_changed": 1081,
+        "n_exact_multiref": 803,
+        "f0.5": 0.7595024187975121,
+        "exact_primary_rate": 0.5764536970567121,
+        "exact_multiref_rate": 0.5764536970567121,
+        "change_rate": 0.7760229720028715,
+        "gold_slots": 1667,
+        "n_clean": 0,
+        "clean_change_rate": null,
+        "clean_note": "No clean sentences; clean-change behavior not measured"
+      },
+      "timing": {
+        "inference_seconds": 877.0230175670001,
+        "sentences_per_second": 1.5883277543437813,
+        "latency_p50_seconds": 0.6054747200000747,
+        "latency_p95_seconds": 1.0984434144000714,
+        "latency_unit": "one sentence (batch_size=1)",
+        "timed_scope": "tokenize + generate + decode; CUDA synchronized; excludes warmup/load",
+        "peak_vram_allocated_bytes": 927585280
+      },
+      "counts": {
+        "ok": 1393,
+        "too_long": 0,
+        "empty": 0,
+        "runtime_error": 0,
+        "hit_output_cap": 0
+      },
+      "device_name": "Tesla T4",
+      "groups": {
+        "one_slot": {
+          "n": 1176,
+          "gold_slots": 1176,
+          "tp": 782,
+          "fp": 209,
+          "fn": 394,
+          "f0.5": 0.7607003891050583,
+          "exact_multiref": 726
+        },
+        "multiple_slots": {
+          "n": 217,
+          "gold_slots": 491,
+          "tp": 317,
+          "fp": 84,
+          "fn": 174,
+          "f0.5": 0.7565632458233891,
+          "exact_multiref": 77
+        },
+        "under_40_whitespace_tokens": {
+          "n": 1028,
+          "gold_slots": 1207,
+          "tp": 798,
+          "fp": 194,
+          "fn": 409,
+          "f0.5": 0.7710144927536232,
+          "exact_multiref": 603
+        },
+        "at_least_40_whitespace_tokens": {
+          "n": 365,
+          "gold_slots": 460,
+          "tp": 301,
+          "fp": 99,
+          "fn": 159,
+          "f0.5": 0.7305825242718447,
+          "exact_multiref": 200
+        }
+      }
+    },
+    "tungcan_vit5": {
+      "metrics": {
+        "tp": 82,
+        "fp": 1244,
+        "fn": 1585,
+        "precision": 0.06184012066365008,
+        "recall": 0.04919016196760648,
+        "f1": 0.0547945205479452,
+        "n_sentences": 1393,
+        "n_exact_primary": 38,
+        "n_changed_tokens": 307,
+        "n_changed": 308,
+        "n_exact_multiref": 38,
+        "f0.5": 0.058815091091665474,
+        "exact_primary_rate": 0.027279253409906678,
+        "exact_multiref_rate": 0.027279253409906678,
+        "change_rate": 0.22110552763819097,
+        "gold_slots": 1667,
+        "n_clean": 0,
+        "clean_change_rate": null,
+        "clean_note": "No clean sentences; clean-change behavior not measured"
+      },
+      "timing": {
+        "inference_seconds": 1009.20773519,
+        "sentences_per_second": 1.3802906492167788,
+        "latency_p50_seconds": 0.6833847099997001,
+        "latency_p95_seconds": 1.2488099273999067,
+        "latency_unit": "one sentence (batch_size=1)",
+        "timed_scope": "tokenize + generate + decode; CUDA synchronized; excludes warmup/load",
+        "peak_vram_allocated_bytes": 991804928
+      },
+      "counts": {
+        "ok": 1393,
+        "too_long": 0,
+        "empty": 0,
+        "runtime_error": 0,
+        "hit_output_cap": 12
+      },
+      "device_name": "Tesla T4",
+      "groups": {
+        "one_slot": {
+          "n": 1176,
+          "gold_slots": 1176,
+          "tp": 46,
+          "fp": 985,
+          "fn": 1130,
+          "f0.5": 0.04339622641509434,
+          "exact_multiref": 38
+        },
+        "multiple_slots": {
+          "n": 217,
+          "gold_slots": 491,
+          "tp": 36,
+          "fp": 259,
+          "fn": 455,
+          "f0.5": 0.10771992818671454,
+          "exact_multiref": 0
+        },
+        "under_40_whitespace_tokens": {
+          "n": 1028,
+          "gold_slots": 1207,
+          "tp": 54,
+          "fp": 464,
+          "fn": 1153,
+          "f0.5": 0.08234217749313816,
+          "exact_multiref": 31
+        },
+        "at_least_40_whitespace_tokens": {
+          "n": 365,
+          "gold_slots": 460,
+          "tp": 28,
+          "fp": 780,
+          "fn": 432,
+          "f0.5": 0.03791982665222102,
+          "exact_multiref": 7
+        }
+      }
+    },
+    "protonx_v14": {
+      "metrics": {
+        "tp": 1245,
+        "fp": 248,
+        "fn": 422,
+        "precision": 0.8338914936369726,
+        "recall": 0.7468506298740252,
+        "f1": 0.7879746835443038,
+        "n_sentences": 1393,
+        "n_exact_primary": 930,
+        "n_changed_tokens": 1194,
+        "n_changed": 1194,
+        "n_exact_multiref": 930,
+        "f0.5": 0.8148972378583584,
+        "exact_primary_rate": 0.6676238334529792,
+        "exact_multiref_rate": 0.6676238334529792,
+        "change_rate": 0.8571428571428571,
+        "gold_slots": 1667,
+        "n_clean": 0,
+        "clean_change_rate": null,
+        "clean_note": "No clean sentences; clean-change behavior not measured"
+      },
+      "timing": {
+        "inference_seconds": 597.4463468900003,
+        "sentences_per_second": 2.331590120604544,
+        "latency_p50_seconds": 0.408841381000002,
+        "latency_p95_seconds": 0.7493532593999586,
+        "latency_unit": "one sentence (batch_size=1)",
+        "timed_scope": "tokenize + generate + decode; CUDA synchronized; excludes warmup/load",
+        "peak_vram_allocated_bytes": 281107456
+      },
+      "counts": {
+        "ok": 1393,
+        "too_long": 0,
+        "empty": 0,
+        "runtime_error": 0,
+        "hit_output_cap": 0
+      },
+      "device_name": "Tesla T4",
+      "groups": {
+        "one_slot": {
+          "n": 1176,
+          "gold_slots": 1176,
+          "tp": 908,
+          "fp": 176,
+          "fn": 268,
+          "f0.5": 0.8236574746008708,
+          "exact_multiref": 839
+        },
+        "multiple_slots": {
+          "n": 217,
+          "gold_slots": 491,
+          "tp": 337,
+          "fp": 72,
+          "fn": 154,
+          "f0.5": 0.7921955806299953,
+          "exact_multiref": 91
+        },
+        "under_40_whitespace_tokens": {
+          "n": 1028,
+          "gold_slots": 1207,
+          "tp": 907,
+          "fp": 168,
+          "fn": 300,
+          "f0.5": 0.8234973669874704,
+          "exact_multiref": 701
+        },
+        "at_least_40_whitespace_tokens": {
+          "n": 365,
+          "gold_slots": 460,
+          "tp": 338,
+          "fp": 80,
+          "fn": 122,
+          "f0.5": 0.7926829268292683,
+          "exact_multiref": 229
+        }
+      }
+    }
+  }
+}
