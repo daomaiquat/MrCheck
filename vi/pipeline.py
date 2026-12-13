@@ -3,6 +3,7 @@
 import argparse
 import json
 
+from vi.structure_trial import structure_candidate
 from vi.semantic_trial import semantic_risk, subject_candidate, term_risk
 from common.invariants import check_invariants, validate_paragraph_selection
 from common.paragraph_merger import merge_sentence_spans
@@ -24,7 +25,10 @@ def _rewrites_content_span(source: str, candidate: str) -> bool:
 
 
 class VietnamesePipeline:
-    def __init__(self, generator: BartphoGrammarGenerator, *, semantic_trial=False, protect_terms=False):
+    def __init__(self, generator: BartphoGrammarGenerator, *, semantic_trial=False, protect_terms=False, structure_trial=False):
+        if structure_trial and not (semantic_trial and protect_terms):
+            raise ValueError("Structure trial requires both v2 guards")
+        self.structure_trial = structure_trial
         self.protect_terms = protect_terms
         self.semantic_trial = semantic_trial
         self.generator = generator
@@ -42,10 +46,16 @@ class VietnamesePipeline:
                 if len(options) == 1:
                     src = options[0].source_text
                     proposal = subject_candidate(src, self.generator.max_edit_ratio)
+                    origin = "vi_subject_trial"
+                    if not proposal and self.structure_trial:
+                        extra = structure_candidate(src, self.generator.max_edit_ratio)
+                        if extra:
+                            rule, proposal = extra
+                            origin = "vi_structure_" + rule
                     if proposal:
                         options.append(CandidateRecord(
                             para_id=para_id, sent_id=sid, source_text=src,
-                            candidate_text=proposal, gen_source="vi_subject_trial",
+                            candidate_text=proposal, gen_source=origin,
                         ))
         selected = {sent_id: candidates[0] for sent_id, candidates in pool.items()}
         rejected = {sent_id: [] for sent_id in pool}

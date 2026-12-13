@@ -67,3 +67,43 @@ class Terms(unittest.TestCase):
         for a, b in (("giam giá", "giảm giá"), ("Token đựoc dùng", "token được dùng"),
                      ("tồn taị thuần túy", "tồn tại thuần túy")):
             self.assertIsNone(term_risk(a, b))
+
+
+class Structure(unittest.TestCase):
+    def apply_trial(self, text, *outputs):
+        pipe = VietnamesePipeline(Stub(*outputs), semantic_trial=True,
+                                  protect_terms=True, structure_trial=True)
+        return pipe.process_paragraph(text)["corrected_text"]
+
+    def test_new_examples(self):
+        pairs = [
+            ("Thập niên 1980 đã diễn ra nhiều sự kiện.", "Trong thập niên 1980 đã diễn ra nhiều sự kiện."),
+            ("Về sự kiện đó đã khiến họ lo lắng.", "Sự kiện đó đã khiến họ lo lắng."),
+            ("Với những gì họ đã đạt được là minh chứng rõ ràng.", "Những gì họ đã đạt được là minh chứng rõ ràng."),
+            ("Chính họ là cũng có thể làm việc này.", "Chính họ cũng có thể làm việc này."),
+            ("Hai sân được phân cách một hàng rào thấp.", "Hai sân được phân cách bằng một hàng rào thấp."),
+            ("Tuy trời lạnh, nên An vẫn đi học.", "Tuy trời lạnh, An vẫn đi học."),
+            ("Họ không chỉ dạy học nên còn hỗ trợ học sinh.", "Họ không chỉ dạy học mà còn hỗ trợ học sinh."),
+        ]
+        for src, expected in pairs:
+            with self.subTest(src=src):
+                self.assertEqual(self.apply_trial(src), expected)
+
+    def test_controls(self):
+        for s in ("Thế kỷ XX đã chứng kiến nhiều biến động.",
+                  "Về vấn đề này, chúng tôi đã làm cho họ hiểu.",
+                  "Với những gì họ đã đạt được, tôi rất vui.",
+                  "Chính họ cũng có thể làm được.",
+                  "Hai sân được ngăn cách bằng một hàng rào.",
+                  "Tuy trời lạnh, An vẫn đi học.",
+                  "Họ không chỉ dạy học mà còn hỗ trợ học sinh.",
+                  "“Chính họ là cũng có thể làm được.”",
+                  "Chính họ là cũng có thể làm được sao?"):
+            self.assertEqual(self.apply_trial(s), s)
+
+    def test_model_priority_and_default(self):
+        src = "Về sự việc đó đã khiến họ lo lắng."
+        pred = "Về sự việc đó, họ lo lắng."
+        self.assertEqual(self.apply_trial(src, pred), pred)
+        self.assertEqual(VietnamesePipeline(Stub(), semantic_trial=True, protect_terms=True)
+                         .process_paragraph(src)["corrected_text"], src)
