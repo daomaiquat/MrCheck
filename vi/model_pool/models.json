@@ -1,0 +1,75 @@
+{
+  "nrl": {
+    "model_id": "nrl-ai/vn-spell-correction-base",
+    "revision": "ba1e57fc3bacdfb22bfa20b19db7182a6d1b0b6b",
+    "prefix": "",
+    "preprocessing": "identity",
+    "max_input_tokens": 256,
+    "num_beams": 1,
+    "max_length": 256,
+    "license": "Apache-2.0",
+    "tokenizer_revision": "ba1e57fc3bacdfb22bfa20b19db7182a6d1b0b6b",
+    "source_url": "https://huggingface.co/nrl-ai/vn-spell-correction-base/blob/ba1e57fc3bacdfb22bfa20b19db7182a6d1b0b6b/README.md",
+    "files_sha256": {
+      "config.json": "ffd95f81f1665bd7dba68bccb1cc88f10787f9abe355af8a373f2d0f2eac5430",
+      "generation_config.json": "eaaf16b98e47131e3ce155054140429e36c4ed6a23c6ff32c2946ef66ce121ff",
+      "model.safetensors": "4275c526688289d06a054fd911d3ecebdad4a790707a371cf67a511f2251524c",
+      "README.md": "0955c3f70acb2709101f551734a566a57f3e4af67e74b47000c4628c2d987a02",
+      "special_tokens_map.json": "1bf246679a41f9204ef9085d6ebe314cb3ec1c916db54e2a3be6e49c9c839453",
+      "spiece.model": "59986b62f9f0b90edafb9b073ea7b93d21114a5841219a1ea2399ade73f729c6",
+      "tokenizer.json": "637fb80d3a85ec307efea089e10a42e1fa22fdbd19abe612e38cb771b78de8fd",
+      "tokenizer_config.json": "10fe5aebb65886903db4ddb439d2192e28fc44db7cd87f988377a5d3f913cb97"
+    },
+    "optional_postprocessing": "disabled; direct seq2seq only"
+  },
+  "tungcan_vit5": {
+    "model_id": "TungCan/vit5-vi-correction-VLSP2026-UNETI",
+    "revision": "65961a5b2c95300aa486cee074427c90e6fca58e",
+    "prefix": "",
+    "preprocessing": "nfc_whitespace",
+    "max_input_tokens": 512,
+    "num_beams": 4,
+    "output_ratio": 1.3,
+    "output_offset": 10,
+    "license": "MIT",
+    "tokenizer_revision": "65961a5b2c95300aa486cee074427c90e6fca58e",
+    "source_url": "https://huggingface.co/TungCan/vit5-vi-correction-VLSP2026-UNETI/blob/65961a5b2c95300aa486cee074427c90e6fca58e/README.md",
+    "files_sha256": {
+      "config.json": "ffd95f81f1665bd7dba68bccb1cc88f10787f9abe355af8a373f2d0f2eac5430",
+      "generation_config.json": "76ec8e7d96a19c410658284708ffebec83e14ee1bb4ae5cf3efb59a0aebc5575",
+      "inference_config.json": "74cbd349817b4d6375b5f6e6857c3865ecf08129f2f2fa44bc1d044f413a5422",
+      "model.safetensors": "f73593836bfcd20d00d05da9da39c0960d9cbb8262bb62c86e5f847a194ec47b",
+      "README.md": "ecf03d1e2239de96497687bb5de807ce81c910486142a10d95e4cb46f886d600",
+      "special_tokens_map.json": "376715f787382b6e58a4dcfe18291cb638e2842746264ae7c72d7a665644ade4",
+      "spiece.model": "59986b62f9f0b90edafb9b073ea7b93d21114a5841219a1ea2399ade73f729c6",
+      "tokenizer.json": "f05c797bae5478e6cc1feadb38066c7745fe0e5295232d2fa44e5bdcb6492700",
+      "tokenizer_config.json": "7f44b863a9b9098c8d26e4b6b9dfe972a9c22453f0081e11c1d58cb3d2e04f84"
+    },
+    "optional_postprocessing": "disabled; direct seq2seq only"
+  },
+  "protonx_v14": {
+    "model_id": "protonx-models/protonx-tc-v1.4",
+    "revision": "2c89b915969b29bd0bc63546f6787a07923e913c",
+    "prefix": "sửa câu: ",
+    "preprocessing": "identity",
+    "max_input_tokens": 256,
+    "num_beams": 4,
+    "max_new_tokens": 128,
+    "license": "ProtonX v1.4-NC",
+    "tokenizer_revision": "2c89b915969b29bd0bc63546f6787a07923e913c",
+    "source_url": "https://huggingface.co/protonx-models/protonx-tc-v1.4/blob/2c89b915969b29bd0bc63546f6787a07923e913c/README.md",
+    "files_sha256": {
+      "config.json": "1c993ce2999636b7dad5766a857f4380ad04b8838f8c3968ddc731f3919433de",
+      "generation_config.json": "3cf0262c5f75039e8df361a067f31e77a1c65c7e4782e942f6ad9afff0614cdb",
+      "LICENSE.md": "cbbee23f0389942aed3293d53d75593b37e1fefd97c629ff4c7f1cdd1245f3f3",
+      "model.safetensors": "4d73b755bda3988719adab2b078e7b00b6d181ab70664d88fc1bd5660bcc75c0",
+      "phrase_rules.json": "f7c935883bbd04bbc4f098644822107aaa7ee86dca4d0bc4a37cb1151c3ff1a7",
+      "README.md": "2ace8d302df3f6435b035f996907494451bb0552ebc7467781594e8128560e13",
+      "special_tokens_map.json": "376715f787382b6e58a4dcfe18291cb638e2842746264ae7c72d7a665644ade4",
+      "spiece.model": "59986b62f9f0b90edafb9b073ea7b93d21114a5841219a1ea2399ade73f729c6",
+      "tokenizer.json": "9763d7fedd59c40e16f8be09465c18c932e2232c617101aa90e16a4ed715bf3b",
+      "tokenizer_config.json": "4ac45d97d1492d635d6ed66f3b320c2abfcf7cdd70b2117427bae4e4ec7d12f8"
+    },
+    "optional_postprocessing": "disabled; direct seq2seq only"
+  }
+}
