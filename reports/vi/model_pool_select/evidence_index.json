@@ -1,0 +1,63 @@
+{
+  "scope": "first six SELECT inputs; NOT full SELECT",
+  "full_select_metrics": null,
+  "runs": {
+    "nrl": {
+      "run_path": "runs\\vi\\select_colab_delivery_smoke\\nrl\\smoke\\seed7",
+      "source_commit": "e5d93f639676925ad8e4df9c4d2ee54b41f86269",
+      "copied_files_sha256": {
+        "manifest.json": "e3c41b6135ea83491be49d7dc97938f963701663173b6b80d54497e1ba720024",
+        "requirements.freeze.txt": "8e3953f5d59412a6f8b3c8bcc48ca64af193a1dccf066ee2e6d07a1378f23738",
+        "select.predictions.jsonl": "f3313c6e27ab21f7811f5ba8730f25f8f6999be42602ea5e78e31beb409799c0",
+        "select.per_sentence.jsonl": "2da37d0095df7b612cc599875e21e48f20f05feda7113cdac0ef36b7ed31487a",
+        "select.report.json": "f92bc25ec47b988ecbf35fadfa1e8bf4a9c1a99a204529018d20e3ce270ca246",
+        "analysis.md": "89ce446608ed503148198efe40152db7960ea85fd49572c4408312deb075f911"
+      }
+    },
+    "tungcan_vit5": {
+      "run_path": "runs\\vi\\select_colab_delivery_smoke\\tungcan_vit5\\smoke\\seed7",
+      "source_commit": "e5d93f639676925ad8e4df9c4d2ee54b41f86269",
+      "copied_files_sha256": {
+        "manifest.json": "c4106596a5e182bb258bcc0ab5fe7fed6649daccf774f28ecca8f5f6f5904039",
+        "requirements.freeze.txt": "8e3953f5d59412a6f8b3c8bcc48ca64af193a1dccf066ee2e6d07a1378f23738",
+        "select.predictions.jsonl": "b0432860245c671d1409e13e37dbd82618dab4681ab250aacb0ddfc84ead5ea4",
+        "select.per_sentence.jsonl": "becc32debe3bbfa7afbd286365286a39636d5e906435ef1861fb855217476c5c",
+        "select.report.json": "eb9734a46ea63e7abc84b437171f640d167a620bed12a26832f72a639fdf41f9",
+        "analysis.md": "0bb2aa8fc6d030b2527dbd3fd2772fbedc08940aaf8867c5320668f5a95e9a34"
+      }
+    },
+    "protonx_v14": {
+      "run_path": "runs\\vi\\select_colab_delivery_smoke\\protonx_v14\\smoke\\seed7",
+      "source_commit": "e5d93f639676925ad8e4df9c4d2ee54b41f86269",
+      "copied_files_sha256": {
+        "manifest.json": "440ce39721b6ebe9d0fdfa3f1433cc7dc8bb9cc6163324375bd699248812f140",
+        "requirements.freeze.txt": "8e3953f5d59412a6f8b3c8bcc48ca64af193a1dccf066ee2e6d07a1378f23738",
+        "select.predictions.jsonl": "530aebe8963be0668d20349c92cad19790c5d744fd5c1679ab6f63b42feef268",
+        "select.per_sentence.jsonl": "035eb554764e0c3e18b0d514bf4cabe96f371ddc37d735fe38cc864349817bcf",
+        "select.report.json": "da1e01d5a96ab8765a88c1ee4e5bbb01d98fffd73fec7d03f301886a0a86b30d",
+        "analysis.md": "a8462e54b852c0663c0481d49324a917fb4b6cabba4aafdddb3c34d87bc589bc"
+      }
+    }
+  },
+  "delivery": {
+    "bundle": "artifacts\\vi_select_colab_bundle.zip",
+    "bundle_sha256": "19b006839204a7a1e65e539a9a9a12c02053b7a82c5476604e49901af2a9495d",
+    "notebook": "artifacts/vi_select_colab_bundle.ipynb",
+    "notebook_sha256": "8b273e79d0339cf5a97a85426e7016e3a432caf81d91bc30d92d0777f96fdf6e",
+    "bundle_files_checked": 41,
+    "remote_gpu_executed": false
+  },
+  "snapshot": {
+    "sentences": 1393,
+    "gold_slots": 1667,
+    "clean_sentences": 0,
+    "inputs_sha256": "d4aa893219138b00d89290296ca6ef6d015f6261c599887888796d68a8c170a7",
+    "gold_sha256": "d24e9b8632b9fc17b9323d3643ce3b9f07cc0b261c79c379d0d74b8e916f9778"
+  },
+  "earlier_load_failure": {
+    "status": "model_load_failed",
+    "error": "TypeError: argument 'vocab': 'dict' object cannot be converted to 'Sequence'",
+    "model_key": "nrl",
+    "metrics": null
+  }
+}

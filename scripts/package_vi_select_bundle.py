@@ -1,5 +1,6 @@
 """Build a checksummed SELECT benchmark ZIP and a Colab or Kaggle notebook."""
 import argparse
+import hashlib
 import json
 from pathlib import Path
 from zipfile import ZIP_DEFLATED, ZipFile
@@ -69,7 +70,8 @@ print('Verified and extracted:', work)
                 '--output', '/content/vi_select_results'], cwd=work, check=True)
 '''
     def cell(kind, text):
-        result = {"cell_type": kind, "metadata": {}, "source": text.splitlines(keepends=True)}
+        result = {"cell_type": kind, "id": hashlib.sha256(text.encode()).hexdigest()[:12],
+                  "metadata": {}, "source": text.splitlines(keepends=True)}
         if kind == "code":
             result.update(execution_count=None, outputs=[])
         return result
@@ -105,7 +107,6 @@ def build(output, platform="colab"):
              *sorted((ROOT / DATA).glob("*.json*"))]
     files = {p.relative_to(ROOT).as_posix(): p.read_bytes() for p in paths}
     files["vi_select_benchmark.ipynb"] = (json.dumps(notebook(platform), ensure_ascii=False, indent=2) + "\n").encode()
-    import hashlib
     manifest = {"kind": "vi-select-model-benchmark", "created_at": now(),
         "files_sha256": {name: hashlib.sha256(value).hexdigest() for name, value in files.items()},
         "expected_external": [{"model_id": spec["model_id"], "revision": spec["revision"],

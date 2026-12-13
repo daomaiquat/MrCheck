@@ -1,5 +1,8 @@
 # Ghép pipeline đoạn Việt trên CPU — Run B
 
+Giao việc mới ngày 12/12: đánh giá từng model trên SELECT và notebook Google
+Colab nằm ở [SELECT_MODEL_BENCHMARK.md](SELECT_MODEL_BENCHMARK.md).
+
 Branch: `feat/vi-cpu-paragraph-handoff`, nền `main@8673725`.
 Triển khai phần bắt đầu ghép pipeline của tài liệu bàn giao: ứng viên top-1 từ
 một checkpoint, đọc JSONL, lọc và ghép; chưa nối điểm/PLL của Run C.
