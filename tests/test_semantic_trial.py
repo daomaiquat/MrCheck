@@ -49,3 +49,21 @@ class Trial(unittest.TestCase):
                     ("Mưa ca đêm.", "Mưa cả đêm."),
                     ("Khi ho cò gáy.", "Khỉ ho cò gáy.")):
             self.assertIsNone(semantic_risk(a,b))
+
+
+class Terms(unittest.TestCase):
+    def test_opt_in(self):
+        src = "Tôi đã tính số token."
+        bad = "Tôi đã tính số toán."
+        for enabled, expected in ((False, bad), (True, src)):
+            pipe = VietnamesePipeline(Stub(bad), semantic_trial=True, protect_terms=enabled)
+            self.assertEqual(pipe.process_paragraph(src)["corrected_text"], expected)
+
+    def test_context(self):
+        from vi.semantic_trial import term_risk
+        for a, b in (("Thủy năng", "tiềm năng"), ("thủy quyển", "khí quyển"),
+                     ("token, token", "token, toán"), ("bị giam trong", "bị giảm trong")):
+            self.assertTrue(term_risk(a, b))
+        for a, b in (("giam giá", "giảm giá"), ("Token đựoc dùng", "token được dùng"),
+                     ("tồn taị thuần túy", "tồn tại thuần túy")):
+            self.assertIsNone(term_risk(a, b))

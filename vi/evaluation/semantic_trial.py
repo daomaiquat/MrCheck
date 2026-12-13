@@ -23,16 +23,17 @@ class SharedPool:
         return self.pool
 
 
-def evaluate(generator, out):
+def evaluate(generator, out, compare_terms=False):
     shared = SharedPool(generator)
-    pipes = [VietnamesePipeline(shared, semantic_trial=flag) for flag in (False, True)]
+    pipes = [VietnamesePipeline(shared, semantic_trial=compare_terms or flag,
+                                protect_terms=compare_terms and flag) for flag in (False, True)]
     records = load_vgec_decision_jsonl("data_vi/vgec_probe_decision.jsonl")
     wiki = [x for x in read_paragraphs_jsonl("data_vi/paragraphs_tune.jsonl")
             if x.origin == "wiki_clean" and x.split == "tune"]
     if (len(records), len(wiki)) != (228, 478):
         raise ValueError("Expected 228 decision and 478 clean Wiki paragraphs")
     diffs = []
-    summary = {}
+    summary = {"comparison": "v1_vs_v2" if compare_terms else "original_vs_v1"}
     for name, rows in (("decision", records), ("wiki", wiki)):
         predictions = [[], []]
         for i, row in enumerate(rows, 1):
@@ -67,8 +68,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--local-files-only", action="store_true")
+    parser.add_argument("--compare-terms", action="store_true")
     args = parser.parse_args()
-    out = Path("runs/vi/semantic_audit/context_v1")
+    out = Path("runs/vi/semantic_audit") / ("context_v2" if args.compare_terms else "context_v1")
     out.mkdir(exist_ok=True, parents=True)
-    evaluate(BartphoGrammarGenerator(device=args.device, local_files_only=args.local_files_only), out)
+    evaluate(BartphoGrammarGenerator(device=args.device, local_files_only=args.local_files_only), out, args.compare_terms)
     print((out / "comparison.json").resolve())

@@ -3,7 +3,7 @@
 import argparse
 import json
 
-from vi.semantic_trial import semantic_risk, subject_candidate
+from vi.semantic_trial import semantic_risk, subject_candidate, term_risk
 from common.invariants import check_invariants, validate_paragraph_selection
 from common.paragraph_merger import merge_sentence_spans
 from common.schema import CandidateRecord, ParagraphRecord
@@ -24,7 +24,8 @@ def _rewrites_content_span(source: str, candidate: str) -> bool:
 
 
 class VietnamesePipeline:
-    def __init__(self, generator: BartphoGrammarGenerator, *, semantic_trial=False):
+    def __init__(self, generator: BartphoGrammarGenerator, *, semantic_trial=False, protect_terms=False):
+        self.protect_terms = protect_terms
         self.semantic_trial = semantic_trial
         self.generator = generator
 
@@ -70,6 +71,12 @@ class VietnamesePipeline:
                     replacements[sent_id] = selected[sent_id].candidate_text
                     rejected[sent_id].append({"text": candidate.candidate_text, "reason": "sentence_boundaries"})
                     continue
+                if self.protect_terms:
+                    reason = term_risk(candidate.source_text, candidate.candidate_text)
+                    if reason:
+                        replacements[sent_id] = candidate.source_text
+                        rejected[sent_id].append({"text": candidate.candidate_text, "reason": reason})
+                        break
                 selected[sent_id] = candidate
                 break
 

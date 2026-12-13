@@ -36,3 +36,23 @@ def semantic_risk(source, candidate):
             > count(b, 'khi ho cò gáy') + count(b, 'khỉ ho cò gáy')):
         return 'idiom_damage'
     return None
+
+
+# Small experimental lexicon. Preserve occurrences, including repeated terms.
+_TERMS = tuple(tuple(s.split()) for s in (
+    "token", "tokens", "linguistics", "algorithm", "dataset", "embedding",
+    "thủy quyển", "thủy vực", "thủy năng", "vận tải thủy", "khí quyển",
+    "thạch quyển", "sinh quyển", "thuần túy", "giam nhiệt", "bị giam trong",
+))
+
+
+def term_risk(source, candidate):
+    if source == candidate:
+        return None
+    a, b = (tuple(t.casefold() for t in edit_tokens(s)) for s in (source, candidate))
+    for term in _TERMS:
+        def occurrences(seq):
+            return sum(seq[i:i+len(term)] == term for i in range(len(seq)))
+        if occurrences(a) > occurrences(b):
+            return "protected_term:" + " ".join(term)
+    return None
