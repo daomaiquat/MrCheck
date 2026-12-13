@@ -40,9 +40,9 @@
     }
   },
   "delivery": {
-    "bundle": "artifacts\\vi_select_colab_bundle.zip",
+    "bundle": "artifacts/vi_select_colab_initial_bundle.zip",
     "bundle_sha256": "19b006839204a7a1e65e539a9a9a12c02053b7a82c5476604e49901af2a9495d",
-    "notebook": "artifacts/vi_select_colab_bundle.ipynb",
+    "notebook": "artifacts/vi_select_colab_initial_bundle.ipynb",
     "notebook_sha256": "8b273e79d0339cf5a97a85426e7016e3a432caf81d91bc30d92d0777f96fdf6e",
     "bundle_files_checked": 41,
     "remote_gpu_executed": false
@@ -59,5 +59,13 @@
     "error": "TypeError: argument 'vocab': 'dict' object cannot be converted to 'Sequence'",
     "model_key": "nrl",
     "metrics": null
+  },
+  "updated_delivery": {
+    "bundle": "artifacts/vi_select_colab_bundle.zip",
+    "bundle_sha256": "580534ea985229488f18f594223de260c682c873c3b3aa844b92160a71b84d9f",
+    "notebook": "artifacts/vi_select_colab_bundle.ipynb",
+    "notebook_sha256": "6594906fd282a557b73307acd6203a9fdd935f10aa717cbc33de0b0d37d2e69e",
+    "fix": "isolated venv and streamed output; confirmed T5 import on Colab T4",
+    "colab_url": "https://colab.research.google.com/drive/1nQCg2rEtOZeZGnDg4BYzXYBM1ExUN8WZ"
   }
 }

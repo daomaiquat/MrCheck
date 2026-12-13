@@ -27,14 +27,7 @@ for name, expected in manifest['files_sha256'].items():
 work = Path('/kaggle/working/vi_select_workspace')
 assert not work.exists(), 'Use a fresh session or a new workspace'
 shutil.copytree(source, work)
-subprocess.run([sys.executable, '-m', 'pip', 'install', '-r', str(work / 'requirements-vi-select.txt')], check=True)
 print('Verified and copied:', work)
-'''
-    run = '''# A fresh subprocess uses the installed versions even if notebook imports are cached.
-subprocess.run([sys.executable, '-X', 'utf8', '-m', 'scripts.run_vi_select_benchmark',
-                '--full', '--device', 'cuda', '--dtype', 'float32',
-                '--output', '/kaggle/working/vi_select_results'], cwd=work, check=True)
-# Download /kaggle/working/vi_select_results.zip from the notebook Output panel.
 '''
     if platform == "colab":
         setup = '''from pathlib import Path
@@ -62,12 +55,40 @@ with ZipFile(BytesIO(next(iter(uploaded.values())))) as archive:
         path = work / name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(archive.read(name))
-subprocess.run([sys.executable, '-m', 'pip', 'install', '-r', str(work / 'requirements-vi-select.txt')], check=True)
 print('Verified and extracted:', work)
 '''
-        run = '''subprocess.run([sys.executable, '-X', 'utf8', '-m', 'scripts.run_vi_select_benchmark',
-                '--full', '--device', 'cuda', '--dtype', 'float32',
-                '--output', '/content/vi_select_results'], cwd=work, check=True)
+    setup += '''
+import os
+
+def stream(command, **kwargs):
+    with subprocess.Popen(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                          text=True, bufsize=1, **kwargs) as process:
+        for line in process.stdout:
+            print(line.rstrip(), flush=True)
+        code = process.wait()
+    if code:
+        raise RuntimeError(f'Command failed with exit code {code}: {command}')
+
+# Do not mix pinned torch with the host's preinstalled torchvision/torchaudio.
+env_dir = work.parent / 'vi_select_env'
+assert not env_dir.exists(), 'Use a fresh environment directory'
+trial = subprocess.run([sys.executable, '-m', 'venv', str(env_dir)], capture_output=True, text=True)
+if trial.returncode:
+    print(trial.stderr, flush=True)
+    stream([sys.executable, '-m', 'pip', 'install', 'virtualenv'])
+    stream([sys.executable, '-m', 'virtualenv', str(env_dir)])
+py = str(env_dir / 'bin/python')
+stream([py, '-m', 'pip', 'install', '-r', str(work / 'requirements-vi-select.txt')])
+stream([py, '-c', 'import torch; from transformers import T5ForConditionalGeneration; '
+                 'assert torch.cuda.is_available(), "Enable a GPU runtime"; '
+                 'print("ISOLATED_ENV_READY", torch.__version__, torch.cuda.get_device_name(0))'])
+'''
+    run = '''result_dir = str(work.parent / 'vi_select_results')
+env = dict(os.environ, TRANSFORMERS_VERBOSITY='error',
+           HF_HUB_DISABLE_PROGRESS_BARS='1', PYTHONUNBUFFERED='1')
+stream([py, '-u', '-X', 'utf8', '-m', 'scripts.run_vi_select_benchmark',
+        '--full', '--device', 'cuda', '--dtype', 'float32', '--output', result_dir],
+       cwd=work, env=env)
 '''
     def cell(kind, text):
         result = {"cell_type": kind, "id": hashlib.sha256(text.encode()).hexdigest()[:12],
@@ -81,7 +102,7 @@ print('Verified and extracted:', work)
             cell("code", setup), cell("code", run)]
     if platform == "colab":
         cells.append(cell("code", "# Download completed/partial artifacts even if a model failed.\n"
-                          "files.download('/content/vi_select_results.zip')\n"))
+                          "files.download(result_dir + '.zip')\n"))
     return {"nbformat": 4, "nbformat_minor": 5,
         "metadata": {"kernelspec": {"display_name": "Python 3", "language": "python", "name": "python3"}},
         "cells": cells}

@@ -109,7 +109,12 @@ Tạo bundle:
 Bundle có runner, scorer và các dependency source của repo, snapshot input/gold
 và manifest. Weights không nằm trong ZIP; `expected_external` ghi model ID,
 revision và checksum. Runner tải đúng checkpoint từ Hugging Face khi chạy.
-Notebook dùng subprocess mới sau cài thư viện để tránh import cũ trong kernel.
+Notebook tạo venv riêng, cài requirements vào đó rồi chạy các subprocess bằng
+interpreter của venv. Việc này tránh xung đột giữa torch được ghim và
+torchvision/torchaudio có sẵn của Colab; không cần gỡ thư viện có sẵn. Đã gặp
+lỗi thật `operator torchvision::nms does not exist` khi thử cài trực tiếp vào
+runtime Colab, trước khi sửa cách thiết lập môi trường. Log cài đặt và tiến độ
+25 câu được stream trực tiếp, không để cell chờ im lặng.
 Nếu vẫn muốn Kaggle, builder hỗ trợ `--platform kaggle`; notebook khi đó tìm
 manifest dưới `/kaggle/input/`, kiểm hash và copy sang `/kaggle/working`.
 Model lỗi nạp không có điểm; các model còn lại vẫn chạy và artifacts lỗi được giữ.
