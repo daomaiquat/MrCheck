@@ -3,9 +3,10 @@
 import argparse
 import json
 
+from vi.semantic_trial import semantic_risk, subject_candidate
 from common.invariants import check_invariants, validate_paragraph_selection
 from common.paragraph_merger import merge_sentence_spans
-from common.schema import ParagraphRecord
+from common.schema import CandidateRecord, ParagraphRecord
 from common.sentence_splitter import split_sentences_with_spans
 from vi.candidate_generators.bartpho_generator import DEFAULT_HANDOFF, BartphoGrammarGenerator
 from vi.evaluation.grammar_edits import edit_spans, edit_tokens, is_function_word
@@ -23,7 +24,8 @@ def _rewrites_content_span(source: str, candidate: str) -> bool:
 
 
 class VietnamesePipeline:
-    def __init__(self, generator: BartphoGrammarGenerator):
+    def __init__(self, generator: BartphoGrammarGenerator, *, semantic_trial=False):
+        self.semantic_trial = semantic_trial
         self.generator = generator
 
     def process_paragraph(self, text: str, para_id: str = "inference") -> dict:
@@ -32,6 +34,18 @@ class VietnamesePipeline:
             sent_spans=split_sentences_with_spans(text),
         )
         pool = self.generator.candidate_pool(paragraph)
+        if self.semantic_trial:
+            # Fallback only. Never outrank an eligible model suggestion.
+            pool = {key: list(value) for key, value in pool.items()}
+            for sid, options in pool.items():
+                if len(options) == 1:
+                    src = options[0].source_text
+                    proposal = subject_candidate(src, self.generator.max_edit_ratio)
+                    if proposal:
+                        options.append(CandidateRecord(
+                            para_id=para_id, sent_id=sid, source_text=src,
+                            candidate_text=proposal, gen_source="vi_subject_trial",
+                        ))
         selected = {sent_id: candidates[0] for sent_id, candidates in pool.items()}
         rejected = {sent_id: [] for sent_id in pool}
         replacements = [record.candidate_text for record in selected.values()]
@@ -39,6 +53,12 @@ class VietnamesePipeline:
         for sent_id, candidates in pool.items():
             ranked = sorted(candidates[1:], key=lambda item: item.logp_tok, reverse=True)
             for candidate in ranked:
+                if self.semantic_trial:
+                    risk = semantic_risk(candidate.source_text, candidate.candidate_text)
+                    if risk:
+                        rejected[sent_id].append({"text": candidate.candidate_text, "reason": risk})
+                        # Abstain instead of substituting a weaker beam.
+                        break
                 if _rewrites_content_span(candidate.source_text, candidate.candidate_text):
                     rejected[sent_id].append({"text": candidate.candidate_text, "reason": "content_span_rewrite"})
                     continue
