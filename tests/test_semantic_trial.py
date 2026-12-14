@@ -107,3 +107,40 @@ class Structure(unittest.TestCase):
         self.assertEqual(self.apply_trial(src, pred), pred)
         self.assertEqual(VietnamesePipeline(Stub(), semantic_trial=True, protect_terms=True)
                          .process_paragraph(src)["corrected_text"], src)
+
+
+class Syntax(unittest.TestCase):
+    def run_case(self, src, words, *predictions):
+        from types import SimpleNamespace as NS
+
+        def parser(text):
+            self.assertEqual(text, src)
+            return NS(sentences=[NS(words=[
+                NS(id=i, text=t, upos=p, head=h, deprel=d)
+                for i, (t, p, h, d) in enumerate(words, 1)])])
+
+        return VietnamesePipeline(Stub(*predictions), semantic_trial=True,
+                                  protect_terms=True, structure_trial=True,
+                                  syntax_parser=parser).process_paragraph(src)["corrected_text"]
+
+    def test_copula(self):
+        src = "Chính Lan là cũng có thể đi."
+        words = [("Chính","PART",2,"discourse"), ("Lan","PROPN",6,"nsubj"),
+                 ("là","AUX",6,"cop"), ("cũng","ADV",6,"advmod"),
+                 ("có thể","AUX",6,"aux"), ("đi","VERB",0,"root"), (".","PUNCT",6,"punct")]
+        self.assertEqual(self.run_case(src, words), "Chính Lan cũng có thể đi.")
+        self.assertEqual(self.run_case(src, words[:-1]), src)
+
+    def test_protect_advice(self):
+        src = "Tuy còn sớm, nên nhớ tàu vẫn chạy."
+        words = [("Tuy","SCONJ",3,"mark"), ("còn","ADV",3,"advmod"),
+                 ("sớm","ADJ",6,"advcl"), (",","PUNCT",6,"punct"),
+                 ("nên","AUX",6,"aux"), ("nhớ","VERB",0,"root"),
+                 ("tàu","NOUN",9,"nsubj"), ("vẫn","ADV",9,"advmod"),
+                 ("chạy","VERB",6,"ccomp"), (".","PUNCT",6,"punct")]
+        self.assertEqual(self.run_case(src, words), src)
+
+    def test_priority(self):
+        src = "Chính Lan là cũng có thể đi."
+        self.assertEqual(self.run_case(src, None, "Chính Lan có thể đi."), "Chính Lan có thể đi.")
+        self.assertEqual(self.run_case("Đoàn vẫn đi.", None), "Đoàn vẫn đi.")

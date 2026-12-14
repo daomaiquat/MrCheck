@@ -23,18 +23,20 @@ class SharedPool:
         return self.pool
 
 
-def evaluate(generator, out, compare_terms=False, structure=False):
+def evaluate(generator, out, compare_terms=False, structure=False, syntax_parser=None):
     shared = SharedPool(generator)
-    pipes = [VietnamesePipeline(shared, semantic_trial=structure or compare_terms or flag,
-                                protect_terms=structure or (compare_terms and flag),
-                                structure_trial=structure and flag) for flag in (False, True)]
+    syntax = syntax_parser is not None
+    pipes = [VietnamesePipeline(shared, semantic_trial=syntax or structure or compare_terms or flag,
+                                protect_terms=syntax or structure or (compare_terms and flag),
+                                structure_trial=syntax or (structure and flag),
+                                syntax_parser=syntax_parser if flag else None) for flag in (False, True)]
     records = load_vgec_decision_jsonl("data_vi/vgec_probe_decision.jsonl")
     wiki = [x for x in read_paragraphs_jsonl("data_vi/paragraphs_tune.jsonl")
             if x.origin == "wiki_clean" and x.split == "tune"]
     if (len(records), len(wiki)) != (228, 478):
         raise ValueError("Expected 228 decision and 478 clean Wiki paragraphs")
     diffs = []
-    summary = {"comparison": "v2_vs_v3" if structure else "v1_vs_v2" if compare_terms else "original_vs_v1"}
+    summary = {"comparison": "v3_vs_v4" if syntax else "v2_vs_v3" if structure else "v1_vs_v2" if compare_terms else "original_vs_v1"}
     for name, rows in (("decision", records), ("wiki", wiki)):
         predictions = [[], []]
         for i, row in enumerate(rows, 1):

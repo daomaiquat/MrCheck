@@ -25,7 +25,11 @@ def _rewrites_content_span(source: str, candidate: str) -> bool:
 
 
 class VietnamesePipeline:
-    def __init__(self, generator: BartphoGrammarGenerator, *, semantic_trial=False, protect_terms=False, structure_trial=False):
+    def __init__(self, generator: BartphoGrammarGenerator, *, semantic_trial=False, protect_terms=False, structure_trial=False,
+                 syntax_parser=None):
+        if syntax_parser is not None and not structure_trial:
+            raise ValueError("Syntax trial requires the v3 pipeline")
+        self.syntax_parser = syntax_parser
         if structure_trial and not (semantic_trial and protect_terms):
             raise ValueError("Structure trial requires both v2 guards")
         self.structure_trial = structure_trial
@@ -49,6 +53,9 @@ class VietnamesePipeline:
                     origin = "vi_subject_trial"
                     if not proposal and self.structure_trial:
                         extra = structure_candidate(src, self.generator.max_edit_ratio)
+                        if self.syntax_parser is not None:
+                            from vi.syntax_trial import refine
+                            extra = refine(src, extra, self.syntax_parser, self.generator.max_edit_ratio)
                         if extra:
                             rule, proposal = extra
                             origin = "vi_structure_" + rule
