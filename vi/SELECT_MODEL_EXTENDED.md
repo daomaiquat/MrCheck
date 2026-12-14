@@ -72,6 +72,18 @@ Bundle ban đầu: `831ce2f79be1f00cc9f65c4f944212f1b676038fcc8a547b6743eeaafe24
 .\.venv\Scripts\python.exe -X utf8 -m scripts.audit_vi_select_overlap --output runs/vi/select_overlap_audit
 ```
 
+Nếu cần lấy lại reference public để audit trên máy mới:
+
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-vi-audit.txt
+.\.venv\Scripts\python.exe -X utf8 -m scripts.fetch_vi_overlap_references
+```
+
+`vi/data/select_overlap_sources_v1.json` ghim 7 tệp public, revision, URL và
+SHA-256. Fetch chỉ tải dữ liệu, kiểm hash và không thực thi source nhận về.
+Các tệp train của repo cần có riêng; nguồn thiếu được ghi rõ trong report.
+Reference public đầy đủ vào khoảng 1,4 GB, không bao gồm weights.
+
 Verifier không thực thi source trong ZIP. Nó kiểm model/source/output SHA,
 đúng cấu hình/tập ID/text gốc, fallback và rank, rồi chấm lại toàn bộ rank 0,
 oracle slot/exact và từng nhóm probe. Chỉ kết quả đã tải về và kiểm lại mới
@@ -80,9 +92,21 @@ oracle slot/exact và từng nhóm probe. Chỉ kết quả đã tải về và 
 ## Overlap
 
 Quét input và primary target SELECT với các bản public NRL train/val, BMD
-và các tệp train của repo. Normalization: NFC, lowercase, Unicode word regex;
+và các tệp train của repo, cùng những nguồn ProtonX dẫn tới: coung21,
+GreenNode, legal documents và financial reports. Normalization: NFC, lowercase, Unicode word regex;
 exact bỏ khác biệt dấu câu/khoảng trắng. N-gram là 8 token liên tiếp, chỉ là
 cờ rà soát. Lưu ID, nguồn, số hàng đã quét và checksum, không đổi split lock.
+
+Kiểm riêng cả câu trùng nguyên một field và câu chuẩn hóa từ 6 token trở
+lên nằm bên trong field dài hơn. Chỉ đọc cột text của Parquet; HTML được
+bỏ markup/style/script bằng parser, không chạy JavaScript. Match của những
+tiêu đề/cụm hành chính ngắn phổ biến cần được diễn giải theo độ dài và ngữ
+cảnh, không tự suy ra model đã học thuộc.
+
+Card NRL nêu 545.000 cặp ở phần Training, trong khi tệp train public được
+ghim có 459.478 dòng. Audit kiểm toàn bộ bản public đó, chưa xác nhận được
+đó là toàn bộ dữ liệu đã dùng để train checkpoint. Các nguồn ProtonX công
+khai là nguồn thô; không có toàn bộ công thức phối trộn/augmentation private.
 
 Không có hit không chứng minh không nhiễm huấn luyện: corpus private, các
 vòng continued training và base pretraining chưa được kiểm đầy đủ. Nguồn

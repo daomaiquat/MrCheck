@@ -62,6 +62,8 @@ GRAMMAR = [
 
 
 def build():
+    if (ROOT/'vi/model_pool_extra/experiment_lock.json').exists():
+        raise FileExistsError('Existing diagnostic lock is immutable; create a new fixture version')
     folder=ROOT/'data_vi/fixtures/model_pool_diagnostics_v1'
     folder.mkdir(parents=True,exist_ok=True)
     gold=[]

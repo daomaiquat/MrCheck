@@ -1,5 +1,6 @@
 """Verify a full extended result ZIP and independently recompute every score."""
 import argparse
+from collections import Counter
 import json
 from pathlib import Path
 import stat
@@ -16,7 +17,7 @@ def require(condition,message):
     if not condition:raise ValueError(message)
 
 
-def verify(archive,output):
+def verify(archive,output,model_keys=None):
     out=Path(output).resolve()
     if out.exists():raise FileExistsError(out)
     with ZipFile(archive) as z:
@@ -27,16 +28,19 @@ def verify(archive,output):
         z.extractall(out)
     root_summary=json.loads((out/'summary.json').read_text(encoding='utf-8'))
     require(root_summary['requested_n']==1393,'Not a full experiment')
-    require(not any(e['error'] for e in root_summary['runs'].values()),'Some requested runs failed')
+    selected=registry() if model_keys is None else {k:registry()[k] for k in model_keys}
+    require(not any(e['error'] for name,e in root_summary['runs'].items()
+        if name.split('/')[0] in selected),'Some requested runs failed')
     lock=json.loads((HERE/'experiment_lock.json').read_text(encoding='utf-8'))
     require(sha256(DATA/'select.gold.jsonl')==SNAPSHOTS['select']['gold'],'Wrong SELECT gold')
     require(sha256(FIXTURE/'gold.jsonl')==lock['diagnostic_gold_sha256'],'Wrong diagnostic gold')
     golds={'select':index_rows(read_rows(DATA/'select.gold.jsonl')),
            'diagnostics':index_rows(read_rows(FIXTURE/'gold.jsonl'))}
     result={'archive_sha256':sha256(archive),'n_select':1393,'runs':{},
+        'requested_models':list(selected),'scope':'all five models' if model_keys is None else 'explicit subset',
         'experiment_lock_sha256':sha256(HERE/'experiment_lock.json')}
     expected=set()
-    for key,spec in registry().items():
+    for key,spec in selected.items():
         tasks=([('select','main')] if key in lock['new_models_main'] else [])
         tasks += [('select','beam4_top3'),('diagnostics','main')]
         for dataset,mode in tasks:
@@ -70,7 +74,12 @@ def verify(archive,output):
                 else:require(p['prediction']==p['text'],'Wrong fallback')
                 if p['generation'] and mode=='beam4_top3':
                     require(p['generation']['num_beams']==4 and p['generation']['num_return_sequences']==3,'Wrong beam config')
+                for b in p['generations']:
+                    require(isinstance(b['prediction'],str) and bool(b['prediction'].strip()),'Empty saved beam')
                 aligned.append(p)
+            counts=Counter(p['status'] for p in aligned)
+            counts['capped_sequences']=sum(bool(b['hit_output_cap']) for p in aligned for b in p['generations'])
+            require(dict(counts)==m['counts'],'Recomputed status/cap counts mismatch')
             report=json.loads((run/'report.json').read_text(encoding='utf-8'))
             if dataset=='select':
                 gold=[golds[dataset][row_id(r)] for r in inputs]
@@ -100,12 +109,15 @@ def verify(archive,output):
             write_json(out/'verification.json',result)
             journal(f'Verified extended Colab {name}; N={len(inputs)}; recomputed metrics={metrics}; oracle={oracle}')
             print('VERIFIED',name,json.dumps(result['runs'][name],ensure_ascii=False),flush=True)
-    require(set(root_summary['runs'])==expected,'Missing/extra experiment in summary')
+    require(expected<=set(root_summary['runs']),'Missing experiment in summary')
+    if model_keys is None:require(set(root_summary['runs'])==expected,'Extra experiment in summary')
     result['all_requested_runs_verified']=True
+    result['all_five_models_verified']=set(selected)==set(registry())
     write_json(out/'verification.json',result)
     return result
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('archive');parser.add_argument('--output',required=True)
-    args=parser.parse_args();verify(args.archive,args.output)
+    parser.add_argument('--models',nargs='+',choices=sorted(registry()))
+    args=parser.parse_args();verify(args.archive,args.output,args.models)
