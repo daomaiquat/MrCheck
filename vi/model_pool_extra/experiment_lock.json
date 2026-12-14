@@ -1,0 +1,40 @@
+{
+  "created_at": "2026-12-14T13:31:58.991549+00:00",
+  "version": 1,
+  "seed": 7,
+  "n_diagnostics": 48,
+  "diagnostic_inputs_sha256": "104e29552ffd7ba2c288239d7e66e83212783b0ce543d5e21fbd115965c39862",
+  "diagnostic_gold_sha256": "de372f7c1b68a60527a894785b9bcec32932417ede3b59f72837a4a34d23fea2",
+  "models": [
+    "nrl",
+    "tungcan_vit5",
+    "protonx_v14",
+    "bmd_base",
+    "protonx_legal"
+  ],
+  "new_models_main": [
+    "bmd_base",
+    "protonx_legal"
+  ],
+  "beam_config": {
+    "num_beams": 4,
+    "num_return_sequences": 3,
+    "do_sample": false,
+    "length_penalty": 1.0
+  },
+  "beam_models": [
+    "nrl",
+    "tungcan_vit5",
+    "protonx_v14",
+    "bmd_base",
+    "protonx_legal"
+  ],
+  "diagnostic_mode": "main",
+  "scope": "authored exploratory fixtures; not FINAL; not population estimates",
+  "limitations": [
+    "Synthetic OCR/Telex not real OCR/keyboard distribution",
+    "Grammar has one fixed reference; other valid rewrites may fail exact",
+    "Two sentences processed jointly; no proof of cross-sentence reasoning",
+    "Clean set small and authored; no general clean safety guarantee"
+  ]
+}

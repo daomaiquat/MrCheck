@@ -1,0 +1,48 @@
+{"para_id": "diagnostic_v1_clean_01", "sent_idx": 0, "text": "Lan đang đọc sách trong thư viện. Cô ấy ghi lại những ý chính để chuẩn bị cho buổi thảo luận."}
+{"para_id": "diagnostic_v1_clean_02", "sent_idx": 0, "text": "Minh đặt vé tàu đi Huế. Anh sẽ khởi hành lúc 08:30 sáng mai."}
+{"para_id": "diagnostic_v1_clean_03", "sent_idx": 0, "text": "Nhóm nghiên cứu thu thập 250 mẫu nước. Các mẫu được bảo quản ở nhiệt độ 4 độ C."}
+{"para_id": "diagnostic_v1_clean_04", "sent_idx": 0, "text": "Hà Nội có nhiều bảo tàng. Gia đình tôi dự định tham quan Bảo tàng Dân tộc học vào cuối tuần."}
+{"para_id": "diagnostic_v1_clean_05", "sent_idx": 0, "text": "Cơn mưa kéo dài khiến sân trường bị ngập. Vì vậy, nhà trường chuyển buổi sinh hoạt vào hội trường."}
+{"para_id": "diagnostic_v1_clean_06", "sent_idx": 0, "text": "Mai gửi báo cáo cho trưởng nhóm. Sau khi nhận góp ý, cô chỉnh sửa phần kết luận."}
+{"para_id": "diagnostic_v1_clean_07", "sent_idx": 0, "text": "Chiếc máy tính này có 16 GB RAM. Nó đáp ứng tốt nhu cầu học tập của Nam."}
+{"para_id": "diagnostic_v1_clean_08", "sent_idx": 0, "text": "Bác sĩ khuyên ông Bình nghỉ ngơi. Ông đã sắp xếp lại công việc để có thời gian hồi phục."}
+{"para_id": "diagnostic_v1_clean_09", "sent_idx": 0, "text": "Nguyễn Văn An đang làm bài tập trong thư viện."}
+{"para_id": "diagnostic_v1_clean_10", "sent_idx": 0, "text": "Mã hồ sơ của tôi là AB-2026-015."}
+{"para_id": "diagnostic_v1_clean_11", "sent_idx": 0, "text": "Tổng chi phí là 1.250.000 đồng, đã bao gồm thuế."}
+{"para_id": "diagnostic_v1_clean_12", "sent_idx": 0, "text": "Cuộc họp bắt đầu lúc 14:30 ngày 18/12/2026."}
+{"para_id": "diagnostic_v1_clean_13", "sent_idx": 0, "text": "Tôi mua 2,5 kg gạo và ba quả cam."}
+{"para_id": "diagnostic_v1_clean_14", "sent_idx": 0, "text": "Địa chỉ liên hệ là phòng 305, tòa nhà B."}
+{"para_id": "diagnostic_v1_clean_15", "sent_idx": 0, "text": "Cô giáo yêu cầu học sinh giữ gìn sách vở."}
+{"para_id": "diagnostic_v1_clean_16", "sent_idx": 0, "text": "Sông Hương chảy qua thành phố Huế."}
+{"para_id": "diagnostic_v1_clean_17", "sent_idx": 0, "text": "Chúng tôi đang phát triển một phần mềm xử lý tiếng Việt."}
+{"para_id": "diagnostic_v1_clean_18", "sent_idx": 0, "text": "Học sinh cần kiểm tra kết quả trước khi nộp bài."}
+{"para_id": "diagnostic_v1_clean_19", "sent_idx": 0, "text": "Bạn có thể gửi tài liệu cho tôi trước thứ Sáu không?"}
+{"para_id": "diagnostic_v1_clean_20", "sent_idx": 0, "text": "Dù trời lạnh, các vận động viên vẫn hoàn thành buổi tập."}
+{"para_id": "diagnostic_v1_clean_21", "sent_idx": 0, "text": "Không được tự ý thay đổi số liệu trong báo cáo."}
+{"para_id": "diagnostic_v1_clean_22", "sent_idx": 0, "text": "Tôi thích đọc sách, nghe nhạc và đi bộ."}
+{"para_id": "diagnostic_v1_clean_23", "sent_idx": 0, "text": "Sản phẩm có thời hạn bảo hành 24 tháng."}
+{"para_id": "diagnostic_v1_clean_24", "sent_idx": 0, "text": "Chị Hạnh làm việc tại Đại học Quốc gia Hà Nội."}
+{"para_id": "diagnostic_v1_ocr_synthetic_01", "sent_idx": 0, "text": "Học sinh đang học trong thư việп."}
+{"para_id": "diagnostic_v1_ocr_synthetic_02", "sent_idx": 0, "text": "Công ty công bố báo cáo nărn 2026."}
+{"para_id": "diagnostic_v1_ocr_synthetic_03", "sent_idx": 0, "text": "Chúng tôi kiểm tra hệ th0ng điện."}
+{"para_id": "diagnostic_v1_ocr_synthetic_04", "sent_idx": 0, "text": "Người dân nộp hô sơ tại quầy tiếp nhận."}
+{"para_id": "diagnostic_v1_ocr_synthetic_05", "sent_idx": 0, "text": "Giáo viên hướng dẫn học sinh làm bài tâp."}
+{"para_id": "diagnostic_v1_ocr_synthetic_06", "sent_idx": 0, "text": "Thiết bị được bảo quản trong kho sạeh."}
+{"para_id": "diagnostic_v1_ocr_synthetic_07", "sent_idx": 0, "text": "Nhà máy nâng cao chât lượng sản phẩm."}
+{"para_id": "diagnostic_v1_ocr_synthetic_08", "sent_idx": 0, "text": "Dữ liệu được lưu trữ trong rnấy tính."}
+{"para_id": "diagnostic_v1_telex_raw_synthetic_01", "sent_idx": 0, "text": "Tooi ddang hocj tieengs Vieetj."}
+{"para_id": "diagnostic_v1_telex_raw_synthetic_02", "sent_idx": 0, "text": "Chungs tooi caanf kieerm tra keets quar."}
+{"para_id": "diagnostic_v1_telex_raw_synthetic_03", "sent_idx": 0, "text": "Hocj sinh ddocj sachs trong thuw vieenj."}
+{"para_id": "diagnostic_v1_telex_raw_synthetic_04", "sent_idx": 0, "text": "Coong ngheej giusp tieets kieemj thowif gian."}
+{"para_id": "diagnostic_v1_telex_raw_synthetic_05", "sent_idx": 0, "text": "Bajn cos theer giups tooi khoong?"}
+{"para_id": "diagnostic_v1_telex_raw_synthetic_06", "sent_idx": 0, "text": "Moij nguowif ddang chuaarn bij buwax toosi."}
+{"para_id": "diagnostic_v1_telex_raw_synthetic_07", "sent_idx": 0, "text": "Tooi muoons mua mootj cuoons sachs mowis."}
+{"para_id": "diagnostic_v1_telex_raw_synthetic_08", "sent_idx": 0, "text": "Coo giaos ddang giangr baif."}
+{"para_id": "diagnostic_v1_grammar_two_sentence_01", "sent_idx": 0, "text": "Lan mua một chiếc đỏ áo. Cô mặc nó đến buổi họp."}
+{"para_id": "diagnostic_v1_grammar_two_sentence_02", "sent_idx": 0, "text": "Minh đang tiếng Việt học. Anh luyện nói mỗi ngày."}
+{"para_id": "diagnostic_v1_grammar_two_sentence_03", "sent_idx": 0, "text": "Hà mua một chiếc gỗ bàn. Cô đặt nó cạnh cửa sổ."}
+{"para_id": "diagnostic_v1_grammar_two_sentence_04", "sent_idx": 0, "text": "Nam đã hoàn thành bài tập. Vì vậy, anh ấy nộp đã bài cho cô giáo."}
+{"para_id": "diagnostic_v1_grammar_two_sentence_05", "sent_idx": 0, "text": "Trời bắt đầu mưa. Chúng tôi vào đi trong nhà."}
+{"para_id": "diagnostic_v1_grammar_two_sentence_06", "sent_idx": 0, "text": "Mai muốn đọc cuốn sách mới. Cô mượn đã nó ở thư viện."}
+{"para_id": "diagnostic_v1_grammar_two_sentence_07", "sent_idx": 0, "text": "Nhóm cần một căn yên tĩnh phòng. Họ dùng phòng đó để thảo luận."}
+{"para_id": "diagnostic_v1_grammar_two_sentence_08", "sent_idx": 0, "text": "An chuẩn bị bữa sáng. Cậu một cốc nước uống trước khi ăn."}
