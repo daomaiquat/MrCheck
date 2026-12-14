@@ -1,0 +1,10 @@
+# Separate benchmark runtime; does not change the CPU GECToR requirements.
+# On Colab/Kaggle, install in a fresh GPU session before importing transformers.
+torch==2.12.1
+transformers==5.14.1
+tokenizers==0.22.2
+huggingface-hub==1.33.0
+safetensors==0.8.0
+sentencepiece==0.2.3
+numpy==2.2.6
+pydantic==2.14.1

@@ -1,0 +1,10 @@
+{
+  "purpose": "hand_authored_contract_fixture_not_model_predictions",
+  "source": {
+    "gen_source": "contract_fixture"
+  },
+  "files_sha256": {
+    "paragraphs.jsonl": "c2275c045137f6377b7714c79eeb0b0c91bf3edfcafc9779d9c16da37074365c",
+    "candidates.jsonl": "57b716950d60feeaf07e53c2bd204424ab7291dfdbf31a1fb44e35c9d020155e"
+  }
+}

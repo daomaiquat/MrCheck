@@ -1,0 +1,98 @@
+{
+  "public_bmd": {
+    "repo_id": "bmd1905/error-correction-vi",
+    "revision": "58cbba445c2f73bd0987318d9f2c35d1415f310c",
+    "file": "vi_processed.csv",
+    "path": "data_vi/raw/bmd1905--error-correction-vi/vi_processed.csv",
+    "fields": [
+      "correct_text",
+      "error_text"
+    ],
+    "size": 131280579,
+    "sha256": "5838917164bc8dc5dceb234ca27ac98df2ee7a5a4b74e00d09b853f1d016cc0d",
+    "blob_id": "660d77070b914028c65d286dbb0af5953fe35046",
+    "lfs_sha256": "5838917164bc8dc5dceb234ca27ac98df2ee7a5a4b74e00d09b853f1d016cc0d"
+  },
+  "public_nrl_train": {
+    "repo_id": "nrl-ai/vn-spell-correction-train",
+    "revision": "1fc4485f6757e2b31ced6a97d5140112dfdf44b7",
+    "file": "train.jsonl",
+    "path": "data_vi/raw/nrl-ai--vn-spell-correction-train/train.jsonl",
+    "fields": [
+      "input",
+      "target"
+    ],
+    "size": 158919594,
+    "sha256": "769e11b3969d164800aa839040c77efa13621d3d99bc9cd9adc3403b4a5b704b",
+    "blob_id": "3ee7543dd31122957250a1d5e89c6f3aae2cd049",
+    "lfs_sha256": "769e11b3969d164800aa839040c77efa13621d3d99bc9cd9adc3403b4a5b704b"
+  },
+  "public_nrl_val": {
+    "repo_id": "nrl-ai/vn-spell-correction-train",
+    "revision": "1fc4485f6757e2b31ced6a97d5140112dfdf44b7",
+    "file": "val.jsonl",
+    "path": "data_vi/raw/nrl-ai--vn-spell-correction-train/val.jsonl",
+    "fields": [
+      "input",
+      "target"
+    ],
+    "size": 1730842,
+    "sha256": "4097291b0c478c9f6626d6d6ab54e996c85eea5940c116929df1b95a2583b287",
+    "blob_id": "9f583c31e2d22327f130cf348bea75606d2d27e6",
+    "lfs_sha256": null
+  },
+  "public_coung_train": {
+    "repo_id": "coung21/vi-spelling-correction",
+    "revision": "1376a31a66ff32e25dd567d2cc550db9c729c06a",
+    "file": "train.csv",
+    "path": "artifacts/overlap_public/coung21--vi-spelling-correction/train.csv",
+    "fields": [
+      "source",
+      "target"
+    ],
+    "size": 142153854,
+    "sha256": "9933e2a4bd33d83ec74f56faeeb6f91c1efde8188df9358c381db46eaaaf838f",
+    "blob_id": "af09d2d6108b1aa59152f4c72150c9f2eabac833",
+    "lfs_sha256": "9933e2a4bd33d83ec74f56faeeb6f91c1efde8188df9358c381db46eaaaf838f"
+  },
+  "public_greennode_corpus": {
+    "repo_id": "GreenNode/zalo-ai-legal-text-retrieval-vn",
+    "revision": "12d76d4d04b94ceada970fcfbe7fec20bfa97389",
+    "file": "corpus.jsonl",
+    "path": "artifacts/overlap_public/GreenNode--zalo-ai-legal-text-retrieval-vn/corpus.jsonl",
+    "fields": [
+      "title",
+      "text"
+    ],
+    "size": 114990275,
+    "sha256": "b5eb3a054bd29561822b996a1c3207a597ede1aa6e286b9c11876de264c48351",
+    "blob_id": "f15583177f807776efeb72dd7cd85066c50d5ef3",
+    "lfs_sha256": "b5eb3a054bd29561822b996a1c3207a597ede1aa6e286b9c11876de264c48351"
+  },
+  "public_legal_content": {
+    "repo_id": "th1nhng0/vietnamese-legal-documents",
+    "revision": "8977887f17be2defae4c5171d55562e1cde7d695",
+    "file": "data/content.parquet",
+    "path": "artifacts/overlap_public/th1nhng0--vietnamese-legal-documents/data/content.parquet",
+    "fields": [
+      "content_html"
+    ],
+    "size": 784578084,
+    "sha256": "69c5b99c7e22bd14075ebc60e8d216e9eb35c4f1ab28bfc4c0bc38a87de45aab",
+    "blob_id": "5e6cf1dd2aedcf8edf7236ef3507def8a2e51e02",
+    "lfs_sha256": "69c5b99c7e22bd14075ebc60e8d216e9eb35c4f1ab28bfc4c0bc38a87de45aab"
+  },
+  "public_financial_text": {
+    "repo_id": "kiethuynhanh/vnpdf-financial-reports-dataset",
+    "revision": "09a2175b8c0512fde650805c9e4689509ceca62a",
+    "file": "data/train-00000-of-00001.parquet",
+    "path": "artifacts/overlap_public/kiethuynhanh--vnpdf-financial-reports-dataset/data/train-00000-of-00001.parquet",
+    "fields": [
+      "text"
+    ],
+    "size": 45916378,
+    "sha256": "5caf055c1c1152291a9d745edb69102e44acd9e9b23322e62c97fd2b36fd8e8a",
+    "blob_id": "17a936d1fe46798abebf5379507217d43c690093",
+    "lfs_sha256": "5caf055c1c1152291a9d745edb69102e44acd9e9b23322e62c97fd2b36fd8e8a"
+  }
+}

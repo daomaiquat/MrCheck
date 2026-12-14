@@ -1,0 +1,48 @@
+{
+  "bmd_base": {
+    "model_id": "bmd1905/bartpho-syllable-base-vietnamese-correction",
+    "revision": "8f0aa6fe8357e000ee039b3fa38dd2525ea94e4e",
+    "tokenizer_revision": "8f0aa6fe8357e000ee039b3fa38dd2525ea94e4e",
+    "source_url": "https://huggingface.co/bmd1905/bartpho-syllable-base-vietnamese-correction/tree/8f0aa6fe8357e000ee039b3fa38dd2525ea94e4e",
+    "prefix": "",
+    "preprocessing": "identity",
+    "max_input_tokens": 512,
+    "num_beams": 4,
+    "max_new_tokens": 256,
+    "tokenizer_loader": "bartpho",
+    "license": "not declared in checkpoint repository",
+    "assumptions": "No model card: direct input, beam4, input512/output256 fixed before SELECT; no claims of author-recommended defaults.",
+    "files_sha256": {
+      "config.json": "7d16dac04cfa8e8e337aede597ebd92ccddfb6f5d40570f2fd1ae145933124e0",
+      "dict.txt": "4af19721ccc7a2bf2ef9fa63344377659e5b7a2652b764bc964edd8ed86827ae",
+      "model.safetensors": "e1e273e7fd1ba3632469a98ee0500389233014bbf78ae7805674c738f7e97d62",
+      "sentencepiece.bpe.model": "cfc8146abe2a0488e9e2a0c56de7952f7c11ab059eca145a0a727afce0db2865",
+      "special_tokens_map.json": "d5469a60db23249c7f8945013d78df30b44b6bf686c6bb4740f4223f77b1b535",
+      "tokenizer_config.json": "3dcef3c3e4b387eb2b59203b4c758a0975c7dd1991c390622dfe9ffa53d8d6f3"
+    }
+  },
+  "protonx_legal": {
+    "model_id": "protonx-models/protonx-legal-tc",
+    "revision": "2007b3f3e577dcbebf0e5c435bfe041584920cd1",
+    "tokenizer_revision": "2007b3f3e577dcbebf0e5c435bfe041584920cd1",
+    "source_url": "https://huggingface.co/protonx-models/protonx-legal-tc/tree/2007b3f3e577dcbebf0e5c435bfe041584920cd1",
+    "prefix": "",
+    "preprocessing": "identity",
+    "max_input_tokens": 160,
+    "num_beams": 10,
+    "max_new_tokens": 160,
+    "tokenizer_loader": "fast",
+    "license": "ProtonX v1.3-NC",
+    "assumptions": "Quick Usage uses input160/output160, beam10; no truncation; optional vendor postprocessing disabled.",
+    "files_sha256": {
+      "LICENSE.md": "8a0269317c670dd3225ec41c16f44c35f0edba7a8c476b26ce74971417b76e7a",
+      "README.md": "d123383dfc9d5fd3067619d92cf76ded1399aa91f4f5e65c3cfdb2a722dd978d",
+      "config.json": "7b12418fb8200859a30cdfa283b5a18b08395cac49b20735abd650201a9ee41c",
+      "generation_config.json": "845873f3fc5fffaa03e5a9188a5a98f4d01d3b13fe9e11ab971b0b9260157341",
+      "model.safetensors": "ed4fee22ce825541ba7cfc221d77c95296fa5a0cd3da8f45119e5da0ac933e47",
+      "special_tokens_map.json": "376715f787382b6e58a4dcfe18291cb638e2842746264ae7c72d7a665644ade4",
+      "tokenizer.json": "2520524160c1544ad6106757a54f613ce59b10cbb5fdc5fa5ba4a664ad8af0fb",
+      "tokenizer_config.json": "507d83ebc031ddc7ea4654552c0f0a2e1fe9e554d7f209d45a1f4e41b586831b"
+    }
+  }
+}

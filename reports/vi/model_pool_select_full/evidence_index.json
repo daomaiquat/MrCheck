@@ -1,0 +1,36 @@
+{
+  "colab_url": "https://colab.research.google.com/drive/1nQCg2rEtOZeZGnDg4BYzXYBM1ExUN8WZ",
+  "archive_path": "runs/vi/colab_select_full_20261213.zip",
+  "archive_sha256": "bc153e53dc6597b89a9b6bd323dc6bbd8bafa29a88d3243e81216a9e63924118",
+  "extracted_path": "runs\\vi\\colab_select_full_20261213",
+  "verification_command": ".\\.venv\\Scripts\\python.exe -X utf8 -m scripts.verify_vi_select_results runs/vi/colab_select_full_20261213.zip --output runs/vi/colab_select_reverify",
+  "checks": [
+    "safe archive paths",
+    "1393 unique IDs per model",
+    "original source text identity",
+    "input/gold/model/tokenizer/code/output SHA256",
+    "local metrics and per-sentence counts equal Colab"
+  ],
+  "inference_code_commit": "e5d93f639676925ad8e4df9c4d2ee54b41f86269",
+  "colab_packager_fix_commit": "6479000",
+  "files_sha256": {
+    "nrl/analysis.md": "7286bc6a94c39413c6d81e351d338b20e9870c62b43aed5025cf542d63769f8a",
+    "nrl/analysis_vi.md": "0f3518ea8669d19861dbc8aa4e946df1c974d61ec9e6ecb7571b65f7d610cd3a",
+    "nrl/manifest.json": "2b9404da77b8e5047a323c3c12158f267d88f953a23eca8b65f3e5a93909ae8d",
+    "nrl/requirements.freeze.txt": "957d6d876cf3285bda3e1e44c3d4b240eba0ea187569bf96373cc908fb92933c",
+    "nrl/select.report.json": "31d3add55bc799311ffd88917d2ba92305e233e315cef319ed7b76a64cac330e",
+    "protonx_v14/analysis.md": "ba6cb4f1456ae56c790576784001e053c83ffa4cfcd70c0c5b7212641f26cdf3",
+    "protonx_v14/analysis_vi.md": "174f53bae1be5c4d5e74818c8c190423236935d466f713939b9a21480873253b",
+    "protonx_v14/manifest.json": "61570d3adc9c21ccbad83260fa24fd2e7b910a9bedb7f9c6c05bda7a69174747",
+    "protonx_v14/requirements.freeze.txt": "957d6d876cf3285bda3e1e44c3d4b240eba0ea187569bf96373cc908fb92933c",
+    "protonx_v14/select.report.json": "965ec745c5429eaaa94916794a15a776f68590f004e87bc446476dd83c3fb386",
+    "README.md": "de44484a658e5ae0e3f3921895935b3ad7dc56a1319baff1e38c7c39f3e601b6",
+    "summary.json": "b2d7e8f56f1ceae8f9852cc9fbf46df29eb0779a4c80d3e7173b1826cda6b635",
+    "tungcan_vit5/analysis.md": "a24f75abf2d06334ac0721bada7637fdceb41ea006f2b508acb54f2a61cfcc24",
+    "tungcan_vit5/analysis_vi.md": "541d8f0481f7a0a3813243f4109d7146a849423f4f1010387ca58341963aca80",
+    "tungcan_vit5/manifest.json": "202a9fce9f66c557ec00b89e38bc92aad54cc96b707f9a4eac569e8f084cd877",
+    "tungcan_vit5/requirements.freeze.txt": "957d6d876cf3285bda3e1e44c3d4b240eba0ea187569bf96373cc908fb92933c",
+    "tungcan_vit5/select.report.json": "b9b25c33d86e01ae433dc4d3aca2854e0cd4c0ba1be19916bdee021aa34a4eec",
+    "verification.json": "af683ac4f4922a2458b54c62b50f8aa69fef3401b29fdc0f84a511d5c3e3065b"
+  }
+}

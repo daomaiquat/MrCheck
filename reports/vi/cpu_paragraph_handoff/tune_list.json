@@ -1,0 +1,41 @@
+{
+  "purpose": "CPU_integration_smoke",
+  "seed": 42,
+  "split": "tune",
+  "input_sha256": "e09e33b26383558c620afe847674774def5d365edbdbfaae86e7a76c9ae47de4",
+  "paragraphs_sha256": "eab49af46b03212c7cd995ed3b2b45e37df670849aa017f4506a5f86b3d25fa6",
+  "eligible_paragraphs": 2642,
+  "selected_paragraphs": 20,
+  "selected_sentences": 73,
+  "per_origin": {
+    "wiki_clean": 4,
+    "wiki_spell_A": 4,
+    "wiki_spell_C": 4,
+    "wiki_grammar_seen": 4,
+    "wiki_spell_B": 4
+  },
+  "para_ids": [
+    "wiki_1022_tune_0210_clean",
+    "wiki_1022_tune_0225_spell_A",
+    "wiki_13199_tune_0369_spell_C",
+    "wiki_1353_tune_0339_gram_seen_v2",
+    "wiki_16690224_tune_0469_gram_seen",
+    "wiki_19859769_tune_0030_spell_C",
+    "wiki_19889686_tune_0266_spell_A",
+    "wiki_2128_tune_0169_clean",
+    "wiki_2128_tune_0170_clean",
+    "wiki_2128_tune_0183_spell_A",
+    "wiki_2128_tune_0192_spell_A",
+    "wiki_24278_tune_0294_spell_B",
+    "wiki_59251_tune_0415_gram_seen",
+    "wiki_59251_tune_0418_clean",
+    "wiki_70046_tune_0320_spell_B",
+    "wiki_80_tune_0084_spell_B",
+    "wiki_80_tune_0100_spell_C",
+    "wiki_80_tune_0109_spell_B",
+    "wiki_80_tune_0110_spell_C",
+    "wiki_80_tune_0123_gram_seen"
+  ],
+  "missing_ids": [],
+  "selection": "SHA256(seed:para_id), per-origin prefix, fixed before inference"
+}

@@ -1,0 +1,68 @@
+{
+  "split": "select",
+  "scope": "smoke",
+  "limit": 6,
+  "model_id": "TungCan/vit5-vi-correction-VLSP2026-UNETI",
+  "metrics": {
+    "tp": 0,
+    "fp": 3,
+    "fn": 6,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "n_sentences": 6,
+    "n_exact_primary": 0,
+    "n_changed_tokens": 1,
+    "n_changed": 1,
+    "n_exact_multiref": 0,
+    "f0.5": 0.0,
+    "exact_primary_rate": 0.0,
+    "exact_multiref_rate": 0.0,
+    "change_rate": 0.16666666666666666,
+    "gold_slots": 6,
+    "n_clean": 0,
+    "clean_change_rate": null,
+    "clean_note": "No clean sentences; clean-change behavior not measured"
+  },
+  "status_counts": {
+    "ok": 6,
+    "too_long": 0,
+    "empty": 0,
+    "runtime_error": 0,
+    "hit_output_cap": 0
+  },
+  "timing": {
+    "inference_seconds": 23.00412619999952,
+    "sentences_per_second": 0.26082277361181083,
+    "latency_p50_seconds": 3.2389531499998157,
+    "latency_p95_seconds": 5.593137450000313,
+    "latency_unit": "one sentence (batch_size=1)",
+    "timed_scope": "tokenize + generate + decode; CUDA synchronized; excludes warmup/load",
+    "peak_vram_allocated_bytes": null
+  },
+  "denominators": {
+    "sentences": 6,
+    "gold_slots": 6
+  },
+  "beam_oracle": null,
+  "scoring_code_sha256": {
+    "common/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "common/paragraph_merger.py": "f19a40f08768493078e7e9cb00f85c04398305eb2e782d024a93718f16950590",
+    "common/schema.py": "cc3207e0c5eb62a2c092b7eb59372a06fc6cb5ded9f97cd7612030e2b8f48f5d",
+    "common/sentence_splitter.py": "6624a2c183a599d5b330ff8c30daa7609d377a3805696a2d97d3c47bd654405b",
+    "common/text_normalizer.py": "dc5edcd6bf43439e71daae4cbe2194ddb5b1597d21883c632c345049e556a71d",
+    "vi/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vi/data/__init__.py": "0d66c97fa87cd70fb830a881e159eb1297b7c1dae901119c988c1cd2cc2dd04f",
+    "vi/data/gector_tags.py": "cb49e4d48441a489d47fb26c21c6094d53f2df2c112711295e8c534acafb3d91",
+    "vi/data/schema.py": "de520770981711202ce206daaa807379926f61067717b01311e0f60598d26c9f",
+    "vi/evaluation/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vi/evaluation/slot_metrics.py": "1a4a8c5cb9836b98b6bacfd7916d332a78d22f1086d139a4a77f6f8b684be026",
+    "vi/model_pool/__init__.py": "80c4a16b1d375df898fd515c1aa8ea4923240b2ae7331a101456267737742ce1",
+    "vi/model_pool/__main__.py": "39d7c727d6b417c257109442c0c4d2a43306a3bc8795e77fc41dd6c41b18405c",
+    "vi/model_pool/contracts.py": "ee5976e118aba59f88a76c9a8f9cb5e88d978bd5af9fc2e675f9b822ff63593b",
+    "vi/model_pool/evaluate.py": "a020e06d47612c42d72b18c85e5f9e21bf92b8b70962368ee61eb5ca4ff6fd05",
+    "vi/model_pool/models.json": "48e14312d4e91be40d04a344d61fe3161c74927f1ce21d56741e1d97d2ec48e0",
+    "vi/model_pool/predict.py": "16060d6df86b5e678a18d4c620bea60c0081638841b9323bfb634a7028c15639"
+  },
+  "multiref_method": "token equality over all character-slot gold/gold_alts combinations"
+}
