@@ -1,0 +1,29 @@
+{
+  "ngram_size": 8,
+  "total_paragraphs": 1800,
+  "flagged_paragraphs": 815,
+  "exact_match_paragraphs": 273,
+  "overlap_rate": 0.4527777777777778,
+  "checked_sources": {
+    "data_vi\\raw\\bmd1905--error-correction-vi\\vi_processed.csv": {
+      "rows": 359993,
+      "texts": 719986,
+      "flagged": 195,
+      "exact": 1
+    },
+    "data_vi\\raw\\nrl-ai--vn-spell-correction-train\\train.jsonl": {
+      "rows": 459478,
+      "texts": 918956,
+      "flagged": 770,
+      "exact": 268
+    },
+    "data_vi\\raw\\nrl-ai--vn-spell-correction-train\\val.jsonl": {
+      "rows": 5000,
+      "texts": 10000,
+      "flagged": 58,
+      "exact": 4
+    }
+  },
+  "unchecked_sources": [],
+  "action": "audit_only_do_not_rewrite_existing_lock"
+}

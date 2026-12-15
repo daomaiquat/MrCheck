@@ -1,0 +1,33 @@
+{
+  "schema_version": "I.3",
+  "run": "ngram_overlap",
+  "seed": 42,
+  "created_at": "2026-12-01T11:59:05.560324+00:00",
+  "pipeline_revision": "06c8f767028f9558f093ab019359ca091c2d60dc",
+  "pipeline_dirty": true,
+  "tracked_diff_sha256": "2c1e54d35bbc01b4bacdf8ba9b30837fecf86f53b8e9f8dd4172cd9d53e6684a",
+  "python": "3.14.3",
+  "libraries": {
+    "requests": "2.34.2",
+    "pytest": "9.2.0",
+    "torch": "2.15.0",
+    "transformers": "5.22.1",
+    "sentence-transformers": "5.7.0",
+    "huggingface-hub": "2.4.0",
+    "tokenizers": "0.23.3",
+    "sentencepiece": "0.2.3",
+    "numpy": "2.4.4"
+  },
+  "models": {},
+  "config": {
+    "ngram_size": 8,
+    "min_sentence_tokens": 6,
+    "reference_scan": "full"
+  },
+  "inputs": {
+    "data_vi/generated/week1/paragraphs_tune.jsonl": "76a3afe9a5724cb269e8bb44ab5fa617ba107acce8c457c352507bbdd00c556c",
+    "data_vi\\raw\\bmd1905--error-correction-vi\\vi_processed.csv": "5838917164bc8dc5dceb234ca27ac98df2ee7a5a4b74e00d09b853f1d016cc0d",
+    "data_vi\\raw\\nrl-ai--vn-spell-correction-train\\train.jsonl": "769e11b3969d164800aa839040c77efa13621d3d99bc9cd9adc3403b4a5b704b",
+    "data_vi\\raw\\nrl-ai--vn-spell-correction-train\\val.jsonl": "4097291b0c478c9f6626d6d6ab54e996c85eea5940c116929df1b95a2583b287"
+  }
+}

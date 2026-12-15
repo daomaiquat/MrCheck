@@ -1,0 +1,8 @@
+-r requirements-week1.txt
+torch==2.15.0
+transformers==5.22.1
+sentence-transformers==5.7.0
+huggingface-hub==2.4.0
+numpy==2.4.4
+tokenizers==0.23.3
+sentencepiece==0.2.3

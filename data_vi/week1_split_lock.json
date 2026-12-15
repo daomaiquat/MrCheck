@@ -1,0 +1,79 @@
+{
+  "seed": 42,
+  "counts_by_split": {
+    "train": {
+      "wiki_clean": 612,
+      "wiki_spell_A": 612,
+      "wiki_spell_B": 612,
+      "wiki_spell_C": 612,
+      "wiki_grammar_seen": 233
+    },
+    "tune": {
+      "wiki_clean": 589,
+      "wiki_spell_A": 589,
+      "wiki_spell_B": 589,
+      "wiki_spell_C": 589,
+      "wiki_grammar_seen": 231,
+      "vsec": 4671,
+      "vilexnorm": 1050
+    },
+    "final": {
+      "wiki_clean": 599,
+      "wiki_spell_A": 599,
+      "wiki_spell_B": 598,
+      "wiki_spell_C": 599,
+      "wiki_grammar_seen": 233,
+      "wiki_grammar_holdout": 178,
+      "vsec": 4670,
+      "vilexnorm": 1045
+    }
+  },
+  "grammar_holdout_templates": [
+    "G4",
+    "G5"
+  ],
+  "wiki_articles_by_split": {
+    "train": [
+      "wiki_13",
+      "wiki_1419",
+      "wiki_151863",
+      "wiki_16173",
+      "wiki_1638",
+      "wiki_3243",
+      "wiki_362339",
+      "wiki_4486",
+      "wiki_53895",
+      "wiki_993"
+    ],
+    "tune": [
+      "wiki_1353",
+      "wiki_1633",
+      "wiki_2426",
+      "wiki_3275",
+      "wiki_3729",
+      "wiki_39",
+      "wiki_6248",
+      "wiki_67721",
+      "wiki_981",
+      "wiki_999"
+    ],
+    "final": [
+      "wiki_1022",
+      "wiki_1047",
+      "wiki_11244",
+      "wiki_16243",
+      "wiki_2011",
+      "wiki_2128",
+      "wiki_37332",
+      "wiki_39907",
+      "wiki_4483",
+      "wiki_80"
+    ]
+  },
+  "files_sha256": {
+    "paragraphs_train.jsonl": "e06bb2c4c8dfe9f61d5b90818320d66b6ef0bc187b4b3208bca5f048f549ea8c",
+    "paragraphs_tune.jsonl": "0618cd127b275194b6e200d9d9945a919395030d15d9b4e1e12d96d500d32ad4",
+    "paragraphs_final.jsonl": "8d1b29be4a4318b2a33c1ad1002217345f042f431741b5085d000b1a65598f98",
+    "wiki_clean_source.jsonl": "27a58f2b21de391476b18698fbb44fe38dcdd6aa5088b5d6045ba54ee0f8a144"
+  }
+}

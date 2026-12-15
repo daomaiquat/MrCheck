@@ -3,7 +3,7 @@ import json
 import pytest
 
 from common.jsonl import read_jsonl, write_jsonl
-from common.schema import ParagraphRecord, CandidateRecord
+from common.schema import CandidateRecord, NoiseSlot, ParagraphRecord
 
 
 @pytest.fixture
@@ -24,6 +24,11 @@ def paragraphs():
             split="final",
             origin="custom",
             sent_spans=[(0, 9)],
+            noise_slots=[
+                NoiseSlot(pos=[4, 8], type="spell", level="vsec", template="replace",
+                          gold="chào", gold_alts=["chào", ""]),
+                NoiseSlot(pos=[8, 8], type="spell", level="vsec", template="insert", gold="!"),
+            ],
         ),
     ]
 
@@ -35,6 +40,13 @@ def test_write_and_read_jsonl(tmp_path, paragraphs):
     loaded = read_jsonl(path, ParagraphRecord)
 
     assert loaded == paragraphs
+    en_row, vi_row = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+    assert en_row["noise_slots"] == []
+    first_slot, second_slot = vi_row["noise_slots"]
+    assert first_slot["pos"] == [4, 8]
+    assert first_slot["gold_alts"] == ["chào", ""]
+    assert second_slot["pos"] == [8, 8]
+    assert "gold_alts" not in second_slot
 
 
 def test_write_jsonl_creates_parent_directory(tmp_path, paragraphs):

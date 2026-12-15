@@ -12,7 +12,7 @@ from common.sentence_splitter import split_sentences
 from en.data.paragraph_builder import ParagraphBuilder
 
 
-def build(input_dir: Path, output_dir: Path, annotator_id: int):
+def build_english(input_dir: Path, output_dir: Path, annotator_id: int):
     builder = ParagraphBuilder()
     output_dir.mkdir(parents=True, exist_ok=True)
 
@@ -91,8 +91,26 @@ def build(input_dir: Path, output_dir: Path, annotator_id: int):
     print(json.dumps(stats, ensure_ascii=False, indent=2))
 
 
+def build(input_dir=None, output_dir=None, annotator_id=0, *, args=None):
+    """Build English data from paths or Vietnamese data from its CLI namespace."""
+    options = args if args is not None else input_dir
+    if isinstance(options, argparse.Namespace):
+        from scripts.build_vi_paragraphs import build as build_vietnamese
+
+        return build_vietnamese(options)
+    return build_english(input_dir, output_dir, annotator_id)
+
+
 def main():
-    parser = argparse.ArgumentParser()
+    vi_flags = {"--wiki-input", "--fetch-wiki", "--vsec", "--vilexnorm"}
+    if any(option.partition("=")[0] in vi_flags for option in sys.argv[1:]):
+        from scripts.build_vi_paragraphs import main as vn_main
+
+        return vn_main()
+    parser = argparse.ArgumentParser(
+        epilog="For Vietnamese data, use --wiki-input or --fetch-wiki. "
+               "See python -m scripts.build_vi_paragraphs --help."
+    )
     parser.add_argument(
         "--input-dir",
         type=Path,

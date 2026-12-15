@@ -46,6 +46,17 @@ def test_invalid_sentence_span():
         )
 
 
+@pytest.mark.parametrize("pos", [2, [True, 2], [-1, 2], [3, 2], [0, 7]])
+def test_invalid_noise_slot_span(pos):
+    with pytest.raises(ValidationError):
+        ParagraphRecord.model_validate({
+            "para_id": "p001", "lang": "vi", "text": "Hello.", "split": "tune",
+            "origin": "test", "sent_spans": [[0, 6]],
+            "noise_slots": [{"pos": pos, "type": "spell", "level": "A",
+                             "template": "test", "gold": ""}],
+        })
+
+
 def test_valid_candidate():
     record = CandidateRecord(
         para_id="p001",

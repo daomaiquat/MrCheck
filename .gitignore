@@ -1,14 +1,10 @@
-# Dataset W&I+LOCNESS: chỉ dùng học tập/nghiên cứu phi thương mại, LOCNESS cấm phân phối cho bên thứ ba.
-# Không commit dữ liệu gốc; mỗi máy tự đặt vào data_en/wi+locness/ theo data_en/DATA_GUIDE.md.
 data_en/wi+locness/
 
-# Kết quả chạy, checkpoint, mô hình
 runs/
 *.ckpt
 *.safetensors
 *.bin
 
-# Python
 __pycache__/
 *.py[cod]
 .env
@@ -17,3 +13,16 @@ __pycache__/
 
 *.zip
 .pytest_cache/
+artifacts/
+data_vi/raw/
+data_vi/generated/
+data_vi/ngram_overlap_report.json
+
+/local/kaggle/
+/results/
+/results.zip
+
+/data_vi/spelling_tags/
+/data_vi/spelling_tags_split/
+/data_vi/spelling_model_vsecstyle/
+/data_vi/experiments_vsecstyle/
