@@ -25,10 +25,10 @@ from typing import Any, Sequence
 
 from common.manifest import make_manifest, write_json
 from common.text_normalizer import normalize_nfc
+from vi.data.grammar_split_guard import check_experiment_path, is_holdout_template
 
 DEFAULT_MODEL_ID = "bmd1905/vietnamese-correction-v2"
 DEFAULT_REVISION = "a3d342348d39d87622aa58aabd07de38ade8c17b"
-FORBIDDEN_TEMPLATES = frozenset({"G4", "G5"})
 
 
 @dataclass(frozen=True)
@@ -61,6 +61,9 @@ def load_finetune_pairs(
 ) -> list[TrainPair]:
     """Load ``text -> target`` pairs from JSONL while blocking hold-out/FINAL leaks."""
     path = Path(jsonl_path)
+    check_experiment_path(path)
+    if path.stem.casefold() == "vgec_probe_decision" or path.resolve().stem.casefold() == "vgec_probe_decision":
+        raise ValueError(f"Refusing to train on VGEC decision input: {path}")
     pairs: list[TrainPair] = []
     with path.open("r", encoding="utf-8") as fh:
         for line_no, line in enumerate(fh, start=1):
@@ -68,15 +71,17 @@ def load_finetune_pairs(
             if not line:
                 continue
             obj = json.loads(line)
-            split = str(obj.get("split", "")).lower()
+            split = str(obj.get("split", "")).strip().casefold()
             origin = str(obj.get("origin", ""))
             template = str(obj.get("template", "unknown"))
 
-            if split == "final" or "holdout" in origin.lower():
+            if split not in {"", "train"} or any(
+                marker in origin.casefold() for marker in ("holdout", "hold_out", "locked", "vgec")
+            ):
                 raise ValueError(
                     f"Refusing to train on FINAL/hold-out record at line {line_no} ({origin!r})"
                 )
-            if template in FORBIDDEN_TEMPLATES:
+            if is_holdout_template(template):
                 raise ValueError(
                     f"Refusing to train on hold-out template {template!r} at line {line_no}"
                 )
