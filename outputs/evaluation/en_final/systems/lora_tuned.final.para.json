@@ -1,0 +1,26 @@
+{
+  "name": "lora_tuned",
+  "split": "final",
+  "unit": ".para",
+  "n_sentences": 810,
+  "hyp_m2": "D:\\NLP\\prj\\MrCheck\\runs\\en\\compare\\lora_tuned.final.para.hyp.m2",
+  "ref_m2": "D:\\NLP\\prj\\MrCheck\\runs\\en\\data\\final.para.m2",
+  "correction": {
+    "TP": 612,
+    "FP": 571,
+    "FN": 3088,
+    "P": 0.5173,
+    "R": 0.1654,
+    "F0.5": 0.3629
+  },
+  "detection": {
+    "TP": 737,
+    "FP": 448,
+    "FN": 2965,
+    "P": 0.6219,
+    "R": 0.1991,
+    "F0.5": 0.4365
+  },
+  "correction_crosscheck": "khớp",
+  "detection_crosscheck": "khớp"
+}

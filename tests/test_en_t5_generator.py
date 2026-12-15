@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-"""Kiểm thử pool ứng viên + luồng run B bằng mô hình giả (không cần torch/GPU)."""
 import json
 
 from common.beam_pool import build_pool, normalize_output, sentence_count
@@ -10,7 +8,7 @@ def test_normalize_output():
     assert normalize_output("  He  goes home .  ", "He go home .") == "He goes home."
     assert normalize_output("he goes home.", "he go home", drop_added_final_period=True) == "he goes home"
     assert normalize_output("He goes home", "he go home", match_initial_case=True) == "he goes home"
-    assert normalize_output("He goes home.", "he go home.") == "He goes home."     # mặc định không đụng
+    assert normalize_output("He goes home.", "he go home.") == "He goes home."    
 
 
 def test_sentence_count():
@@ -56,11 +54,11 @@ def test_run_end_to_end(tmp_path):
     assert top1 == ["He goes home.", "I am fine.", "Too long."]
     lines = [json.loads(l) for l in (tmp_path / "c" / "t5.tune.jsonl").read_text(encoding="utf-8").splitlines()]
     assert set(lines[0]) == {"para_id", "sent_id", "source_text", "candidate_text", "gen_source",
-                             "beam_rank", "seq_logp", "logp_tok", "pll_tok"}          # đúng schema I.3
+                             "beam_rank", "seq_logp", "logp_tok", "pll_tok"}       
     assert [l["candidate_text"] for l in lines if l["sent_id"] == "e1-000"] == ["He go home.", "He goes home.", "He went home."]
     assert all(l["logp_tok"] is not None for l in lines)
-    assert diag["top1_exact_gold"] == 2 / 3          # câu 2 và 3 giữ nguyên = gold
-    assert diag["oracle_exact_gold"] == 1.0          # câu 1 có "He went home." trong pool
+    assert diag["top1_exact_gold"] == 2 / 3          
+    assert diag["oracle_exact_gold"] == 1.0        
     assert abs(diag["diverse_2plus_model_cands"] - 1 / 3) < 1e-9
     m = json.loads((tmp_path / "c" / "t5.tune.manifest.json").read_text(encoding="utf-8"))
     assert m["generator"]["model"] == "fake-t5"

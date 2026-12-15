@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-"""Kiểm thử tầng chọn (common/margin_selection.py) và vòng dò tham số (không cần ERRANT/GPU)."""
 import math
 
 from common.bootstrap import paired_bootstrap
@@ -26,18 +24,18 @@ def test_zscores():
 POOL = [cand("He go 2 home.", "original", None, -1.0, -5.0),
         cand("He goes 2 home.", "t5", 0, -0.5, -4.0),
         cand("He went 2 home.", "t5", 1, -0.4, -4.5),
-        cand("He goes 3 home.", "t5", 2, -0.1, -3.0)]    # đổi số -> phải bị lọc
+        cand("He goes 3 home.", "t5", 2, -0.1, -3.0)]   
 
 
 def test_select_rerank_filter_margin():
     j, reason, nf = select(POOL, SelectionConfig(w_logp=1, w_pll=0))
-    assert (j, reason, nf) == (2, "accepted", 1)           # logp cao nhất trong số hợp lệ
+    assert (j, reason, nf) == (2, "accepted", 1)         
     j, _, _ = select(POOL, SelectionConfig(w_logp=0, w_pll=1))
-    assert j == 1                                           # PLL cao nhất trong số hợp lệ
+    assert j == 1                                          
     j, _, _ = select(POOL, SelectionConfig(w_logp=1, w_pll=0, use_multiset=False))
-    assert j == 3                                           # tắt lọc thì bản đổi số thắng
+    assert j == 3                                          
     j, reason, _ = select(POOL, SelectionConfig(w_logp=1, w_pll=0, tau=1.0))
-    assert (j, reason) == (0, "kept_original_margin")       # margin 0.6 < τ -> giữ câu gốc
+    assert (j, reason) == (0, "kept_original_margin")      
     j, _, _ = select(POOL, SelectionConfig(keep_beam0_only=True))
     assert j == 1
 
@@ -48,7 +46,6 @@ def test_select_only_original():
 
 
 def test_search_finds_margin_and_two_fold():
-    # 40 câu, 20 bài. Câu chẵn: beam0 đúng và margin lớn; câu lẻ: câu sạch, beam0 sửa oan với margin nhỏ.
     pools, counts, rows = [], [], []
     for i in range(40):
         good = i % 2 == 0
@@ -59,7 +56,7 @@ def test_search_finds_margin_and_two_fold():
     W = weight_grid(["w_logp", "w_pll"], 0.5)
     assert len(W) == 3 and all(abs(w["w_logp"] + w["w_pll"] - 1) < 1e-9 and w["w_edit"] == 0 for w in W)
     f, cfg = search(pools, counts, list(range(40)), W, True, False)
-    assert f == 1.0 and not math.isinf(cfg.tau)             # τ tách được hai nhóm
+    assert f == 1.0 and not math.isinf(cfg.tau)     
     bm = precompute(pools, cfg)
     assert total(counts, picks_for_tau(pools, bm, cfg.tau))["F0.5"] == 1.0
     assert len(tau_grid(bm)) >= 3

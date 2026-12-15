@@ -1,13 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-scripts/demo_en.py — Demo Gradio cho nhánh tiếng Anh
-
-Dán đoạn văn -> đoạn đã sửa + chỗ sửa tô màu + bảng từng câu (T5 top-1 so với tầng chọn).
-Chạy (lần đầu tải T5 + GPT-2, khoảng 1.4 GB):
-    pip install gradio
-    python -m scripts.demo_en              # mở http://127.0.0.1:7860
-    python -m scripts.demo_en --share      # tạo link công khai tạm thời để gửi thầy/nhóm
-"""
 from __future__ import annotations
 
 import argparse

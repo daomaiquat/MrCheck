@@ -1,0 +1,773 @@
+{
+  "ran_at": "2026-12-01T12:06:55",
+  "forced": false,
+  "config": {
+    "w_logp": 0.8,
+    "w_pll": 0.2,
+    "w_edit": 0.0,
+    "tau": 0.026559999999999917,
+    "use_multiset": true,
+    "keep_beam0_only": false,
+    "eps": 1e-06
+  },
+  "config_sha256_12": "72d12fde8dc4",
+  "sentence": {
+    "sentences": 2163,
+    "table": [
+      {
+        "label": "B  top-1 (beam 0)",
+        "TP": 883,
+        "FP": 885,
+        "FN": 2760,
+        "P": 0.4994,
+        "R": 0.2424,
+        "F0.5": 0.412
+      },
+      {
+        "label": "C  chỉ margin (beam 0 / câu gốc)",
+        "TP": 839,
+        "FP": 772,
+        "FN": 2804,
+        "P": 0.5208,
+        "R": 0.2303,
+        "F0.5": 0.4159,
+        "cfg": {
+          "w_logp": 0.7,
+          "w_pll": 0.3,
+          "w_edit": 0.0,
+          "tau": 0.046190000000000175,
+          "use_multiset": true,
+          "keep_beam0_only": true,
+          "eps": 1e-06
+        }
+      },
+      {
+        "label": "C  đầy đủ (logp+PLL+edit, multiset)",
+        "TP": 994,
+        "FP": 983,
+        "FN": 2649,
+        "P": 0.5028,
+        "R": 0.2729,
+        "F0.5": 0.4303,
+        "cfg": {
+          "w_logp": 0.8,
+          "w_pll": 0.2,
+          "w_edit": 0.0,
+          "tau": 0.026559999999999917,
+          "use_multiset": true,
+          "keep_beam0_only": false,
+          "eps": 1e-06
+        }
+      },
+      {
+        "label": "   ablation: bỏ PLL",
+        "TP": 830,
+        "FP": 780,
+        "FN": 2813,
+        "P": 0.5155,
+        "R": 0.2278,
+        "F0.5": 0.4116,
+        "cfg": {
+          "w_logp": 1.0,
+          "w_pll": 0.0,
+          "w_edit": 0.0,
+          "tau": 0.018100000000000005,
+          "use_multiset": true,
+          "keep_beam0_only": false,
+          "eps": 1e-06
+        }
+      },
+      {
+        "label": "   ablation: bỏ số token sửa (= C v1)",
+        "TP": 994,
+        "FP": 983,
+        "FN": 2649,
+        "P": 0.5028,
+        "R": 0.2729,
+        "F0.5": 0.4303,
+        "cfg": {
+          "w_logp": 0.8,
+          "w_pll": 0.2,
+          "w_edit": 0.0,
+          "tau": 0.026559999999999917,
+          "use_multiset": true,
+          "keep_beam0_only": false,
+          "eps": 1e-06
+        }
+      },
+      {
+        "label": "   ablation: bỏ lọc multiset",
+        "TP": 994,
+        "FP": 988,
+        "FN": 2649,
+        "P": 0.5015,
+        "R": 0.2729,
+        "F0.5": 0.4295,
+        "cfg": {
+          "w_logp": 0.8,
+          "w_pll": 0.2,
+          "w_edit": 0.0,
+          "tau": 0.026559999999999917,
+          "use_multiset": false,
+          "keep_beam0_only": false,
+          "eps": 1e-06
+        }
+      },
+      {
+        "label": "   chỉ số token sửa",
+        "TP": 871,
+        "FP": 1621,
+        "FN": 2772,
+        "P": 0.3495,
+        "R": 0.2391,
+        "F0.5": 0.32,
+        "cfg": {
+          "w_logp": 0.0,
+          "w_pll": 0.0,
+          "w_edit": 1.0,
+          "tau": null,
+          "use_multiset": true,
+          "keep_beam0_only": false,
+          "eps": 1e-06
+        }
+      },
+      {
+        "label": "Oracle (trần)",
+        "TP": 1323,
+        "FP": 74,
+        "FN": 2320,
+        "P": 0.947,
+        "R": 0.3632,
+        "F0.5": 0.7166
+      }
+    ],
+    "official_B": {
+      "name": "final_B",
+      "split": "final",
+      "unit": "sentence",
+      "n_sentences": 2163,
+      "hyp_m2": "D:\\NLP\\prj\\MrCheck\\runs\\en\\eval\\final_B.final.hyp.m2",
+      "ref_m2": "D:\\NLP\\prj\\MrCheck\\runs\\en\\data\\final.m2",
+      "correction": {
+        "TP": 883,
+        "FP": 885,
+        "FN": 2760,
+        "P": 0.4994,
+        "R": 0.2424,
+        "F0.5": 0.412
+      },
+      "detection": {
+        "TP": 1070,
+        "FP": 711,
+        "FN": 2652,
+        "P": 0.6008,
+        "R": 0.2875,
+        "F0.5": 0.4933
+      },
+      "correction_crosscheck": "khớp",
+      "detection_crosscheck": "LỆCH: python={'TP': 1067, 'FP': 711, 'FN': 2640, 'P': 0.6001, 'R': 0.2878, 'F0.5': 0.4931}"
+    },
+    "official_C": {
+      "name": "final_C",
+      "split": "final",
+      "unit": "sentence",
+      "n_sentences": 2163,
+      "hyp_m2": "D:\\NLP\\prj\\MrCheck\\runs\\en\\eval\\final_C.final.hyp.m2",
+      "ref_m2": "D:\\NLP\\prj\\MrCheck\\runs\\en\\data\\final.m2",
+      "correction": {
+        "TP": 994,
+        "FP": 983,
+        "FN": 2649,
+        "P": 0.5028,
+        "R": 0.2729,
+        "F0.5": 0.4303,
+        "categories": {
+          "M:ADJ": {
+            "TP": 0,
+            "FP": 2,
+            "FN": 5,
+            "P": 0.0,
+            "R": 0.0,
+            "F0.5": 0.0
+          },
+          "M:ADV": {
+            "TP": 0,
+            "FP": 5,
+            "FN": 10,
+            "P": 0.0,
+            "R": 0.0,
+            "F0.5": 0.0
+          },
+          "M:CONJ": {
+            "TP": 2,
+            "FP": 13,
+            "FN": 7,
+            "P": 0.1333,
+            "R": 0.2222,
+            "F0.5": 0.1449
+          },
+          "M:CONTR": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 1,
+            "P": 1.0,
+            "R": 0.0,
+            "F0.5": 0.0
+          },
+          "M:DET": {
+            "TP": 72,
+            "FP": 36,
+            "FN": 116,
+            "P": 0.6667,
+            "R": 0.383,
+            "F0.5": 0.5806
+          },
+          "M:NOUN": {
+            "TP": 0,
+            "FP": 11,
+            "FN": 15,
+            "P": 0.0,
+            "R": 0.0,
+            "F0.5": 0.0
+          },
+          "M:NOUN:POSS": {
+            "TP": 3,
+            "FP": 0,
+            "FN": 7,
+            "P": 1.0,
+            "R": 0.3,
+            "F0.5": 0.6818
+          },
+          "M:OTHER": {
+            "TP": 3,
+            "FP": 55,
+            "FN": 47,
+            "P": 0.0517,
+            "R": 0.06,
+            "F0.5": 0.0532
+          },
+          "M:PART": {
+            "TP": 0,
+            "FP": 1,
+            "FN": 4,
+            "P": 0.0,
+            "R": 0.0,
+            "F0.5": 0.0
+          },
+          "M:PREP": {
+            "TP": 25,
+            "FP": 18,
+            "FN": 54,
+            "P": 0.5814,
+            "R": 0.3165,
+            "F0.5": 0.498
+          },
+          "M:PRON": {
+            "TP": 11,
+            "FP": 7,
+            "FN": 23,
+            "P": 0.6111,
+            "R": 0.3235,
+            "F0.5": 0.5189
+          },
+          "M:PUNCT": {
+            "TP": 222,
+            "FP": 178,
+            "FN": 315,
+            "P": 0.555,
+            "R": 0.4134,
+            "F0.5": 0.5194
+          },
+          "M:VERB": {
+            "TP": 2,
+            "FP": 10,
+            "FN": 18,
+            "P": 0.1667,
+            "R": 0.1,
+            "F0.5": 0.1471
+          },
+          "M:VERB:FORM": {
+            "TP": 5,
+            "FP": 2,
+            "FN": 3,
+            "P": 0.7143,
+            "R": 0.625,
+            "F0.5": 0.6944
+          },
+          "M:VERB:TENSE": {
+            "TP": 8,
+            "FP": 5,
+            "FN": 26,
+            "P": 0.6154,
+            "R": 0.2353,
+            "F0.5": 0.4651
+          },
+          "R:ADJ": {
+            "TP": 3,
+            "FP": 14,
+            "FN": 31,
+            "P": 0.1765,
+            "R": 0.0882,
+            "F0.5": 0.1471
+          },
+          "R:ADJ:FORM": {
+            "TP": 4,
+            "FP": 1,
+            "FN": 4,
+            "P": 0.8,
+            "R": 0.5,
+            "F0.5": 0.7143
+          },
+          "R:ADV": {
+            "TP": 1,
+            "FP": 7,
+            "FN": 31,
+            "P": 0.125,
+            "R": 0.0312,
+            "F0.5": 0.0781
+          },
+          "R:CONJ": {
+            "TP": 0,
+            "FP": 0,
+            "FN": 3,
+            "P": 1.0,
+            "R": 0.0,
+            "F0.5": 0.0
+          },
+          "R:CONTR": {
+            "TP": 0,
+            "FP": 2,
+            "FN": 8,
+            "P": 0.0,
+            "R": 0.0,
+            "F0.5": 0.0
+          },
+          "R:DET": {
+            "TP": 10,
+            "FP": 10,
+            "FN": 69,
+            "P": 0.5,
+            "R": 0.1266,
+            "F0.5": 0.3145
+          },
+          "R:MORPH": {
+            "TP": 31,
+            "FP": 19,
+            "FN": 52,
+            "P": 0.62,
+            "R": 0.3735,
+            "F0.5": 0.5477
+          },
+          "R:NOUN": {
+            "TP": 11,
+            "FP": 51,
+            "FN": 105,
+            "P": 0.1774,
+            "R": 0.0948,
+            "F0.5": 0.1511
+          },
+          "R:NOUN:INFL": {
+            "TP": 6,
+            "FP": 2,
+            "FN": 3,
+            "P": 0.75,
+            "R": 0.6667,
+            "F0.5": 0.7317
+          },
+          "R:NOUN:NUM": {
+            "TP": 65,
+            "FP": 31,
+            "FN": 70,
+            "P": 0.6771,
+            "R": 0.4815,
+            "F0.5": 0.6262
+          },
+          "R:NOUN:POSS": {
+            "TP": 11,
+            "FP": 6,
+            "FN": 13,
+            "P": 0.6471,
+            "R": 0.4583,
+            "F0.5": 0.5978
+          },
+          "R:ORTH": {
+            "TP": 68,
+            "FP": 64,
+            "FN": 95,
+            "P": 0.5152,
+            "R": 0.4172,
+            "F0.5": 0.492
+          },
+          "R:OTHER": {
+            "TP": 42,
+            "FP": 74,
+            "FN": 352,
+            "P": 0.3621,
+            "R": 0.1066,
+            "F0.5": 0.2448
+          },
+          "R:PART": {
+            "TP": 5,
+            "FP": 2,
+            "FN": 15,
+            "P": 0.7143,
+            "R": 0.25,
+            "F0.5": 0.5208
+          },
+          "R:PREP": {
+            "TP": 56,
+            "FP": 29,
+            "FN": 196,
+            "P": 0.6588,
+            "R": 0.2222,
+            "F0.5": 0.473
+          },
+          "R:PRON": {
+            "TP": 8,
+            "FP": 4,
+            "FN": 22,
+            "P": 0.6667,
+            "R": 0.2667,
+            "F0.5": 0.5128
+          },
+          "R:PUNCT": {
+            "TP": 15,
+            "FP": 39,
+            "FN": 151,
+            "P": 0.2778,
+            "R": 0.0904,
+            "F0.5": 0.1963
+          },
+          "R:SPELL": {
+            "TP": 86,
+            "FP": 42,
+            "FN": 97,
+            "P": 0.6719,
+            "R": 0.4699,
+            "F0.5": 0.6187
+          },
+          "R:VERB": {
+            "TP": 14,
+            "FP": 19,
+            "FN": 142,
+            "P": 0.4242,
+            "R": 0.0897,
+            "F0.5": 0.2431
+          },
+          "R:VERB:FORM": {
+            "TP": 44,
+            "FP": 36,
+            "FN": 52,
+            "P": 0.55,
+            "R": 0.4583,
+            "F0.5": 0.5288
+          },
+          "R:VERB:INFL": {
+            "TP": 3,
+            "FP": 2,
+            "FN": 0,
+            "P": 0.6,
+            "R": 1.0,
+            "F0.5": 0.6522
+          },
+          "R:VERB:SVA": {
+            "TP": 46,
+            "FP": 26,
+            "FN": 19,
+            "P": 0.6389,
+            "R": 0.7077,
+            "F0.5": 0.6516
+          },
+          "R:VERB:TENSE": {
+            "TP": 27,
+            "FP": 15,
+            "FN": 139,
+            "P": 0.6429,
+            "R": 0.1627,
+            "F0.5": 0.4042
+          },
+          "R:WO": {
+            "TP": 4,
+            "FP": 6,
+            "FN": 42,
+            "P": 0.4,
+            "R": 0.087,
+            "F0.5": 0.2326
+          },
+          "U:ADJ": {
+            "TP": 0,
+            "FP": 6,
+            "FN": 4,
+            "P": 0.0,
+            "R": 0.0,
+            "F0.5": 0.0
+          },
+          "U:ADV": {
+            "TP": 1,
+            "FP": 11,
+            "FN": 15,
+            "P": 0.0833,
+            "R": 0.0625,
+            "F0.5": 0.0781
+          },
+          "U:CONJ": {
+            "TP": 1,
+            "FP": 3,
+            "FN": 4,
+            "P": 0.25,
+            "R": 0.2,
+            "F0.5": 0.2381
+          },
+          "U:CONTR": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 5,
+            "P": 1.0,
+            "R": 0.1667,
+            "F0.5": 0.5
+          },
+          "U:DET": {
+            "TP": 20,
+            "FP": 21,
+            "FN": 107,
+            "P": 0.4878,
+            "R": 0.1575,
+            "F0.5": 0.3436
+          },
+          "U:NOUN": {
+            "TP": 0,
+            "FP": 7,
+            "FN": 11,
+            "P": 0.0,
+            "R": 0.0,
+            "F0.5": 0.0
+          },
+          "U:NOUN:POSS": {
+            "TP": 1,
+            "FP": 2,
+            "FN": 5,
+            "P": 0.3333,
+            "R": 0.1667,
+            "F0.5": 0.2778
+          },
+          "U:OTHER": {
+            "TP": 1,
+            "FP": 25,
+            "FN": 29,
+            "P": 0.0385,
+            "R": 0.0333,
+            "F0.5": 0.0373
+          },
+          "U:PART": {
+            "TP": 1,
+            "FP": 0,
+            "FN": 2,
+            "P": 1.0,
+            "R": 0.3333,
+            "F0.5": 0.7143
+          },
+          "U:PREP": {
+            "TP": 16,
+            "FP": 12,
+            "FN": 29,
+            "P": 0.5714,
+            "R": 0.3556,
+            "F0.5": 0.5096
+          },
+          "U:PRON": {
+            "TP": 9,
+            "FP": 11,
+            "FN": 11,
+            "P": 0.45,
+            "R": 0.45,
+            "F0.5": 0.45
+          },
+          "U:PUNCT": {
+            "TP": 21,
+            "FP": 29,
+            "FN": 36,
+            "P": 0.42,
+            "R": 0.3684,
+            "F0.5": 0.4086
+          },
+          "U:VERB": {
+            "TP": 3,
+            "FP": 5,
+            "FN": 9,
+            "P": 0.375,
+            "R": 0.25,
+            "F0.5": 0.3409
+          },
+          "U:VERB:FORM": {
+            "TP": 1,
+            "FP": 6,
+            "FN": 5,
+            "P": 0.1429,
+            "R": 0.1667,
+            "F0.5": 0.1471
+          },
+          "U:VERB:TENSE": {
+            "TP": 5,
+            "FP": 1,
+            "FN": 15,
+            "P": 0.8333,
+            "R": 0.25,
+            "F0.5": 0.5682
+          }
+        }
+      },
+      "detection": {
+        "TP": 1223,
+        "FP": 769,
+        "FN": 2499,
+        "P": 0.614,
+        "R": 0.3286,
+        "F0.5": 0.5231
+      },
+      "correction_crosscheck": "khớp",
+      "detection_crosscheck": "LỆCH: python={'TP': 1218, 'FP': 769, 'FN': 2489, 'P': 0.613, 'R': 0.3286, 'F0.5': 0.5225}"
+    },
+    "bootstrap_C_vs_B": {
+      "A": 0.412,
+      "A_lo": 0.3894,
+      "A_hi": 0.4328,
+      "B": 0.4303,
+      "B_lo": 0.4063,
+      "B_hi": 0.4516,
+      "diff": 0.0182,
+      "diff_lo": 0.0085,
+      "diff_hi": 0.0281,
+      "p_B_not_better": 0.001,
+      "n_clusters": 175,
+      "n_resamples": 1000
+    },
+    "sentences_changed_C": 1161
+  },
+  "paragraph": {
+    "split": "final",
+    "paragraphs": 810,
+    "invariant_failures": {},
+    "A_identical": 810,
+    "config": {
+      "w_logp": 0.8,
+      "w_pll": 0.2,
+      "w_edit": 0.0,
+      "tau": 0.026559999999999917,
+      "use_multiset": true,
+      "keep_beam0_only": false,
+      "eps": 1e-06
+    },
+    "results": {
+      "A": {
+        "name": "para_A",
+        "split": "final",
+        "unit": ".para",
+        "n_sentences": 810,
+        "hyp_m2": "D:\\NLP\\prj\\MrCheck\\runs\\en\\eval\\para_A.final.para.hyp.m2",
+        "ref_m2": "D:\\NLP\\prj\\MrCheck\\runs\\en\\data\\final.para.m2",
+        "correction": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 3700,
+          "P": 1.0,
+          "R": 0.0,
+          "F0.5": 0.0
+        },
+        "detection": {
+          "TP": 0,
+          "FP": 0,
+          "FN": 3702,
+          "P": 1.0,
+          "R": 0.0,
+          "F0.5": 0.0
+        },
+        "correction_crosscheck": "khớp",
+        "detection_crosscheck": "khớp",
+        "paragraphs_changed": 0,
+        "clean_paragraphs": 187,
+        "clean_paragraphs_changed": 0
+      },
+      "B": {
+        "name": "para_B",
+        "split": "final",
+        "unit": ".para",
+        "n_sentences": 810,
+        "hyp_m2": "D:\\NLP\\prj\\MrCheck\\runs\\en\\eval\\para_B.final.para.hyp.m2",
+        "ref_m2": "D:\\NLP\\prj\\MrCheck\\runs\\en\\data\\final.para.m2",
+        "correction": {
+          "TP": 922,
+          "FP": 826,
+          "FN": 2778,
+          "P": 0.5275,
+          "R": 0.2492,
+          "F0.5": 0.4312
+        },
+        "detection": {
+          "TP": 1089,
+          "FP": 660,
+          "FN": 2613,
+          "P": 0.6226,
+          "R": 0.2942,
+          "F0.5": 0.509
+        },
+        "correction_crosscheck": "khớp",
+        "detection_crosscheck": "khớp",
+        "paragraphs_changed": 611,
+        "clean_paragraphs": 187,
+        "clean_paragraphs_changed": 102
+      },
+      "C": {
+        "name": "para_C",
+        "split": "final",
+        "unit": ".para",
+        "n_sentences": 810,
+        "hyp_m2": "D:\\NLP\\prj\\MrCheck\\runs\\en\\eval\\para_C.final.para.hyp.m2",
+        "ref_m2": "D:\\NLP\\prj\\MrCheck\\runs\\en\\data\\final.para.m2",
+        "correction": {
+          "TP": 1037,
+          "FP": 916,
+          "FN": 2663,
+          "P": 0.531,
+          "R": 0.2803,
+          "F0.5": 0.4504
+        },
+        "detection": {
+          "TP": 1233,
+          "FP": 721,
+          "FN": 2469,
+          "P": 0.631,
+          "R": 0.3331,
+          "F0.5": 0.5352
+        },
+        "correction_crosscheck": "khớp",
+        "detection_crosscheck": "khớp",
+        "paragraphs_changed": 619,
+        "clean_paragraphs": 187,
+        "clean_paragraphs_changed": 100
+      }
+    },
+    "gold_sanity": {
+      "TP": 3700,
+      "FP": 0,
+      "FN": 0,
+      "P": 1.0,
+      "R": 1.0,
+      "F0.5": 1.0
+    },
+    "bootstrap_C_vs_B": {
+      "A": 0.4312,
+      "A_lo": 0.4058,
+      "A_hi": 0.4554,
+      "B": 0.4504,
+      "B_lo": 0.4258,
+      "B_hi": 0.4728,
+      "diff": 0.0192,
+      "diff_lo": 0.0101,
+      "diff_hi": 0.0292,
+      "p_B_not_better": 0.0,
+      "n_clusters": 175,
+      "n_resamples": 1000
+    },
+    "sentences_without_candidates": 0
+  }
+}

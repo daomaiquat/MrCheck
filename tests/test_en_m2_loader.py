@@ -1,10 +1,8 @@
-# -*- coding: utf-8 -*-
-"""Kiểm thử en/data/m2_dev_loader.py. Chạy: python -m pytest tests/test_en_m2_loader.py -q"""
 import json
 
 import pytest
 
-from en.data.m2_dev_loader import (DEFAULT_JSON_DIR, DEFAULT_M2, AlignmentError, M2Edit, M2FormatError,
+from en.data.m2_loader import (DEFAULT_JSON_DIR, DEFAULT_M2, AlignmentError, M2Edit, M2FormatError,
                                apply_edits, assign_splits, attach_essays, detokenize, load_dev,
                                parse_m2)
 
@@ -39,9 +37,9 @@ def test_parse_and_gold(sample):
     assert len(sample) == 4
     assert [" ".join(s.gold_tokens()) for s in sample] == [
         "This is a grammatical sentence .",
-        "Maybe I 'll change my mind , maybe not .",          # noop: giữ nguyên
-        "I consider it more convenient .",                  # UNK: không có bản sửa, bỏ qua
-        "He goes to the school every day .",               # sửa nhiều token
+        "Maybe I 'll change my mind , maybe not .",         
+        "I consider it more convenient .",                 
+        "He goes to the school every day .",               
     ]
     assert [s.has_error() for s in sample] == [True, False, True, True]
     assert sample[2].correction_edits()[1].operation == "U"
@@ -55,8 +53,8 @@ def test_windows_line_endings(tmp_path):
 
 @pytest.mark.parametrize("bad", [
     "X oops\n",
-    "S a b .\nA 0 1|||R:NOUN|||c|||REQUIRED|||0\n",          # thiếu trường
-    "S a b .\nA 0 9|||R:NOUN|||c|||REQUIRED|||-NONE-|||0\n",  # span vượt câu
+    "S a b .\nA 0 1|||R:NOUN|||c|||REQUIRED|||0\n",         
+    "S a b .\nA 0 9|||R:NOUN|||c|||REQUIRED|||-NONE-|||0\n",  
 ])
 def test_format_errors(tmp_path, bad):
     p = tmp_path / "bad.m2"
@@ -82,7 +80,6 @@ def test_coder_filter():
     ('the question " what are you doing ? " if', 'the question "what are you doing?" if'),
     ("Thank you for your e - mail ( really ) ..", "Thank you for your e-mail (really).."),
     ("I paid $ 5 , 50 % off .", "I paid $5, 50% off."),
-    # Giới hạn đã biết: gạch ngang giữa hai chữ luôn bị coi là gạch nối từ ghép
     ("We wo n't go - never .", "We won't go-never."),
 ])
 def test_detokenize(toks, text):
@@ -102,7 +99,6 @@ def test_attach_essays_and_split(tmp_path):
         "S Bye .\nA -1 -1|||noop|||-NONE-|||REQUIRED|||-NONE-|||0\n\n"
         "S Native text here .\nA -1 -1|||noop|||-NONE-|||REQUIRED|||-NONE-|||0\n", encoding="utf-8")
     sents = parse_m2(m2)
-    # Văn bản gốc dùng ngoặc cong + xuống dòng: phải được chuẩn hóa như json_to_m2.py
     _write_json(tmp_path, "A", [{"id": "a1", "cefr": "A1", "text": "I don't know. It’s “fine”."},
                                 {"id": "a2", "cefr": "A2", "text": "\nBye.\n"}])
     _write_json(tmp_path, "N", [{"id": "n1", "cefr": "N", "text": "Native text  here."}])
@@ -113,7 +109,7 @@ def test_attach_essays_and_split(tmp_path):
 
     split1 = assign_splits(sents, tune_ratio=0.5, seed=1)
     split2 = assign_splits(sents, tune_ratio=0.5, seed=1)
-    assert split1 == split2                                   # cùng seed -> cùng kết quả
+    assert split1 == split2                                
     assert {s.split for s in sents if s.essay_id == "a1"} in ({"tune"}, {"final"})
 
 
@@ -125,7 +121,6 @@ def test_attach_essays_mismatch(tmp_path):
         attach_essays(parse_m2(m2), tmp_path, subsets=("A",))
 
 
-# ---------- dữ liệu thật (bỏ qua nếu máy chưa có data_en/) ----------
 @pytest.mark.skipif(not DEFAULT_M2.is_file() or not DEFAULT_JSON_DIR.is_dir(),
                     reason="chưa có data_en/wi+locness")
 def test_real_dev():
@@ -135,7 +130,7 @@ def test_real_dev():
     assert all(s.essay_id and s.split in ("tune", "final") for s in sents)
     tune = {s.essay_id for s in sents if s.split == "tune"}
     final = {s.essay_id for s in sents if s.split == "final"}
-    assert not tune & final                                    # không bài nào nằm ở cả hai
+    assert not tune & final                                   
     for sub, n in {"A": 1037, "B": 1290, "C": 1069, "N": 988}.items():
         assert sum(s.subset == sub for s in sents) == n
     noop = [s for s in sents if not s.has_error()]

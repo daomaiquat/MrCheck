@@ -1,11 +1,8 @@
-# -*- coding: utf-8 -*-
-"""Kiểm thử en/evaluation/errant_eval.py (phần không cần cài ERRANT chạy mọi nơi;
-phần gọi ERRANT thật tự bỏ qua nếu chưa cài)."""
 import importlib.util
 
 import pytest
 
-from en.data.m2_dev_loader import DEFAULT_OUT, parse_m2
+from en.data.m2_loader import DEFAULT_OUT, parse_m2
 from en.evaluation.errant_eval import (_prf, hyp_to_m2, parse_compare_output, score_m2)
 
 REF = """S He go to school .
@@ -40,16 +37,14 @@ def m2(tmp_path, name, text):
 def test_score_m2_correction_and_detection(tmp_path):
     ref, hyp = m2(tmp_path, "r.m2", REF), m2(tmp_path, "h.m2", HYP)
     c = score_m2(hyp, ref)
-    # TP: goes. FP: them, was, "!". FN: is, a  (UNK không tính khi chấm sửa)
     assert (c["TP"], c["FP"], c["FN"]) == (1, 3, 2)
     d = score_m2(hyp, ref, detection=True)
-    # Phát hiện chỉ cần đúng vị trí: (1,2) câu 1, (1,2) câu 3, (3,3) câu 3 trùng UNK -> 3 TP
     assert (d["TP"], d["FP"], d["FN"]) == (3, 1, 1)
     assert score_m2(ref, ref)["F0.5"] == 1.0
 
 
 def test_prf_conventions_match_errant():
-    assert _prf(0, 0, 10) == (1.0, 0.0, 0.0)     # không sửa gì: P = 1, R = 0
+    assert _prf(0, 0, 10) == (1.0, 0.0, 0.0)   
     assert _prf(0, 0, 0) == (1.0, 1.0, 1.0)
     assert _prf(1, 3, 2) == (0.25, 0.3333, 0.2632)
 
@@ -99,7 +94,6 @@ class FakeEdit:
 
 
 class FakeAnnotator:
-    """Giả lập ERRANT: sửa 'go' -> 'goes' thì sinh một edit, còn lại không có edit."""
     def parse(self, text, tokenise=False):
         return (text, tokenise)
 
@@ -118,9 +112,8 @@ def test_hyp_to_m2_with_fake_annotator(tmp_path):
         hyp_to_m2(["a"], ["a", "b"], annotator=FakeAnnotator(), progress=False)
 
 
-# ---------- ERRANT thật: chỉ chạy khi đã cài và đã chạy m2_loader ----------
 @pytest.mark.skipif(importlib.util.find_spec("errant") is None or not (DEFAULT_OUT / "tune.m2").is_file(),
-                    reason="cần cài errant và chạy `python -m en.data.m2_dev_loader` trước")
+                    reason="cần cài errant và chạy `python -m en.data.m2_loader` trước")
 def test_errant_compare_matches_python_on_ref(tmp_path):
     from en.evaluation.errant_eval import errant_compare
     ref_path = DEFAULT_OUT / "tune.m2"

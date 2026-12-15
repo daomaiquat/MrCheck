@@ -1,28 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-en/data/paragraph_refs.py — Dựng bộ đánh giá MỨC ĐOẠN từ json/*.dev.json (plan E.3.2, E.3.4)
-
-1. Chuẩn hóa dấu câu như json_to_m2.py, cắt bài thành đoạn theo đúng định nghĩa của json_to_m2.py
-   (mỗi chuỗi ký tự liên tục không chứa "\\n" là một đoạn) — để khớp với cách sinh file M2.
-2. Gộp khoảng trắng thừa trong đoạn và dời offset edit tương ứng.
-3. Áp edit của người chấm (offset ký tự) TỪ CUỐI VỀ ĐẦU; bỏ edit correction = null (chỉ phát hiện);
-   "" = xóa. Đoạn có edit chạm ranh giới đoạn, edit chèn xuống dòng, hoặc edit chồng lấn -> LOẠI,
-   có đếm và báo tỷ lệ.
-4. Chia TUNE/FINAL theo đúng chia bài của m2_loader (cùng bài -> cùng split).
-5. Tách câu bằng common/sentence_splitter (offset) và đo:
-     - số đoạn mà đoạn gốc và đoạn gold tách ra số câu khác nhau (độ tin cậy bộ đoạn)
-     - tỷ lệ câu M2 khớp nguyên văn một câu của bộ tách (plan E.3.4; lệch > 2% phải xem lại)
-6. Xuất runs/en/data/:
-     paragraphs.jsonl          schema I.3: para_id, lang, text, split, origin, sent_spans
-     paragraphs.gold.jsonl     para_id, gold_text, n_edits, n_detection_only
-     para_stats.json
-   và với --refs (cần ERRANT): <split>.para.m2 / .para.src.tok.txt / .para.src.txt
-   Tham chiếu mức đoạn sinh bằng ERRANT từ cặp (đoạn gốc, đoạn gold) — giống errant_parallel —
-   nên cùng một cách gán edit với câu trả lời của hệ thống.
-
-Chạy:
-    python -m en.data.paragraph_refs --refs
-"""
 from __future__ import annotations
 
 import argparse
@@ -34,7 +9,7 @@ from pathlib import Path
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from common.span_splitter import split_spans
-from en.data.m2_dev_loader import (_NORM_TABLE, DEFAULT_JSON_DIR, DEFAULT_OUT, SUBSETS, load_dev,
+from en.data.m2_loader import (_NORM_TABLE, DEFAULT_JSON_DIR, DEFAULT_OUT, SUBSETS, load_dev,
                                read_jsonl)
 
 
@@ -53,11 +28,9 @@ class Paragraph:
 
 
 def collapse_ws(text: str) -> Tuple[str, List[int]]:
-    """Gộp mọi chuỗi khoảng trắng thành 1 dấu cách, bỏ đầu/cuối.
-    Trả về (văn bản mới, bảng ánh xạ chỉ số cũ -> mới, dài len(text)+1)."""
     out: List[str] = []
     mapping: List[int] = []
-    prev_space = True                      # True ở đầu -> bỏ khoảng trắng đầu
+    prev_space = True                     
     for ch in text:
         mapping.append(len(out))
         if ch.isspace():
@@ -76,7 +49,6 @@ def collapse_ws(text: str) -> Tuple[str, List[int]]:
 
 
 def apply_char_edits(text: str, edits: Sequence[Tuple[int, int, str]]) -> str:
-    """Áp edit offset ký tự từ cuối về đầu. Lỗi nếu chồng lấn."""
     out = text
     last_start = len(text) + 1
     for s, e, cor in sorted(edits, key=lambda x: (x[0], x[1]), reverse=True):
@@ -105,7 +77,7 @@ def build_paragraphs(json_dir: Path = DEFAULT_JSON_DIR, subsets: Sequence[str] =
                 for s, e, cor in edits:
                     inside = ps <= s and e <= pe
                     if not inside:
-                        if s < pe and e > ps:          # chồng lên đoạn nhưng không nằm gọn trong đoạn
+                        if s < pe and e > ps:       
                             p.drop_reason = "edit chạm ranh giới đoạn"
                         continue
                     if cor is None:
@@ -134,7 +106,6 @@ def compute_stats(paras: List[Paragraph], m2_sentences) -> dict:
     for p in paras:
         p.spans = split_spans(p.text)
     mismatch = sum(len(p.spans) != len(split_spans(p.gold)) for p in kept)
-    # Bộ tách câu so với đơn vị câu của M2 (plan E.3.4)
     ours = Counter(_stream(p.text[s:e]) for p in paras for s, e in p.spans)
     m2 = Counter(_stream("".join(s.tokens)) for s in m2_sentences)
     matched = sum((ours & m2).values())
@@ -172,21 +143,20 @@ def export(paras: List[Paragraph], stats: dict, out_dir: Path = DEFAULT_OUT) -> 
 
 
 def build_refs(paras: List[Paragraph], out_dir: Path = DEFAULT_OUT, annotator=None) -> None:
-    """<split>.para.m2 + .para.src.tok.txt + .para.src.txt (cần ERRANT)."""
     if annotator is None:
         import errant
         annotator = errant.load("en")
     try:
         from tqdm import tqdm
     except ImportError:
-        tqdm = lambda x, **k: x   # noqa: E731
+        tqdm = lambda x, **k: x  
     kept = [p for p in paras if p.drop_reason is None]
     for split in ("tune", "final"):
         group = [p for p in kept if p.split == split]
         blocks, toks, texts = [], [], []
         for p in tqdm(group, desc=f"ERRANT tham chiếu đoạn ({split})"):
             tok = " ".join(t.text for t in annotator.parse(p.text, tokenise=True) if not t.is_space)
-            orig = annotator.parse(tok, tokenise=False)          # đúng cách errant_wrapper đọc câu gốc
+            orig = annotator.parse(tok, tokenise=False)          
             gold = annotator.parse(p.gold, tokenise=True)
             edits = annotator.annotate(orig, gold)
             lines = ["S " + tok] + ([e.to_m2(0) for e in edits] or
@@ -204,7 +174,7 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
     ap.add_argument("--refs", action="store_true", help="sinh thêm file M2 tham chiếu mức đoạn (cần ERRANT)")
     args = ap.parse_args(argv)
 
-    m2_sents = load_dev()                                   # cùng chia bài TUNE/FINAL với mức câu
+    m2_sents = load_dev()                                
     essay_split = {s.essay_id: s.split for s in m2_sents}
     paras = build_paragraphs()
     for p in paras:

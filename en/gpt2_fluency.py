@@ -1,15 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-en/gpt2_fluency.py — Điểm trôi chảy GPT-2 cho ứng viên (plan I.5.4, E.2)
-
-pll_tok = log-prob trung bình mỗi token của câu dưới GPT-2 (cao hơn = trôi chảy hơn).
-Nhánh Anh dùng GPT-2 (mô hình nhân quả) thay cho pseudo-log-likelihood của MLM như nhánh Việt,
-nhưng vẫn ghi vào trường `pll_tok` của schema I.3 để tầng chọn dùng chung.
-
-Chạy trên laptop CPU (GPT-2 small, khoảng 5–10 phút cho 11.500 ứng viên):
-    python -m en.gpt2_fluency --cands runs/en/candidates/t5.tune.jsonl
-File ứng viên được ghi đè, điền trường pll_tok; cấu hình ghi vào <file>.pll.json.
-"""
 from __future__ import annotations
 
 import argparse
@@ -31,10 +19,9 @@ class GPT2Scorer:
         self.tokenizer = AutoTokenizer.from_pretrained(model_name)
         self.model = AutoModelForCausalLM.from_pretrained(model_name).to(self.device).eval()
         self.name, self.batch_size, self.max_tokens = model_name, batch_size, max_tokens
-        self.bos = self.tokenizer.bos_token_id          # GPT-2: <|endoftext|>
+        self.bos = self.tokenizer.bos_token_id       
 
     def score(self, texts: Sequence[str], progress: bool = True) -> List[float]:
-        """Log-prob trung bình mỗi token. Thêm BOS ở đầu để token đầu tiên cũng được chấm."""
         F = self.torch.nn.functional
         ids = [[self.bos] + self.tokenizer(t)["input_ids"][:self.max_tokens] for t in texts]
         out = [0.0] * len(texts)
@@ -67,7 +54,6 @@ class GPT2Scorer:
 
 
 def fill_candidates(path: Path, scorer, progress: bool = True) -> Dict[str, object]:
-    """Điền pll_tok cho mọi dòng của candidates.jsonl (chấm mỗi chuỗi duy nhất một lần)."""
     path = Path(path)
     rows = [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
     uniq = sorted({r["candidate_text"] for r in rows})

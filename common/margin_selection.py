@@ -1,25 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-common/margin_selection.py — Tầng chọn ứng viên (plan I.6), phiên bản cấp câu cho run C
-
-Với mỗi câu (pool = câu gốc + ứng viên mô hình):
-  1. Lọc cứng ở cấp ứng viên: multiset số liệu phải giữ nguyên (plan I.6 "bảo toàn số liệu").
-     Phiên bản này chỉ so SỐ (regex, chuẩn hóa "1,000" = "1000"); tên riêng/NER để bản sau.
-  2. Xếp hạng ứng viên mô hình bằng tổ hợp z-score TRONG POOL của câu đó (plan I.5.5):
-         z_tổng(c) = w_logp · z(logp_tok) + w_pll · z(pll_tok) + w_edit · z(−số_token_sửa)
-     Đặc trưng thứ ba ưu tiên bản sửa ít chữ (BEA chấm theo kiểu sửa tối thiểu; plan I.6 cũng
-     ưu tiên "bản ít chỉnh sửa hơn" khi hòa). Hòa điểm -> beam cao hơn.
-  3. Margin trên tổ hợp THÔ (plan I.6):
-         margin = [w_logp·logp_tok + w_pll·pll_tok − w_edit·số_token_sửa](ứng viên tốt nhất) − [...](câu gốc)
-     margin ≥ τ -> nhận ứng viên, ngược lại giữ câu gốc. Câu gốc luôn hợp lệ.
-     Ghi chú: hiệu chỉnh offset logP(s|s) theo nguồn (plan I.5.3) là một hằng số cộng vào điểm
-     câu gốc, nên khi chỉ có MỘT nguồn sinh thì nó tương đương dời τ — τ dò trên TUNE đã hấp thụ.
-     Khi thêm nguồn thứ hai (GECToR) mới cần offset riêng từng nguồn.
-
-Ở cấp câu với λ = 0 (chưa dùng gain câu kề) và không ép ngân sách, DP cấp đoạn của plan I.6
-tách thành chọn độc lập từng câu — chính là hàm `select()` dưới đây.
-Trọng số và τ KHÔNG hard-code ở đây (plan I.9): truyền qua SelectionConfig, lưu trong manifest.
-"""
 from __future__ import annotations
 
 import difflib
@@ -39,9 +17,9 @@ class SelectionConfig:
     w_logp: float = 1.0
     w_pll: float = 0.0
     w_edit: float = 0.0
-    tau: float = float("-inf")          # -inf: luôn nhận ứng viên tốt nhất nếu có
+    tau: float = float("-inf")       
     use_multiset: bool = True
-    keep_beam0_only: bool = False       # True: không rerank, chỉ quyết định beam 0 hay câu gốc
+    keep_beam0_only: bool = False      
     eps: float = 1e-6
 
     def to_dict(self) -> dict:
@@ -58,7 +36,6 @@ def numbers_multiset(text: str) -> Counter:
 
 
 def edit_size(source: str, candidate: str) -> int:
-    """Số token bị đổi (xóa/thêm/thay) giữa câu gốc và ứng viên, căn bằng difflib."""
     a, b = _TOK.findall(source), _TOK.findall(candidate)
     return sum(max(i2 - i1, j2 - j1) for tag, i1, i2, j1, j2 in
                difflib.SequenceMatcher(None, a, b, autojunk=False).get_opcodes() if tag != "equal")
@@ -76,7 +53,6 @@ def zscores(values: Sequence[float], eps: float = 1e-6) -> List[float]:
 
 
 def best_and_margin(pool: Sequence[dict], cfg: SelectionConfig) -> Tuple[Optional[int], float, int]:
-    """(chỉ số ứng viên mô hình tốt nhất hoặc None, margin thô so với câu gốc, số ứng viên bị lọc)."""
     orig = next(j for j, c in enumerate(pool) if c["gen_source"] == "original")
     src_nums = numbers_multiset(pool[orig]["candidate_text"]) if cfg.use_multiset else None
     model = [j for j, c in enumerate(pool) if c["gen_source"] != "original"]
@@ -104,7 +80,6 @@ def best_and_margin(pool: Sequence[dict], cfg: SelectionConfig) -> Tuple[Optiona
 
 
 def select(pool: Sequence[dict], cfg: SelectionConfig) -> Tuple[int, str, int]:
-    """Trả về (chỉ số được chọn, lý do, số ứng viên bị lọc) — khớp trường selection.jsonl (I.3)."""
     orig = next(j for j, c in enumerate(pool) if c["gen_source"] == "original")
     best, margin, n_filtered = best_and_margin(pool, cfg)
     if best is None:

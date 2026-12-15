@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-"""Kiểm thử logic Oracle (không cần ERRANT)."""
 from en.evaluation.oracle import choose_oracle, decompose, top1_index, total
 
 
@@ -7,12 +5,11 @@ def c(src, rank):
     return {"gen_source": src, "beam_rank": rank}
 
 
-# 4 câu, pool: [câu gốc, beam0, beam1]
 POOLS = [
-    [c("original", None), c("t5", 0), c("t5", 1)],   # câu 1: beam1 đúng, beam0 sai  -> (b) rerank
-    [c("original", None), c("t5", 0)],               # câu 2: câu sạch, beam0 sửa oan -> (a) giữ câu gốc
-    [c("original", None), c("t5", 1)],               # câu 3: top-1 giữ nguyên, beam1 đúng -> (c) dám sửa
-    [c("original", None), c("t5", 0)],               # câu 4: top-1 đã đúng
+    [c("original", None), c("t5", 0), c("t5", 1)],
+    [c("original", None), c("t5", 0)],               
+    [c("original", None), c("t5", 1)],             
+    [c("original", None), c("t5", 0)],              
 ]
 COUNTS = [
     [(0, 0, 1), (0, 1, 1), (1, 0, 0)],
@@ -41,7 +38,6 @@ def test_oracle_and_decompose():
 
 
 def test_oracle_top_k_limit():
-    # chỉ cho beam 0: câu 1 và 3 không chọn được beam1 -> oracle lùi về câu gốc
     picks = choose_oracle(COUNTS, POOLS, max_rank=1)
     assert picks[0] == 0 and picks[2] == 0
 

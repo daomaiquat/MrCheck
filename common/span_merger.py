@@ -1,15 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-common/span_merger.py — Ghép đoạn theo span và kiểm bất biến (plan I.4.4, I.4.5)
-
-merge(text, spans, choices): thay text[start:end] của từng span bằng câu được chọn,
-giữ nguyên MỌI ký tự ngoài span (khoảng trắng, xuống dòng). choices[i] = None -> giữ câu gốc.
-
-check_invariants(text, spans): các bất biến phải đúng sau mỗi lần chạy:
-  1. span tăng dần, không chồng lấn, nằm trong text
-  2. chọn toàn câu gốc -> trả về đúng text (từng byte)
-  3. phần ngoài span chỉ là khoảng trắng (không mất ký tự nào)
-"""
 from __future__ import annotations
 
 from typing import List, Optional, Sequence, Tuple
@@ -33,7 +21,6 @@ def merge(text: str, spans: Sequence[Span], choices: Sequence[Optional[str]]) ->
 
 
 def check_invariants(text: str, spans: Sequence[Span]) -> List[str]:
-    """Trả về danh sách lỗi (rỗng = đạt)."""
     errors = []
     prev = 0
     for i, (s, e) in enumerate(spans):

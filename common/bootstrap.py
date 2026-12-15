@@ -1,14 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-common/bootstrap.py — Thống kê dùng chung (plan I.8)
-
-paired_bootstrap: so hai hệ thống trên CÙNG tập câu bằng bootstrap theo cụm.
-  - Lấy mẫu lại theo BÀI (cụm), không theo câu: các câu trong một bài phụ thuộc nhau
-    (cùng người viết), lấy mẫu theo câu sẽ làm khoảng tin cậy hẹp giả tạo.
-  - Mỗi lần lấy mẫu: tính F0.5 của A, B và hiệu B − A từ tổng TP/FP/FN.
-  - Báo khoảng tin cậy 95% (phân vị 2.5–97.5) và tỷ lệ lần B không hơn A (p một phía).
-  - Plan I.8: không kết luận khác biệt khi khoảng tin cậy của hiệu chứa 0.
-"""
 from __future__ import annotations
 
 import random
@@ -19,7 +8,6 @@ Counts = Tuple[int, int, int]
 
 
 def f_beta(tp: int, fp: int, fn: int, beta: float = 0.5) -> float:
-    """Quy ước như ERRANT: không dự đoán -> P = 1; không có lỗi -> R = 1."""
     p = tp / (tp + fp) if fp else 1.0
     r = tp / (tp + fn) if fn else 1.0
     b2 = beta * beta
@@ -33,7 +21,6 @@ def _percentile(sorted_vals: List[float], q: float) -> float:
 
 def paired_bootstrap(a: Sequence[Counts], b: Sequence[Counts], clusters: Sequence[str],
                      n_resamples: int = 1000, seed: int = 13, beta: float = 0.5) -> Dict[str, float]:
-    """a, b: (TP, FP, FN) từng câu của hệ thống A và B. clusters: id bài của từng câu."""
     if not (len(a) == len(b) == len(clusters)):
         raise ValueError("a, b, clusters phải cùng độ dài")
     groups: Dict[str, List[int]] = defaultdict(list)

@@ -1,8 +1,3 @@
-"""Read-only audit of the local BEA-2019 W&I+LOCNESS release.
-
-Run from the repository root: python audit/scripts/audit_data.py
-Writes only to audit/. Uses Python standard library; deterministic samples.
-"""
 from __future__ import annotations
 
 import collections

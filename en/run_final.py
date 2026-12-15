@@ -1,23 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-en/run_final.py — Chạy FINAL ĐÚNG MỘT LẦN với cấu hình đã khóa từ TUNE (plan I.8)
-
-Cần có trước (đều không dùng gold FINAL):
-  runs/en/selection/run_c.tune.manifest.json   cấu hình đã khóa (tune_selection)
-  runs/en/candidates/t5.final.jsonl            ứng viên câu M2 FINAL, đã điền pll_tok
-  runs/en/candidates/t5_para.final.jsonl       ứng viên câu tách từ đoạn FINAL, đã điền pll_tok
-  runs/en/data/final.para.m2 ...               (paragraph_builder --refs)
-
-Làm trong một lần chạy:
-  Mức câu : ERRANT chấm từng ứng viên -> B, C (và mọi biến thể/ablation đã khóa trên TUNE), Oracle;
-            B và C chấm CHÍNH THỨC bằng errant_compare; bootstrap theo bài C so với B.
-  Mức đoạn: A / B / C + đoạn sạch bị sửa + bootstrap (paragraph_pipeline.assemble).
-Ghi runs/en/final/results.json + RESULTS.md (bảng dán thẳng vào report) và KHÓA:
-chạy lại sẽ bị từ chối (trừ --force, và khi đó phải ghi rõ lý do trong report).
-
-Chạy:
-    python -m en.run_final
-"""
 from __future__ import annotations
 
 import argparse

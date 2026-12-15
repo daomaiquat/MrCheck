@@ -1,13 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-common/beam_pool.py — Hợp nhất pool ứng viên cho một câu (plan I.5.1–I.5.2, I.4.3)
-
-- Chuẩn hóa ĐẦU RA mô hình (không đụng câu gốc): khoảng trắng thừa, khoảng trắng trước dấu câu.
-  Hai chuẩn hóa còn lại của plan I.4.3 (bỏ dấu chấm cuối do mô hình tự thêm, giữ kiểu viết hoa
-  đầu câu như câu gốc) để TẮT mặc định — bật/tắt chọn trên TUNE, ghi vào manifest.
-- Lọc: rỗng, trùng nhau, trùng câu gốc, làm thay đổi số câu.
-- Luôn thêm câu gốc vào pool (gen_source = "original", beam_rank = None) — câu gốc luôn hợp lệ.
-"""
 from __future__ import annotations
 
 import re
@@ -22,14 +12,13 @@ _BOUNDARY = re.compile(r"[.!?…]+[\"'”’)\]]*\s+[\"'“‘(\[]?[A-Z]")
 @dataclass
 class Candidate:
     candidate_text: str
-    gen_source: str                  # tên checkpoint, hoặc "original" / "canonical"
+    gen_source: str                
     beam_rank: Optional[int] = None
     seq_logp: Optional[float] = None
     logp_tok: Optional[float] = None
     pll_tok: Optional[float] = None
 
     def to_row(self, para_id: str, sent_id: str, source_text: str) -> dict:
-        """Một dòng candidates.jsonl đúng schema I.3."""
         return {"para_id": para_id, "sent_id": sent_id, "source_text": source_text, **asdict(self)}
 
 
@@ -39,7 +28,7 @@ class PoolStats:
     dropped_duplicate: int = 0
     dropped_same_as_source: int = 0
     dropped_sentence_count: int = 0
-    top1_unchanged: Dict[str, bool] = field(default_factory=dict)   # theo nguồn sinh
+    top1_unchanged: Dict[str, bool] = field(default_factory=dict)   
 
 
 def normalize_output(text: str, source: str, drop_added_final_period: bool = False,
@@ -57,7 +46,6 @@ def sentence_count(text: str) -> int:
 
 
 def build_pool(source: str, generated: Dict[str, Sequence[str]], **norm_kwargs) -> tuple:
-    """generated: {gen_source: [ứng viên theo thứ hạng beam]}. Trả về (pool, PoolStats)."""
     stats = PoolStats()
     pool = [Candidate(source, "original")]
     seen = {_SPACES.sub(" ", source).strip()}

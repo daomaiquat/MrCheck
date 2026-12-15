@@ -94,6 +94,8 @@ Lưu ý: "hai nhánh" của dự án là **hai thư mục `vi/` và `en/` trong 
 
 ## en/ — Phần III, nhóm tiếng Anh
 
+> Cấu trúc thực tế của phần tiếng Anh sau khi ghép, kết quả và cách chạy lại: xem `en/README_EN.md`. GECToR (E.2) và bảng so sánh paradigm (E.1) không thực hiện.
+
 | File | Việc | Plan |
 |---|---|---|
 | `pipeline.py` | Lắp mô hình Anh vào pipeline chung; đăng ký với `api/dispatcher.py` | E.1 |

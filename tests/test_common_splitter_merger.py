@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-"""Kiểm thử bộ tách câu có offset và bộ ghép đoạn (plan I.4.1, I.4.5) — chạy trong CI."""
 import pytest
 
 from common.span_merger import check_invariants, merge
@@ -19,7 +17,7 @@ CASES = [
     ("I bought No. 5 yesterday. I said no. Then I left.", ["I bought No. 5 yesterday.", "I said no.", "Then I left."]),
     ("", []),
     ("   ", []),
-    ("time.I went home", ["time.I went home"]),      # "I" + dấu cách: không đủ chắc để tách
+    ("time.I went home", ["time.I went home"]),     
     ("my favorite sport.My favorite team is MU.", ["my favorite sport.", "My favorite team is MU."]),
     ("Written by J.R.R. Tolkien. Then", ["Written by J.R.R. Tolkien.", "Then"]),
 ]
@@ -36,7 +34,7 @@ def test_split(text, expected):
 def test_merge_keeps_whitespace_and_repeats():
     text = "  He go home.\n\nHe go home.   Bye "
     spans = split_spans(text)
-    assert len(spans) == 3                                      # câu lặp vẫn giữ đủ vị trí
+    assert len(spans) == 3                                   
     out = merge(text, spans, ["He goes home.", None, "Goodbye."])
     assert out == "  He goes home.\n\nHe go home.   Goodbye. "
     assert merge(text, spans, [None] * 3) == text
@@ -47,5 +45,5 @@ def test_merge_keeps_whitespace_and_repeats():
 
 def test_check_invariants_detects_errors():
     text = "A b. C d."
-    assert check_invariants(text, [(0, 4), (3, 9)])             # chồng lấn
-    assert check_invariants(text, [(0, 4)])                     # mất "C d."
+    assert check_invariants(text, [(0, 4), (3, 9)])           
+    assert check_invariants(text, [(0, 4)])                    

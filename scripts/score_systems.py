@@ -1,22 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-scripts/score_systems.py: score any paragraph-level system on TUNE/FINAL with the same ERRANT evaluator
-as runs A/B/C, and compare it with run B/C by a paired bootstrap over essays.
-
-Inputs must use the exported paragraph ids (scripts/export_paragraphs.py), e.g. "1-352420-p00".
-
-Systems:
-    --system NAME=FILE   JSONL with para_id + text (or prediction); repeatable
-    --corrected FILE     output of scripts/run_selection.py (named <label>_C)
-    --cands FILE         output of scripts/generate_candidates.py; top-1 per sentence (named <label>_B)
-    our_B / our_C        runs/en/hyp/para_{B,C}.<split>.txt, added automatically when present
-Paired bootstrap (1000 resamples, clusters = essays) against our_B and our_C, and between the given systems.
-
-Run from the repo root (conda activate mrcheck-en):
-    python scripts/score_systems.py --system lora_sent=outputs/evaluation/t5_lora_v1_sent/final.lora_sent.jsonl
-    python scripts/score_systems.py --system base_sent=... --system lora_sent=...
-Output: runs/en/compare/<NAME>.<split>.para.json and runs/en/compare/systems.<split>.summary.json
-"""
 from __future__ import annotations
 
 import argparse
@@ -28,9 +9,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from common.bootstrap import paired_bootstrap  # noqa: E402
-from common.span_merger import merge  # noqa: E402
-from en.evaluation.errant_eval import HEADER, evaluate, format_row, per_item_counts  # noqa: E402
+from common.bootstrap import paired_bootstrap 
+from common.span_merger import merge  
+from en.evaluation.errant_eval import HEADER, evaluate, format_row, per_item_counts  
 
 DATA_DIR = ROOT / "runs" / "en" / "data"
 HYP_DIR = ROOT / "runs" / "en" / "hyp"
@@ -56,7 +37,7 @@ def load_corrected(path: Path, paras):
             "       The file was made from old data; re-run it on the exported data (scripts/export_paragraphs.py)."
         )
     missing = [p["para_id"] for p in paras if p["para_id"] not in pred]
-    hyps = [pred.get(p["para_id"], p["text"]) for p in paras]  # missing paragraph -> keep source (no edits)
+    hyps = [pred.get(p["para_id"], p["text"]) for p in paras] 
     return hyps, missing
 
 
@@ -87,6 +68,8 @@ def main(argv=None):
                          "lora_tuned=outputs/evaluation/t5_lora_v1/tuned_predictions.jsonl (repeatable)")
     ap.add_argument("--cands", type=Path, help="<split>.candidates.jsonl from scripts/generate_candidates.py (top-1 = <label>_B)")
     ap.add_argument("--label", default="dp", help="name prefix for --corrected/--cands systems")
+    ap.add_argument("--pair", action="append", default=[], metavar="BASE:OTHER",
+                    help="extra bootstrap OTHER - BASE (repeatable); default: --system entries two by two")
     args = ap.parse_args(argv)
 
     paras = [p for p in read_jsonl(DATA_DIR / "paragraphs.jsonl") if p["split"] == args.split]
@@ -136,8 +119,12 @@ def main(argv=None):
     pairs = [(f"{args.label}_B", f"{args.label}_C"), ("our_C", f"{args.label}_C"), ("our_B", f"{args.label}_B")]
     extra = [n for n in systems if n not in (f"{args.label}_B", f"{args.label}_C", "our_B", "our_C")]
     pairs += [(base, n) for n in extra for base in ("our_B", "our_C")]
-    if len(extra) == 2:
-        pairs.append((extra[0], extra[1]))
+    if args.pair:
+        for spec in args.pair:
+            a_name, _, b_name = spec.partition(":")
+            pairs.append((a_name, b_name))
+    else:
+        pairs += [(extra[i], extra[i + 1]) for i in range(0, len(extra) - 1, 2)]
     boot = {}
     for a, b in pairs:
         if a in counts and b in counts:

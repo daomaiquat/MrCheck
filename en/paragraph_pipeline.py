@@ -1,27 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-en/paragraph_pipeline.py — Chạy hệ thống ở MỨC ĐOẠN: tách câu -> sinh ứng viên -> chọn -> ghép (plan I.2, I.7)
-
-Hai lệnh:
-
-  prepare   Tách mọi đoạn (paragraphs.jsonl) thành câu bằng common/sentence_splitter,
-            ghi runs/en/data/para_sentences.jsonl (para_id, sent_id, split, source_text, start, end).
-            -> đưa file này lên Colab để T5 sinh ứng viên (--input ... --tag t5_para).
-
-  assemble  Với một split: ghép đoạn theo 3 cấu hình rồi chấm ERRANT mức đoạn:
-              A  ghép nguyên văn (kiểm vòng tách–ghép; phải ra 0 edit)
-              B  top-1 của T5 cho từng câu
-              C  tầng chọn với cấu hình đã khóa từ TUNE (runs/en/selection/run_c.tune.manifest.json)
-            + kiểm bất biến I.4.5 cho từng đoạn, sanity "gold vs gold" = 1.0,
-            + tỷ lệ đoạn SẠCH bị sửa (đoạn gold không có edit nào),
-            + bootstrap theo bài: C so với B.
-
-Chạy:
-    python -m en.paragraph_pipeline prepare
-    (Colab) python -m en.candidate_generators.t5_beam_generator --input runs/en/data/para_sentences.jsonl --split tune --tag t5_para
-    python -m en.gpt2_fluency --cands runs/en/candidates/t5_para.tune.jsonl
-    python -m en.paragraph_pipeline assemble --split tune
-"""
 from __future__ import annotations
 
 import argparse
@@ -51,9 +27,6 @@ def read_jsonl(path: Path) -> List[dict]:
         return [json.loads(l) for l in fh if l.strip()]
 
 
-# ============================================================================
-# prepare
-# ============================================================================
 def prepare(data_dir: Path = DATA_DIR) -> dict:
     paras = read_jsonl(data_dir / "paragraphs.jsonl")
     n = 0
@@ -71,9 +44,6 @@ def prepare(data_dir: Path = DATA_DIR) -> dict:
     return {"paragraphs": len(paras), "sentences": n, "sentences_by_split": dict(by_split)}
 
 
-# ============================================================================
-# assemble
-# ============================================================================
 def load_config(path: Path) -> SelectionConfig:
     chosen = json.loads(Path(path).read_text(encoding="utf-8"))["chosen"]
     if chosen.get("tau") is None:
@@ -82,7 +52,6 @@ def load_config(path: Path) -> SelectionConfig:
 
 
 def build_choices(paras: List[dict], pools: Dict[str, List[dict]], cfg: SelectionConfig) -> Dict[str, List[List]]:
-    """Trả về {"A": [...], "B": [...], "C": [...]}: mỗi phần tử là list lựa chọn (None = giữ câu gốc)."""
     out = {"A": [], "B": [], "C": []}
     for p in paras:
         a, b, c = [], [], []
@@ -111,7 +80,6 @@ def assemble(split: str, cands: Path, config: Path, data_dir: Path = DATA_DIR) -
         pools[c["sent_id"]].append(c)
     cfg = load_config(config)
 
-    # Bất biến I.4.5 cho từng đoạn
     bad = {p["para_id"]: errs for p in paras if (errs := check_invariants(p["text"], [tuple(s) for s in p["sent_spans"]]))}
     choices = build_choices(paras, pools, cfg)
     hyps = {name: [merge(p["text"], [tuple(s) for s in p["sent_spans"]], ch) for p, ch in zip(paras, chs)]

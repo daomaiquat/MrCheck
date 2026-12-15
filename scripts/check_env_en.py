@@ -1,10 +1,3 @@
-# -*- coding: utf-8 -*-
-"""Kiểm tra môi trường nhánh tiếng Anh (bước 0). Chạy từ thư mục gốc repo:
-
-    python scripts/check_env_en.py
-
-In ra [OK] / [LỖI] / [CẢNH BÁO] cho từng mục. Thoát mã 1 nếu có lỗi.
-"""
 from __future__ import annotations
 
 import importlib
@@ -35,14 +28,12 @@ def warn(msg):
     print(f"[CẢNH BÁO]  {msg}")
 
 
-# 1. Python
 v = sys.version_info
 if (3, 10) <= (v.major, v.minor) <= (3, 12):
     ok(f"Python {v.major}.{v.minor}.{v.micro}")
 else:
     bad(f"Python {v.major}.{v.minor}: cần 3.10–3.12 (spaCy 3.7.5 chưa hỗ trợ bản mới hơn)")
 
-# 2. Thư viện
 for name, pinned in [("errant", EXPECTED_ERRANT), ("spacy", EXPECTED_SPACY),
                      ("transformers", None), ("sentence_transformers", None),
                      ("sentencepiece", None), ("torch", None), ("pandas", None)]:
@@ -53,10 +44,9 @@ for name, pinned in [("errant", EXPECTED_ERRANT), ("spacy", EXPECTED_SPACY),
             bad(f"{name} {ver}: cần đúng {pinned} (đổi bản có thể đổi điểm ERRANT)")
         else:
             ok(f"{name} {ver}")
-    except Exception as e:  # noqa: BLE001
+    except Exception as e:  
         bad(f"không import được {name}: {e.__class__.__name__}: {e}")
 
-# 3. GPU (chỉ thông tin)
 try:
     import torch
     if torch.cuda.is_available():
@@ -66,7 +56,6 @@ try:
 except Exception:
     pass
 
-# 4. spaCy model + ERRANT chạy thật
 try:
     import errant
     annotator = errant.load("en")
@@ -78,10 +67,9 @@ try:
         ok("ERRANT + en_core_web_sm chạy đúng ví dụ chuẩn (3 edit)")
     else:
         bad(f"ERRANT ra kết quả lạ: {edits}")
-except Exception as e:  # noqa: BLE001
+except Exception as e: 
     bad(f"ERRANT/spaCy model lỗi: {e.__class__.__name__}: {e}")
 
-# 5. Dữ liệu
 if not DATA.is_dir():
     bad(f"không thấy {DATA.relative_to(ROOT)} (đã đổi tên thư mục thành data_en/ chưa?)")
 else:
@@ -102,7 +90,6 @@ else:
         total += len(rows)
     (ok if total == 350 else bad)(f"json/*.dev.json: {total} bài (kỳ vọng 350)")
 
-# 6. Dữ liệu không bị git theo dõi (giấy phép LOCNESS cấm phân phối)
 try:
     out = subprocess.run(["git", "ls-files", "data_en/wi+locness"], cwd=ROOT,
                          capture_output=True, text=True, check=True).stdout.strip()
@@ -111,7 +98,7 @@ try:
             "`git rm -r --cached data_en/wi+locness` rồi commit")
     else:
         ok("dữ liệu gốc không bị git theo dõi")
-except Exception as e:  # noqa: BLE001
+except Exception as e:  
     warn(f"không kiểm tra được git: {e}")
 
 print()

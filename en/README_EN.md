@@ -14,17 +14,18 @@ Hai bên cùng viết các file module rỗng ban đầu nhưng theo API khác n
 | `common/selection.py` | `common/margin_selection.py` |
 | `common/sentence_splitter.py` | `common/span_splitter.py` |
 | `en/candidate_generators/t5_generator.py` | `en/candidate_generators/t5_beam_generator.py` |
-| `en/data/m2_loader.py` | `en/data/m2_dev_loader.py` |
 | `en/data/paragraph_builder.py` | `en/data/paragraph_refs.py` |
 | `en/evaluation/errant_wrapper.py` | `en/evaluation/errant_eval.py` |
 | `en/fluency_scorer.py` | `en/gpt2_fluency.py` |
 | `en/pipeline.py` | `en/margin_pipeline.py` |
 
+`en/data/m2_loader.py` chứa cả hàm chuẩn bị dữ liệu dev của pipeline chính (`parse_m2`, `assign_splits`, `load_dev`, ...) và lớp `M2Loader` của pipeline DP.
+
 ## Cấu trúc
 
 | Phần | File chính |
 |---|---|
-| Dữ liệu, chia TUNE/FINAL theo bài (phân tầng A/B/C/N, seed 13, 175/175 bài) | `en/data/m2_dev_loader.py`, `en/data/paragraph_refs.py`, `scripts/export_paragraphs.py` → `data/processed/en/` |
+| Dữ liệu, chia TUNE/FINAL theo bài (phân tầng A/B/C/N, seed 13, 175/175 bài) | `en/data/m2_loader.py`, `en/data/paragraph_refs.py`, `scripts/export_paragraphs.py` → `data/processed/en/` |
 | Pipeline chính (run A/B/C, Oracle, bootstrap) | `common/{span_splitter,span_merger,beam_pool,margin_selection,bootstrap}.py`, `en/{gpt2_fluency,margin_pipeline,paragraph_pipeline,run_final}.py`, `en/evaluation/{errant_eval,oracle,tune_selection}.py`, `en/run_c.locked.json`, `en/RESULTS_FINAL.md` |
 | Demo | `scripts/demo_en.py` (dùng `en/margin_pipeline.py` + cấu hình đã khóa), chạy bằng `python -m scripts.demo_en` |
 | Pipeline của Hiếu (DP + ràng buộc) | `common/{selection,scoring,constraints,schema,run_template}.py`, `en/pipeline.py`, `en/data/{m2_loader,m2_alignment,paragraph_builder}.py`, `scripts/{generate_candidates,run_selection,tune_threshold,evaluate}.py`. Lần chạy cuối của pipeline này dùng dữ liệu cũ nên chưa có điểm FINAL trên tập chung |
@@ -64,7 +65,7 @@ Kết quả mức câu và các ablation xem trong `en/RESULTS_FINAL.md`. File �
 ## Chạy lại
 
 ```bash
-python -m en.data.m2_dev_loader           # đọc dev M2, chia TUNE/FINAL -> runs/en/data/
+python -m en.data.m2_loader           # đọc dev M2, chia TUNE/FINAL -> runs/en/data/
 python -m en.data.paragraph_refs --refs   # dựng đoạn + đáp án mức đoạn
 python -m en.run_final                    # FINAL với cấu hình đã khóa (không chạy lại nếu thiếu --force)
 python -m scripts.demo_en                 # demo Gradio

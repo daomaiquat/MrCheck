@@ -1,25 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-scripts/generate_lora_sentences.py: run T5 SENTENCE BY SENTENCE on FINAL, base vs LoRA.
-
-Answers one question: does the LoRA adapter help when used the way the pipeline uses T5
-(split each paragraph into sentences, correct each sentence, put the paragraph back together)?
-
-Two passes over the same sentences, same settings:
-    base_sent  vennify/t5-base-grammar-correction                (should land close to our_B = 0.4312)
-    lora_sent  vennify + outputs/finetuned/t5-base-grammar-lora-v1 (adapter merged into the weights)
-Top-1 beam per sentence (= run B). No selection layer, no tau.
-
-Input : data/processed/en/final.paragraphs.jsonl  (the exported data: para_id, text, sent_spans)
-Output: outputs/evaluation/t5_lora_v1_sent/
-          final.base_sent.jsonl   final.lora_sent.jsonl   (para_id, text)       -> send these two back
-          final.base_sent.sentences.jsonl  final.lora_sent.sentences.jsonl  (per-sentence detail)
-          manifest.json
-
-Run from the repo root, on a GPU (torch, transformers, peft installed):
-    python scripts/generate_lora_sentences.py --limit 3      # quick test: 3 paragraphs
-    python scripts/generate_lora_sentences.py                # full FINAL (810 paragraphs, ~2.2k sentences)
-"""
 from __future__ import annotations
 
 import argparse
@@ -37,16 +15,15 @@ ADAPTER = ROOT / "outputs" / "finetuned" / "t5-base-grammar-lora-v1"
 DATA = ROOT / "data" / "processed" / "en" / "final.paragraphs.jsonl"
 OUT_DIR = ROOT / "outputs" / "evaluation" / "t5_lora_v1_sent"
 
-PREFIX = "grammar: "          # same prefix as training (finetune_t5_lora.py) and as run B
+PREFIX = "grammar: "         
 NUM_BEAMS = 5
-MAX_INPUT_TOKENS = 256        # longer sentences are kept unchanged (same rule as run B)
+MAX_INPUT_TOKENS = 256      
 
 _SPACES = re.compile(r"\s+")
 _SPACE_BEFORE_PUNCT = re.compile(r"\s+([,.;:!?%)\]}])")
 
 
 def normalize_output(text: str) -> str:
-    """Same output normalisation as run B (common/candidate_pool.normalize_output, default flags)."""
     return _SPACE_BEFORE_PUNCT.sub(r"\1", _SPACES.sub(" ", text).strip())
 
 
@@ -70,15 +47,14 @@ def load_model(use_adapter: bool, device: str, fp16: bool):
         if not (ADAPTER / "adapter_config.json").exists():
             raise FileNotFoundError(f"adapter not found: {ADAPTER}")
         model = PeftModel.from_pretrained(model, str(ADAPTER))
-        model = model.merge_and_unload()   # plain T5 with the LoRA weights folded in
+        model = model.merge_and_unload()  
     return model.to(device).eval()
 
 
 @torch.inference_mode()
 def correct(sentences, model, tok, device, batch_size):
-    """Top-1 beam for each sentence. Returns (outputs, n_too_long)."""
     lengths = [len(tok(PREFIX + s)["input_ids"]) for s in sentences]
-    outputs = list(sentences)                       # default: unchanged
+    outputs = list(sentences)                     
     idx = sorted((i for i, n in enumerate(lengths) if n <= MAX_INPUT_TOKENS), key=lambda i: lengths[i])
     t0 = time.time()
     for b in range(0, len(idx), batch_size):

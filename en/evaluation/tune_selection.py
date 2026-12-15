@@ -1,24 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-en/evaluation/tune_selection.py — Dò tham số tầng chọn trên TUNE -> run C (plan I.6, I.7, I.8)
-
-Cần có trước:
-  runs/en/candidates/t5.tune.jsonl          (t5_generator, đã điền pll_tok bằng en.gpt2_fluency)
-  runs/en/eval/oracle_t5.tune.counts.jsonl  (en.evaluation.oracle: TP/FP/FN từng ứng viên)
-
-Ba đặc trưng: logp_tok (T5), pll_tok (GPT-2), −số_token_sửa. Trọng số dò trên lưới simplex
-(tổng = 1, bước 0.1) × τ theo phân vị margin × có/không lọc multiset. Mỗi cấu hình chấm bằng
-TP/FP/FN đã lưu -> không cần ERRANT, cả lưới chạy chừng một phút.
-
-In ra:
-  - Bảng B · C chỉ margin · C đầy đủ · các ablation · Oracle, mỗi dòng kèm F0.5 2-fold
-    (chọn tham số trên nửa bài này, đo trên nửa kia — số trung thực; số cột F0.5 thường lạc quan).
-  - Bootstrap theo bài 95%: C (dự đoán 2-fold) so với B, có kết luận theo plan I.8.
-  - Chấm CHÍNH THỨC cấu hình C tốt nhất bằng errant_compare, ghi manifest.
-
-Chạy:
-    python -m en.evaluation.tune_selection --split tune
-"""
 from __future__ import annotations
 
 import argparse
@@ -41,9 +20,6 @@ HYP_DIR = ROOT / "runs" / "en" / "hyp"
 FEATURES = ("w_logp", "w_pll", "w_edit")
 
 
-# ============================================================================
-# Nạp dữ liệu
-# ============================================================================
 def load_all(cands: Path, counts_path: Path, split: str):
     with (DATA_DIR / "sentences.jsonl").open(encoding="utf-8") as fh:
         rows = [r for r in map(json.loads, fh) if r["split"] == split]
@@ -52,7 +28,7 @@ def load_all(cands: Path, counts_path: Path, split: str):
         for c in map(json.loads, fh):
             by_sent[c["sent_id"]].append(c)
     pools = [by_sent[r["sent_id"]] for r in rows]
-    for pool in pools:   # tính sẵn số token sửa (đặc trưng thứ ba)
+    for pool in pools: 
         src = next(c["candidate_text"] for c in pool if c["gen_source"] == "original")
         for c in pool:
             c["n_edit"] = 0 if c["gen_source"] == "original" else edit_size(src, c["candidate_text"])
@@ -67,11 +43,7 @@ def load_all(cands: Path, counts_path: Path, split: str):
     return rows, pools, counts, has_pll
 
 
-# ============================================================================
-# Lưới tham số
-# ============================================================================
 def weight_grid(active: Sequence[str], step: float = 0.1) -> List[Dict[str, float]]:
-    """Mọi bộ trọng số không âm, tổng = 1, trên các đặc trưng active (đặc trưng khác = 0)."""
     n = round(1 / step)
     grid = []
 
@@ -88,7 +60,6 @@ def weight_grid(active: Sequence[str], step: float = 0.1) -> List[Dict[str, floa
 
 
 def precompute(pools, cfg: SelectionConfig):
-    """(best, margin, orig) từng câu cho một bộ trọng số / chế độ lọc (τ áp sau)."""
     out = []
     for p in pools:
         best, margin, _ = best_and_margin(p, cfg)
@@ -111,15 +82,12 @@ def tau_grid(bm) -> List[float]:
 
 def search(pools, counts, idx: Sequence[int], weights: Sequence[Dict[str, float]],
            use_multiset: bool, keep_beam0_only: bool):
-    """(F0.5, cfg) tốt nhất trên tập câu idx."""
     best = (-1.0, None)
     sub_pools = [pools[i] for i in idx]
     sub_counts = [counts[i] for i in idx]
     for w in weights:
         cfg = SelectionConfig(**w, use_multiset=use_multiset, keep_beam0_only=keep_beam0_only)
         bm = precompute(sub_pools, cfg)
-        # Nhanh: xếp câu theo margin giảm dần; với mỗi τ, các câu margin ≥ τ nhận ứng viên.
-        # TP/FP/FN = tổng khi giữ câu gốc hết + cộng dồn chênh lệch của các câu được nhận.
         base = [0, 0, 0]
         deltas = []
         for (b, m, o), cnt in zip(bm, sub_counts):
@@ -134,7 +102,6 @@ def search(pools, counts, idx: Sequence[int], weights: Sequence[Dict[str, float]
             cum.append((last[0] + d[0], last[1] + d[1], last[2] + d[2]))
         margins_desc = [m for m, _ in deltas]
         for tau in tau_grid(bm):
-            # số câu có margin ≥ τ (margins_desc giảm dần)
             lo, hi = 0, len(margins_desc)
             while lo < hi:
                 mid = (lo + hi) // 2
@@ -155,7 +122,6 @@ def picks_cfg(pools, idx, cfg: SelectionConfig) -> List[int]:
 
 
 def two_fold(rows, pools, counts, weights, use_multiset=True, keep_beam0_only=False, seed=7):
-    """Trả về (TP/FP/FN tổng, picks dự đoán ngoài fold cho từng câu)."""
     essays = sorted({r["essay_id"] for r in rows})
     random.Random(seed).shuffle(essays)
     fold_of = {e: k % 2 for k, e in enumerate(essays)}
@@ -168,9 +134,6 @@ def two_fold(rows, pools, counts, weights, use_multiset=True, keep_beam0_only=Fa
     return total(counts, picks), picks
 
 
-# ============================================================================
-# Chạy
-# ============================================================================
 def main(argv: Optional[Sequence[str]] = None) -> None:
     ap = argparse.ArgumentParser(description="Dò tham số tầng chọn trên TUNE (run C)")
     ap.add_argument("--split", default="tune", choices=["tune"])
@@ -184,12 +147,11 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
     all_feats = ["w_logp", "w_pll", "w_edit"] if has_pll else ["w_logp", "w_edit"]
     if not has_pll:
         print("⚠️  Chưa có pll_tok -> bỏ PLL. Chạy `python -m en.gpt2_fluency --cands ...` trước.")
-    W = lambda feats: weight_grid(feats, args.step)   # noqa: E731
+    W = lambda feats: weight_grid(feats, args.step)   
     all_idx = list(range(len(rows)))
     top1 = [top1_index(p) for p in pools]
 
     variants = [
-        # nhãn,                           đặc trưng,                         multiset, chỉ beam 0
         ("C  chỉ margin (beam 0 / câu gốc)", all_feats, True, True),
         ("C  đầy đủ (logp+PLL+edit, multiset)", all_feats, True, False),
         ("   ablation: bỏ PLL", [f for f in all_feats if f != "w_pll"], True, False),
@@ -220,7 +182,6 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
         print(f"{t['label']:<40}{t['TP']:>6}{t['FP']:>6}{t['FN']:>6}{t['P']:>8.4f}{t['R']:>8.4f}"
               f"{t['F0.5']:>8.4f}{honest:>8}  {ws} {tau_s:>8}")
 
-    # Bootstrap theo bài: C (dự đoán 2-fold, trung thực) so với B
     cb = [c[j] for c, j in zip(counts, top1)]
     cc = [c[j] for c, j in zip(counts, honest_picks)]
     bs = paired_bootstrap(cb, cc, [r["essay_id"] for r in rows], n_resamples=1000)
@@ -232,7 +193,6 @@ def main(argv: Optional[Sequence[str]] = None) -> None:
     print(f"  C − B = {bs['diff']:+.4f} [{bs['diff_lo']:+.4f}, {bs['diff_hi']:+.4f}]   p(C ≤ B) = {bs['p_B_not_better']}")
     print(f"  -> {verdict}")
 
-    # Chấm chính thức cấu hình C đầy đủ (chọn trên toàn TUNE)
     picks = picks_cfg(pools, all_idx, chosen)
     texts = [p[j]["candidate_text"] for p, j in zip(pools, picks)]
     HYP_DIR.mkdir(parents=True, exist_ok=True)

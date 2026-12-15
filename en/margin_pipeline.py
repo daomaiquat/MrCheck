@@ -1,17 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-en/margin_pipeline.py — Pipeline tiếng Anh hoàn chỉnh cho một đoạn văn (plan I.2, E.1)
-
-    đoạn văn -> tách câu (offset) -> T5 sinh K ứng viên/câu -> pool (lọc, thêm câu gốc)
-             -> T5 chấm logp_tok + GPT-2 chấm pll_tok -> tầng chọn (cấu hình KHÓA từ TUNE)
-             -> ghép đoạn giữ nguyên khoảng trắng
-
-Dùng cho demo và cho api/dispatcher.py:
-    from en.margin_pipeline import EnglishPipeline
-    pipe = EnglishPipeline()                    # lần đầu tải T5 (~900 MB) + GPT-2 (~500 MB)
-    out = pipe.correct("He go to school yesterday. She like it.")
-    out["corrected"], out["sentences"]
-"""
 from __future__ import annotations
 
 import json

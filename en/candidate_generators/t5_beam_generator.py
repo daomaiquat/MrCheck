@@ -1,25 +1,3 @@
-# -*- coding: utf-8 -*-
-"""
-en/candidate_generators/t5_beam_generator.py — Sinh ứng viên bằng T5 (plan E.2, I.5) -> run B
-
-Việc file này làm
------------------
-1. Đọc câu của một split từ `runs/en/data/sentences.jsonl` (do m2_loader tạo).
-2. T5 (`vennify/t5-base-grammar-correction`, tiền tố "grammar: ") sinh K ứng viên bằng beam search.
-3. Gom pool qua common/beam_pool.py (chuẩn hóa, lọc trùng/rỗng/vỡ câu, thêm câu gốc).
-4. Chấm lại MỌI ứng viên trong pool (kể cả câu gốc) bằng teacher forcing dưới cùng mô hình:
-   seq_logp = tổng log-prob, logp_tok = trung bình theo token (plan I.5.3).
-5. Ghi:
-     runs/en/candidates/t5.<split>.jsonl      candidates.jsonl đúng schema I.3
-     runs/en/candidates/t5.<split>.manifest.json  cấu hình chạy
-     runs/en/hyp/t5_top1.<split>.txt           top-1 mỗi câu -> chấm run B bằng errant_wrapper
-6. In chẩn đoán pool (plan I.5.6): top-1 giữ nguyên, độ đa dạng, Oracle khớp gold.
-
-Chạy (nên chạy trên Colab/Kaggle GPU; laptop CPU chỉ nên thử --limit 30):
-    python -m en.candidate_generators.t5_beam_generator --split tune --k 5
-Rồi chấm trên laptop:
-    python -m en.evaluation.errant_eval --hyp runs/en/hyp/t5_top1.tune.txt --split tune --name t5_top1
-"""
 from __future__ import annotations
 
 import argparse
@@ -50,7 +28,6 @@ class T5Generator:
         self.torch = torch
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.tokenizer = AutoTokenizer.from_pretrained(model_name)
-        # T5 chạy fp16 dễ ra NaN -> giữ fp32 (t5-base nhỏ, T4 dư sức)
         self.model = AutoModelForSeq2SeqLM.from_pretrained(model_name).to(self.device).eval()
         self.name, self.prefix = model_name, prefix
         self.batch_size, self.max_input_tokens = batch_size, max_input_tokens
@@ -68,7 +45,6 @@ class T5Generator:
         return {k: v.to(self.device) for k, v in enc.items() if k in ("input_ids", "attention_mask")}
 
     def generate(self, sources: Sequence[str]) -> List[List[str]]:
-        """K ứng viên theo thứ hạng beam cho mỗi câu. Câu quá dài: trả [] (pool chỉ còn câu gốc)."""
         out: List[List[str]] = [[] for _ in sources]
         lengths = [len(self.tokenizer(self.prefix + s)["input_ids"]) for s in sources]
         idx = [i for i, n in enumerate(lengths) if n <= self.max_input_tokens]
@@ -88,7 +64,6 @@ class T5Generator:
         return out
 
     def score(self, sources: Sequence[str], targets: Sequence[str]) -> List[Tuple[float, int]]:
-        """Teacher forcing: (tổng log P(target | source), số token target) cho từng cặp."""
         F = self.torch.nn.functional
         results: List[Tuple[float, int]] = [(0.0, 0)] * len(sources)
         order = sorted(range(len(sources)), key=lambda i: len(sources[i]) + len(targets[i]))
@@ -114,7 +89,6 @@ def _norm(t: str) -> str:
 
 def run(rows: List[dict], gen, split: str, out_tag: str = "t5", score: bool = True,
         cand_dir: Path = CAND_DIR, hyp_dir: Path = HYP_DIR, **norm_kwargs) -> dict:
-    """rows: các dòng sentences.jsonl. gen: đối tượng có generate()/score()/config()/name."""
     t0 = time.time()
     sources = [r["source_text"] for r in rows]
     raw = gen.generate(sources)
@@ -128,7 +102,6 @@ def run(rows: List[dict], gen, split: str, out_tag: str = "t5", score: bool = Tr
         drop["duplicate"] += st.dropped_duplicate
         drop["same_as_source"] += st.dropped_same_as_source
         drop["sentence_count"] += st.dropped_sentence_count
-        # top-1 = beam 1 sau chuẩn hóa; không có ứng viên hợp lệ ở hạng 0 thì giữ câu gốc
         first = next((c for c in pool if c.beam_rank == 0), None)
         top1.append(first.candidate_text if first else src)
 
@@ -147,7 +120,6 @@ def run(rows: List[dict], gen, split: str, out_tag: str = "t5", score: bool = Tr
                                     ensure_ascii=False) + "\n")
     (hyp_dir / f"{out_tag}_top1.{split}.txt").write_text("".join(t + "\n" for t in top1), encoding="utf-8")
 
-    # ---- chẩn đoán pool (plan I.5.6) ----
     n = len(rows)
     golds = [_norm(r["gold_text"]) if r.get("gold_text") is not None else None for r in rows]
     diag = {
@@ -178,7 +150,6 @@ def run(rows: List[dict], gen, split: str, out_tag: str = "t5", score: bool = Tr
 
 def load_rows(split: str, data_dir: Path = DATA_DIR, limit: Optional[int] = None,
               input_path: Optional[Path] = None) -> List[dict]:
-    """Mặc định: câu M2 trong sentences.jsonl. --input: file câu khác (vd câu tách từ đoạn)."""
     path = Path(input_path) if input_path else data_dir / "sentences.jsonl"
     with path.open(encoding="utf-8") as fh:
         rows = [r for r in map(json.loads, fh) if r["split"] == split]

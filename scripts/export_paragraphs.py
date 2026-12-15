@@ -1,20 +1,3 @@
-"""Export the TUNE/FINAL paragraph data (runs/en/data) in the JSONL format read by scripts/generate_candidates.py,
-run_selection.py, tune_threshold.py, evaluate.py, finetune_t5_lora.py and generate_lora_sentences.py.
-
-Input (from feat/en-selection, after `python -m en.data.paragraph_builder`):
-    runs/en/data/paragraphs.jsonl       para_id, lang, text, split, origin, sent_spans, ...
-    runs/en/data/paragraphs.gold.jsonl  para_id, gold_text, ...
-
-Output (what scripts/generate_candidates.py, run_selection.py, tune_threshold.py, evaluate.py read):
-    <out>/tune.paragraphs.jsonl   <out>/tune.references.jsonl
-    <out>/final.paragraphs.jsonl  <out>/final.references.jsonl
-    <out>/build_stats.json
-
-Same essays, paragraphs, sentence spans and gold as runs A/B/C, so every system is scored on the same FINAL.
-
-Usage:
-    python scripts/export_paragraphs.py --data-dir runs/en/data --out data/processed/en
-"""
 import argparse
 import json
 from collections import Counter
