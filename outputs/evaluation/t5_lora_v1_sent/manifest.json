@@ -1,0 +1,28 @@
+{
+  "base_model": "vennify/t5-base-grammar-correction",
+  "adapter": "outputs\\finetuned\\t5-base-grammar-lora-v1",
+  "data": "data\\processed\\en\\final.paragraphs.jsonl",
+  "prefix": "grammar: ",
+  "num_beams": 5,
+  "top": 1,
+  "max_input_tokens": 256,
+  "batch_size": 16,
+  "fp16": false,
+  "paragraphs": 810,
+  "sentences": 2184,
+  "torch": "2.14.1+cu130",
+  "gpu": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "systems": {
+    "base_sent": {
+      "sentences_changed": 1109,
+      "too_long_kept": 0,
+      "seconds": 397.4
+    },
+    "lora_sent": {
+      "sentences_changed": 975,
+      "too_long_kept": 0,
+      "seconds": 708.8
+    }
+  },
+  "sentences_different_base_vs_lora": 379
+}
