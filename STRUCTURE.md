@@ -142,6 +142,7 @@ Trainer có `--device auto`, `--device cpu` và `--device cuda`. Dùng `vi.evalu
 | `evaluation/tune_selection.py` | Dò trọng số + τ của tầng chọn margin trên TUNE, 2-fold theo bài | — |
 | `paragraph_pipeline.py`, `run_final.py` | Chạy run A/B/C mức đoạn; FINAL với cấu hình đã khóa | — |
 | `../scripts/score_systems.py` | Bảng so sánh các hệ thống (T5 vs GECToR, margin vs DP, LoRA) trên FINAL + bootstrap theo bài | E.1, E.3.5 |
+| `gector_corrector.py` | GECToR với ngưỡng đã khóa, sửa theo đoạn (dùng cho demo so sánh) | E.2 |
 
 ## tests/ — hàng rào CI cho common/
 
@@ -169,6 +170,7 @@ Trainer có `--device auto`, `--device cpu` và `--device cuda`. Dùng `vi.evalu
 | `gector_en.py`, `tune_gector.py` | GECToR tiếng Anh: chạy lưới ngưỡng, chọn ngưỡng trên TUNE |
 | `finetune_t5_lora.py`, `evaluate_t5_lora.py`, `generate_lora_sentences.py` | Fine-tune T5 bằng LoRA và đánh giá |
 | `demo_en.py`, `check_env_en.py` | Demo Gradio tiếng Anh (`python -m scripts.demo_en`), kiểm tra môi trường |
+| `demo_compare_en.py` | Demo Gradio đặt GECToR và T5 + tầng chọn cạnh nhau (`python -m scripts.demo_compare_en`) |
 
 ## data_en/ — dữ liệu và audit tiếng Anh
 

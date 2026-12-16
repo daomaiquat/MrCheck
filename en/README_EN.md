@@ -101,6 +101,7 @@ python -m en.data.paragraph_refs --refs    # dựng đoạn + đáp án mức đ
 python scripts/export_paragraphs.py        # xuất data/processed/en/ cho các pipeline khác
 python -m en.run_final                     # run B/C trên FINAL với cấu hình đã khóa
 python -m scripts.demo_en                  # demo Gradio
+python -m scripts.demo_compare_en          # demo so sánh GECToR và T5 + tầng chọn (cần data/verb-form-vocab.txt)
 
 # GPU (Colab/Kaggle): notebooks/en_dp_colab.ipynb, notebooks/gector_en_colab.ipynb,
 #                     scripts/generate_lora_sentences.py

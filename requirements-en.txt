@@ -10,3 +10,5 @@ peft>=0.10
 pandas>=2.0
 tqdm>=4.66
 pytest>=8.0
+
+gector @ git+https://github.com/gotutiyan/gector
