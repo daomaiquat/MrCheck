@@ -118,7 +118,7 @@ def build_features(records, ner, embedding):
     return features
 
 
-def run(split, input_dir, output_dir, limit=None):
+def run(split, input_dir, output_dir, limit=None, tau=0.0):
     paragraphs = read_jsonl(
         input_dir / f"{split}.paragraphs.jsonl",
         ParagraphRecord,
@@ -160,16 +160,51 @@ def run(split, input_dir, output_dir, limit=None):
     selection_path = output_dir / f"{split}.selection.jsonl"
     corrected_path = output_dir / f"{split}.corrected.jsonl"
     scored_path = output_dir / f"{split}.scored_candidates.jsonl"
+
+    def load_para_ids(path):
+        if not path.exists():
+            return set()
+
+        with path.open("r", encoding="utf-8") as f:
+            return {
+                json.loads(line)["para_id"]
+                for line in f
+                if line.strip()
+            }
+
+    selection_ids = load_para_ids(selection_path)
+    corrected_ids = load_para_ids(corrected_path)
+    completed_ids = selection_ids & corrected_ids
+
+    if scored_path.exists():
+        scored_records = []
+
+        with scored_path.open("r", encoding="utf-8") as f:
+            for line in f:
+                if not line.strip():
+                    continue
+                record = json.loads(line)
+                if record["para_id"] in completed_ids:
+                    scored_records.append(line)
+
+        with scored_path.open("w", encoding="utf-8") as f:
+            f.writelines(scored_records)
+
+    print(f"Already completed: {len(completed_ids)}")
+
     changed_paragraphs = 0
     changed_sentences = 0
     total_filtered = 0
 
     with (
-        selection_path.open("w", encoding="utf-8") as selection_file,
-        corrected_path.open("w", encoding="utf-8") as corrected_file,
-        scored_path.open("w", encoding="utf-8") as scored_file,
+        selection_path.open("a", encoding="utf-8") as selection_file,
+        corrected_path.open("a", encoding="utf-8") as corrected_file,
+        scored_path.open("a", encoding="utf-8") as scored_file,
     ):
         for index, paragraph in enumerate(paragraphs, start=1):
+            if paragraph.para_id in completed_ids:
+                continue
+
             paragraph_candidates = candidates_by_paragraph.get(
                 paragraph.para_id, []
             )
@@ -177,6 +212,62 @@ def run(split, input_dir, output_dir, limit=None):
             scored_candidates = scorer.score_records(
                 paragraph_candidates
             )
+
+            grouped = defaultdict(list)
+            for candidate in scored_candidates:
+                grouped[candidate.sent_id].append(candidate)
+
+            safe_candidates = []
+
+            for sent_id, group in grouped.items():
+                original = next(
+                    (c for c in group if c.gen_source == "original"),
+                    None,
+                )
+
+                if original is not None and original.logp_tok is None:
+                    safe_candidates.append(
+                        original.model_copy(
+                            update={
+                                "seq_logp": 0.0,
+                                "logp_tok": 0.0,
+                            }
+                        )
+                    )
+                else:
+                    safe_candidates.extend(
+                        candidate
+                        for candidate in group
+                        if candidate.logp_tok is not None
+                    )
+
+            scored_candidates = safe_candidates
+
+            original_by_sent = {
+                candidate.sent_id: candidate
+                for candidate in scored_candidates
+                if candidate.gen_source == "original"
+            }
+
+            filtered_candidates = []
+
+            for candidate in scored_candidates:
+                if candidate.gen_source == "original":
+                    filtered_candidates.append(candidate)
+                    continue
+
+                original = original_by_sent.get(candidate.sent_id)
+
+                if (
+                    original is not None
+                    and candidate.logp_tok is not None
+                    and original.logp_tok is not None
+                    and candidate.logp_tok - original.logp_tok >= tau
+                ):
+                    filtered_candidates.append(candidate)
+
+            scored_candidates = filtered_candidates
+
             for candidate in scored_candidates:
                 scored_file.write(candidate.model_dump_json() + "\n")
 
@@ -283,6 +374,7 @@ def main():
         default=ROOT / "data" / "processed" / "en",
     )
     parser.add_argument("--limit", type=int, default=None)
+    parser.add_argument("--tau", type=float, default=0.0)
 
     args = parser.parse_args()
 
@@ -294,6 +386,7 @@ def main():
         input_dir=args.input_dir,
         output_dir=args.output_dir,
         limit=args.limit,
+        tau=args.tau,
     )
 
 

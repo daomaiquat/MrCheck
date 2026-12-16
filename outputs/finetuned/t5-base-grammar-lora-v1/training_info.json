@@ -1,0 +1,29 @@
+{
+  "base_model": "vennify/t5-base-grammar-correction",
+  "method": "LoRA",
+  "lora_r": 8,
+  "lora_alpha": 16,
+  "lora_dropout": 0.05,
+  "target_modules": [
+    "q",
+    "v"
+  ],
+  "train_pairs": 713,
+  "validation_pairs": 70,
+  "train_essays": 157,
+  "validation_essays": 18,
+  "max_source_length": 256,
+  "max_target_length": 256,
+  "epochs": 5,
+  "learning_rate": 0.0001,
+  "best_metric": 0.2980751097202301,
+  "best_checkpoint": "outputs\\finetuned\\t5-base-grammar-lora-v1\\checkpoint-450",
+  "train_metrics": {
+    "train_runtime": 1269.2232,
+    "train_samples_per_second": 2.809,
+    "train_steps_per_second": 0.355,
+    "total_flos": 285480564572160.0,
+    "train_loss": 5.119965688917372,
+    "epoch": 5.0
+  }
+}

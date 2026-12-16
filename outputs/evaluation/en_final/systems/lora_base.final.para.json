@@ -1,0 +1,26 @@
+{
+  "name": "lora_base",
+  "split": "final",
+  "unit": ".para",
+  "n_sentences": 810,
+  "hyp_m2": "D:\\NLP\\prj\\MrCheck\\runs\\en\\compare\\lora_base.final.para.hyp.m2",
+  "ref_m2": "D:\\NLP\\prj\\MrCheck\\runs\\en\\data\\final.para.m2",
+  "correction": {
+    "TP": 711,
+    "FP": 969,
+    "FN": 2989,
+    "P": 0.4232,
+    "R": 0.1922,
+    "F0.5": 0.3412
+  },
+  "detection": {
+    "TP": 851,
+    "FP": 829,
+    "FN": 2851,
+    "P": 0.5065,
+    "R": 0.2299,
+    "F0.5": 0.4083
+  },
+  "correction_crosscheck": "khớp",
+  "detection_crosscheck": "khớp"
+}

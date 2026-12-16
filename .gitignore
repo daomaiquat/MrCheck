@@ -1,22 +1,27 @@
-# Dataset W&I+LOCNESS: chi dung cho hoc tap/nghien cuu phi thuong mai, xem license trong data_english_tham khao/wi+locness/
+data_en/wi+locness/
+
+runs/
+*.ckpt
+*.safetensors
+*.bin
+
 __pycache__/
 *.py[cod]
 .env
 .venv/
-artifacts/
+.ipynb_checkpoints/
+
+*.zip
 .pytest_cache/
+artifacts/
 data_vi/raw/
 data_vi/generated/
-# Generated experiment outputs; curated evidence is exported to reports/vi/week1/.
-runs/
 data_vi/ngram_overlap_report.json
 
-# Personal execution workspace and extracted experiment results.
 /local/kaggle/
 /results/
 /results.zip
 
-# Regenerable training inputs and experimental variants.
 /data_vi/spelling_tags/
 /data_vi/spelling_tags_split/
 /data_vi/spelling_model_vsecstyle/

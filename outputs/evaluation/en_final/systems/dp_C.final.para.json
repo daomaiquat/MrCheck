@@ -1,0 +1,26 @@
+{
+  "name": "dp_C",
+  "split": "final",
+  "unit": ".para",
+  "n_sentences": 810,
+  "hyp_m2": "D:\\NLP\\prj\\MrCheck\\runs\\en\\compare\\dp_C.final.para.hyp.m2",
+  "ref_m2": "D:\\NLP\\prj\\MrCheck\\runs\\en\\data\\final.para.m2",
+  "correction": {
+    "TP": 1035,
+    "FP": 1358,
+    "FN": 2665,
+    "P": 0.4325,
+    "R": 0.2797,
+    "F0.5": 0.3899
+  },
+  "detection": {
+    "TP": 1269,
+    "FP": 1124,
+    "FN": 2433,
+    "P": 0.5303,
+    "R": 0.3428,
+    "F0.5": 0.478
+  },
+  "correction_crosscheck": "khớp",
+  "detection_crosscheck": "khớp"
+}

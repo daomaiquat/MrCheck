@@ -46,34 +46,29 @@ def main():
     scorer = ERRANTScorer()
     totals = {"tp": 0, "fp": 0, "fn": 0}
     evaluated = 0
-    skipped = []
+    missing_references = []
+    missing_predictions = []
 
     for paragraph in paragraphs:
         para_id = paragraph.para_id
 
-        if para_id not in prediction_map or para_id not in reference_map:
+        if para_id not in reference_map:
+            missing_references.append(para_id)
             continue
 
-        source_sentences = get_sentences(paragraph.text, paragraph.sent_spans)
-        prediction_sentences = get_sentences(prediction_map[para_id])
-        reference_sentences = get_sentences(reference_map[para_id])
+        prediction = prediction_map.get(para_id, "")
 
-        if not (
-            len(source_sentences)
-            == len(prediction_sentences)
-            == len(reference_sentences)
-        ):
-            skipped.append(para_id)
-            continue
+        if para_id not in prediction_map:
+            missing_predictions.append(para_id)
 
-        for source, prediction, reference in zip(
-            source_sentences,
-            prediction_sentences,
-            reference_sentences,
-        ):
-            result = scorer.score_sentence(source, prediction, reference)
-            for key in totals:
-                totals[key] += result[key]
+        result = scorer.score_sentence(
+            paragraph.text,
+            prediction,
+            reference_map[para_id],
+        )
+
+        for key in totals:
+            totals[key] += result[key]
 
         evaluated += 1
 
@@ -85,14 +80,18 @@ def main():
 
     print(f"Split: {args.split}")
     print(f"Evaluated paragraphs: {evaluated}")
-    print(f"Skipped paragraphs (sentence mismatch): {len(skipped)}")
+    print(f"Missing predictions: {len(missing_predictions)}")
+    print(f"Missing references: {len(missing_references)}")
     print(f"TP: {tp} | FP: {fp} | FN: {fn}")
     print(f"Precision: {precision:.4f}")
     print(f"Recall: {recall:.4f}")
     print(f"F0.5: {f05:.4f}")
 
-    if skipped:
-        print("First skipped IDs:", skipped[:10])
+    if missing_predictions:
+        print("First missing prediction IDs:", missing_predictions[:10])
+
+    if missing_references:
+        print("First missing reference IDs:", missing_references[:10])
 
 
 if __name__ == "__main__":

@@ -1,0 +1,26 @@
+{
+  "name": "base_sent",
+  "split": "final",
+  "unit": ".para",
+  "n_sentences": 810,
+  "hyp_m2": "D:\\NLP\\prj\\MrCheck\\runs\\en\\compare\\base_sent.final.para.hyp.m2",
+  "ref_m2": "D:\\NLP\\prj\\MrCheck\\runs\\en\\data\\final.para.m2",
+  "correction": {
+    "TP": 952,
+    "FP": 853,
+    "FN": 2748,
+    "P": 0.5274,
+    "R": 0.2573,
+    "F0.5": 0.4359
+  },
+  "detection": {
+    "TP": 1124,
+    "FP": 682,
+    "FN": 2578,
+    "P": 0.6224,
+    "R": 0.3036,
+    "F0.5": 0.5144
+  },
+  "correction_crosscheck": "khớp",
+  "detection_crosscheck": "khớp"
+}

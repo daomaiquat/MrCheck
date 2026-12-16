@@ -1,0 +1,26 @@
+{
+  "name": "lora_sent",
+  "split": "final",
+  "unit": ".para",
+  "n_sentences": 810,
+  "hyp_m2": "D:\\NLP\\prj\\MrCheck\\runs\\en\\compare\\lora_sent.final.para.hyp.m2",
+  "ref_m2": "D:\\NLP\\prj\\MrCheck\\runs\\en\\data\\final.para.m2",
+  "correction": {
+    "TP": 828,
+    "FP": 622,
+    "FN": 2872,
+    "P": 0.571,
+    "R": 0.2238,
+    "F0.5": 0.4358
+  },
+  "detection": {
+    "TP": 977,
+    "FP": 476,
+    "FN": 2725,
+    "P": 0.6724,
+    "R": 0.2639,
+    "F0.5": 0.5135
+  },
+  "correction_crosscheck": "khớp",
+  "detection_crosscheck": "khớp"
+}
