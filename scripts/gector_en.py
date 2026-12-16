@@ -19,7 +19,8 @@ OUT = ROOT / "outputs" / "evaluation" / "gector_en"
 MODEL = "gotutiyan/gector-roberta-base-5k"
 KEEP_GRID = (0.0, 0.2, 0.4)
 MINERR_GRID = (0.0, 0.2, 0.4, 0.6)
-AUTHOR = (0.3, 0.6)                               
+AUTHOR = (0.3, 0.6)                           
+EXTENSION = tuple((k, m) for k in (0.4, 0.5, 0.6, 0.7) for m in (0.6, 0.7, 0.8))
 
 
 def read_jsonl(path: Path):
@@ -71,14 +72,17 @@ def main():
     model = GECToR.from_pretrained(args.model).to(device).eval()
     tokenizer = AutoTokenizer.from_pretrained(args.model)
     encode, decode = load_verb_dict(str(args.verb_file))
-    nlp = spacy.blank("en")            
+    nlp = spacy.blank("en")                          
 
-    configs = sorted({(k, m) for k in KEEP_GRID for m in MINERR_GRID} | {AUTHOR})
+    configs = sorted({(k, m) for k in KEEP_GRID for m in MINERR_GRID} | {AUTHOR} | set(EXTENSION))
     OUT.mkdir(parents=True, exist_ok=True)
     manifest = {"model": args.model, "n_iteration": args.n_iteration, "batch_size": args.batch_size,
                 "tokenizer": "spacy.blank('en')", "spacy": spacy.__version__, "torch": torch.__version__,
                 "device": torch.cuda.get_device_name(0) if device == "cuda" else "cpu",
-                "grid": [tag(k, m) for k, m in configs], "runs": {}}
+                "grid": [tag(k, m) for k, m in configs],
+                "grid_note": "13 base settings + extension towards high kc/me (optimum of the first TUNE run was at "
+                             "the corner kc0.4_me0.6); widened before any FINAL scoring",
+                "runs": {}}
 
     for split in args.splits:
         paras = read_jsonl(DATA / f"{split}.paragraphs.jsonl")
@@ -103,7 +107,7 @@ def main():
             outs, changed = [], 0
             for s, src, h in zip(sents, srcs, hyps):
                 if h.split() == src.split():
-                    outs.append(s)                   
+                    outs.append(s)                 
                 else:
                     outs.append(detokenize(h.split()))
                     changed += 1
