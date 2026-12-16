@@ -262,12 +262,6 @@ def load_dev(m2_path: Path | str = DEFAULT_M2, json_dir: Path | str = DEFAULT_JS
     return sentences
 
 
-# ---------------------------------------------------------------------------------------------
-# Bộ đọc M2 dạng lớp (M2Loader / M2Example), dùng bởi en/data/m2_alignment.py (pipeline DP).
-# Chỉ đọc file M2 thành câu + sửa lỗi, giữ nguyên mọi trường của dòng "A" (kể cả REQUIRED, comment).
-# Lớp sửa lỗi của nó tên M2RawEdit để không trùng M2Edit ở trên.
-# ---------------------------------------------------------------------------------------------
-
 @dataclass
 class M2RawEdit:
     start: int

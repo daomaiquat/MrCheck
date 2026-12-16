@@ -54,6 +54,11 @@ def build_app(gector, pipe):
 
     with gr.Blocks(title="MrCheck — English GEC: GECToR vs T5") as app:
         gr.Markdown(
+            "## MrCheck · So sánh hai cách sửa lỗi tiếng Anh\n"
+            "**GECToR** gắn nhãn sửa cho từng từ (giữ / thay / xóa / chèn); "
+            "**T5 + tầng chọn** sinh lại câu rồi chọn giữa câu gốc và các ứng viên.  \n"
+            "Điểm trên tập FINAL (W&I+LOCNESS, 810 đoạn, F0.5 mức đoạn): "
+            "GECToR **0,5751** · T5 + tầng chọn **0,4504**.")
         with gr.Row():
             with gr.Column(scale=3):
                 inp = gr.Textbox(label="Đoạn văn tiếng Anh", lines=7)

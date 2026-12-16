@@ -47,7 +47,7 @@ def zscores(values: Sequence[float], eps: float = 1e-6) -> List[float]:
         return []
     mean = sum(values) / n
     std = math.sqrt(sum((v - mean) ** 2 for v in values) / n)
-    if std < eps:                         # mọi ứng viên bằng nhau -> để hòa, beam rank quyết định
+    if std < eps:                        
         return [0.0] * n
     return [(v - mean) / std for v in values]
 

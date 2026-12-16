@@ -26,7 +26,6 @@ def paired_bootstrap(a: Sequence[Counts], b: Sequence[Counts], clusters: Sequenc
     groups: Dict[str, List[int]] = defaultdict(list)
     for i, c in enumerate(clusters):
         groups[c].append(i)
-    # Gộp sẵn TP/FP/FN theo bài để mỗi lần lấy mẫu chỉ cộng theo bài
     keys = sorted(groups)
     agg_a = [tuple(sum(a[i][k] for i in groups[g]) for k in range(3)) for g in keys]
     agg_b = [tuple(sum(b[i][k] for i in groups[g]) for k in range(3)) for g in keys]

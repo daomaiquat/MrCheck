@@ -147,7 +147,6 @@ def read_lines(path: Path) -> List[str]:
 
 
 def per_item_counts(hyp_m2: Path, ref_m2: Path, detection: bool = False) -> List[Tuple[int, int, int]]:
-    """(TP, FP, FN) từng câu/đoạn — dùng cho bootstrap."""
     out = []
     for h, r in zip(parse_m2(hyp_m2), parse_m2(ref_m2)):
         hs, rs = _edit_set(h, 0, detection), _edit_set(r, 0, detection)
