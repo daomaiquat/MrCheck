@@ -1,0 +1,188 @@
+{
+  "locked_at": "2026-12-16T18:19:22",
+  "model": "gotutiyan/gector-roberta-base-5k",
+  "chosen": {
+    "keep_confidence": 0.4,
+    "min_error_prob": 0.7,
+    "setting": "kc0.4_me0.7"
+  },
+  "tune_score": {
+    "setting": "kc0.4_me0.7",
+    "P": 0.7187,
+    "R": 0.326,
+    "F0.5": 0.5792,
+    "changed": 486
+  },
+  "grid": [
+    {
+      "setting": "kc0.0_me0.0",
+      "P": 0.5698,
+      "R": 0.462,
+      "F0.5": 0.5444,
+      "changed": 595
+    },
+    {
+      "setting": "kc0.0_me0.2",
+      "P": 0.5741,
+      "R": 0.4615,
+      "F0.5": 0.5474,
+      "changed": 592
+    },
+    {
+      "setting": "kc0.0_me0.4",
+      "P": 0.5905,
+      "R": 0.4448,
+      "F0.5": 0.5542,
+      "changed": 581
+    },
+    {
+      "setting": "kc0.0_me0.6",
+      "P": 0.6611,
+      "R": 0.376,
+      "F0.5": 0.5741,
+      "changed": 527
+    },
+    {
+      "setting": "kc0.2_me0.0",
+      "P": 0.6059,
+      "R": 0.4222,
+      "F0.5": 0.5574,
+      "changed": 572
+    },
+    {
+      "setting": "kc0.2_me0.2",
+      "P": 0.6066,
+      "R": 0.4215,
+      "F0.5": 0.5576,
+      "changed": 570
+    },
+    {
+      "setting": "kc0.2_me0.4",
+      "P": 0.6117,
+      "R": 0.414,
+      "F0.5": 0.5584,
+      "changed": 563
+    },
+    {
+      "setting": "kc0.2_me0.6",
+      "P": 0.6611,
+      "R": 0.376,
+      "F0.5": 0.5741,
+      "changed": 527
+    },
+    {
+      "setting": "kc0.3_me0.6",
+      "P": 0.6699,
+      "R": 0.3694,
+      "F0.5": 0.5762,
+      "changed": 522
+    },
+    {
+      "setting": "kc0.4_me0.0",
+      "P": 0.6593,
+      "R": 0.3771,
+      "F0.5": 0.5735,
+      "changed": 540
+    },
+    {
+      "setting": "kc0.4_me0.2",
+      "P": 0.6595,
+      "R": 0.3768,
+      "F0.5": 0.5734,
+      "changed": 539
+    },
+    {
+      "setting": "kc0.4_me0.4",
+      "P": 0.6591,
+      "R": 0.3747,
+      "F0.5": 0.5723,
+      "changed": 536
+    },
+    {
+      "setting": "kc0.4_me0.6",
+      "P": 0.6823,
+      "R": 0.3578,
+      "F0.5": 0.5776,
+      "changed": 515
+    },
+    {
+      "setting": "kc0.4_me0.7",
+      "P": 0.7187,
+      "R": 0.326,
+      "F0.5": 0.5792,
+      "changed": 486
+    },
+    {
+      "setting": "kc0.4_me0.8",
+      "P": 0.7574,
+      "R": 0.2556,
+      "F0.5": 0.5439,
+      "changed": 424
+    },
+    {
+      "setting": "kc0.5_me0.6",
+      "P": 0.7014,
+      "R": 0.3388,
+      "F0.5": 0.5777,
+      "changed": 502
+    },
+    {
+      "setting": "kc0.5_me0.7",
+      "P": 0.7234,
+      "R": 0.3188,
+      "F0.5": 0.5769,
+      "changed": 483
+    },
+    {
+      "setting": "kc0.5_me0.8",
+      "P": 0.7574,
+      "R": 0.2556,
+      "F0.5": 0.5439,
+      "changed": 424
+    },
+    {
+      "setting": "kc0.6_me0.6",
+      "P": 0.7179,
+      "R": 0.307,
+      "F0.5": 0.5663,
+      "changed": 479
+    },
+    {
+      "setting": "kc0.6_me0.7",
+      "P": 0.7276,
+      "R": 0.2954,
+      "F0.5": 0.5629,
+      "changed": 467
+    },
+    {
+      "setting": "kc0.6_me0.8",
+      "P": 0.7574,
+      "R": 0.2556,
+      "F0.5": 0.5439,
+      "changed": 424
+    },
+    {
+      "setting": "kc0.7_me0.6",
+      "P": 0.7432,
+      "R": 0.2577,
+      "F0.5": 0.5398,
+      "changed": 434
+    },
+    {
+      "setting": "kc0.7_me0.7",
+      "P": 0.7461,
+      "R": 0.2549,
+      "F0.5": 0.5385,
+      "changed": 428
+    },
+    {
+      "setting": "kc0.7_me0.8",
+      "P": 0.7614,
+      "R": 0.24,
+      "F0.5": 0.5308,
+      "changed": 411
+    }
+  ],
+  "rule": "best paragraph-level F0.5 on TUNE (ties: higher P); FINAL scored once after locking",
+  "final_file": "outputs/evaluation/gector_en/final.kc0.4_me0.7.jsonl"
+}

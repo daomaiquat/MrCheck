@@ -1,0 +1,278 @@
+{
+  "model": "gotutiyan/gector-roberta-base-5k",
+  "n_iteration": 5,
+  "batch_size": 128,
+  "tokenizer": "spacy.blank('en')",
+  "spacy": "3.8.18",
+  "torch": "2.14.1+cu130",
+  "device": "Tesla T4",
+  "grid": [
+    "kc0.0_me0.0",
+    "kc0.0_me0.2",
+    "kc0.0_me0.4",
+    "kc0.0_me0.6",
+    "kc0.2_me0.0",
+    "kc0.2_me0.2",
+    "kc0.2_me0.4",
+    "kc0.2_me0.6",
+    "kc0.3_me0.6",
+    "kc0.4_me0.0",
+    "kc0.4_me0.2",
+    "kc0.4_me0.4",
+    "kc0.4_me0.6",
+    "kc0.4_me0.7",
+    "kc0.4_me0.8",
+    "kc0.5_me0.6",
+    "kc0.5_me0.7",
+    "kc0.5_me0.8",
+    "kc0.6_me0.6",
+    "kc0.6_me0.7",
+    "kc0.6_me0.8",
+    "kc0.7_me0.6",
+    "kc0.7_me0.7",
+    "kc0.7_me0.8"
+  ],
+  "grid_note": "13 base settings + extension towards high kc/me (optimum of the first TUNE run was at the corner kc0.4_me0.6); widened before any FINAL scoring",
+  "runs": {
+    "tune.kc0.0_me0.0": {
+      "sentences": 2255,
+      "sentences_changed": 1313,
+      "seconds": 18.3
+    },
+    "tune.kc0.0_me0.2": {
+      "sentences": 2255,
+      "sentences_changed": 1301,
+      "seconds": 18.2
+    },
+    "tune.kc0.0_me0.4": {
+      "sentences": 2255,
+      "sentences_changed": 1239,
+      "seconds": 17.9
+    },
+    "tune.kc0.0_me0.6": {
+      "sentences": 2255,
+      "sentences_changed": 1028,
+      "seconds": 16.6
+    },
+    "tune.kc0.2_me0.0": {
+      "sentences": 2255,
+      "sentences_changed": 1212,
+      "seconds": 18.5
+    },
+    "tune.kc0.2_me0.2": {
+      "sentences": 2255,
+      "sentences_changed": 1206,
+      "seconds": 18.7
+    },
+    "tune.kc0.2_me0.4": {
+      "sentences": 2255,
+      "sentences_changed": 1176,
+      "seconds": 19.1
+    },
+    "tune.kc0.2_me0.6": {
+      "sentences": 2255,
+      "sentences_changed": 1028,
+      "seconds": 17.5
+    },
+    "tune.kc0.3_me0.6": {
+      "sentences": 2255,
+      "sentences_changed": 1013,
+      "seconds": 17.1
+    },
+    "tune.kc0.4_me0.0": {
+      "sentences": 2255,
+      "sentences_changed": 1075,
+      "seconds": 17.6
+    },
+    "tune.kc0.4_me0.2": {
+      "sentences": 2255,
+      "sentences_changed": 1073,
+      "seconds": 17.6
+    },
+    "tune.kc0.4_me0.4": {
+      "sentences": 2255,
+      "sentences_changed": 1064,
+      "seconds": 17.7
+    },
+    "tune.kc0.4_me0.6": {
+      "sentences": 2255,
+      "sentences_changed": 990,
+      "seconds": 17.2
+    },
+    "tune.kc0.4_me0.7": {
+      "sentences": 2255,
+      "sentences_changed": 893,
+      "seconds": 16.1
+    },
+    "tune.kc0.4_me0.8": {
+      "sentences": 2255,
+      "sentences_changed": 731,
+      "seconds": 15.1
+    },
+    "tune.kc0.5_me0.6": {
+      "sentences": 2255,
+      "sentences_changed": 944,
+      "seconds": 16.6
+    },
+    "tune.kc0.5_me0.7": {
+      "sentences": 2255,
+      "sentences_changed": 880,
+      "seconds": 16.4
+    },
+    "tune.kc0.5_me0.8": {
+      "sentences": 2255,
+      "sentences_changed": 731,
+      "seconds": 15.2
+    },
+    "tune.kc0.6_me0.6": {
+      "sentences": 2255,
+      "sentences_changed": 869,
+      "seconds": 16.0
+    },
+    "tune.kc0.6_me0.7": {
+      "sentences": 2255,
+      "sentences_changed": 835,
+      "seconds": 15.7
+    },
+    "tune.kc0.6_me0.8": {
+      "sentences": 2255,
+      "sentences_changed": 731,
+      "seconds": 15.0
+    },
+    "tune.kc0.7_me0.6": {
+      "sentences": 2255,
+      "sentences_changed": 761,
+      "seconds": 15.4
+    },
+    "tune.kc0.7_me0.7": {
+      "sentences": 2255,
+      "sentences_changed": 748,
+      "seconds": 15.3
+    },
+    "tune.kc0.7_me0.8": {
+      "sentences": 2255,
+      "sentences_changed": 697,
+      "seconds": 14.8
+    },
+    "final.kc0.0_me0.0": {
+      "sentences": 2184,
+      "sentences_changed": 1269,
+      "seconds": 18.9
+    },
+    "final.kc0.0_me0.2": {
+      "sentences": 2184,
+      "sentences_changed": 1256,
+      "seconds": 19.0
+    },
+    "final.kc0.0_me0.4": {
+      "sentences": 2184,
+      "sentences_changed": 1197,
+      "seconds": 18.2
+    },
+    "final.kc0.0_me0.6": {
+      "sentences": 2184,
+      "sentences_changed": 1002,
+      "seconds": 16.4
+    },
+    "final.kc0.2_me0.0": {
+      "sentences": 2184,
+      "sentences_changed": 1175,
+      "seconds": 18.0
+    },
+    "final.kc0.2_me0.2": {
+      "sentences": 2184,
+      "sentences_changed": 1166,
+      "seconds": 17.8
+    },
+    "final.kc0.2_me0.4": {
+      "sentences": 2184,
+      "sentences_changed": 1131,
+      "seconds": 17.6
+    },
+    "final.kc0.2_me0.6": {
+      "sentences": 2184,
+      "sentences_changed": 1002,
+      "seconds": 16.6
+    },
+    "final.kc0.3_me0.6": {
+      "sentences": 2184,
+      "sentences_changed": 989,
+      "seconds": 16.3
+    },
+    "final.kc0.4_me0.0": {
+      "sentences": 2184,
+      "sentences_changed": 1066,
+      "seconds": 16.8
+    },
+    "final.kc0.4_me0.2": {
+      "sentences": 2184,
+      "sentences_changed": 1062,
+      "seconds": 16.9
+    },
+    "final.kc0.4_me0.4": {
+      "sentences": 2184,
+      "sentences_changed": 1049,
+      "seconds": 16.8
+    },
+    "final.kc0.4_me0.6": {
+      "sentences": 2184,
+      "sentences_changed": 974,
+      "seconds": 16.2
+    },
+    "final.kc0.4_me0.7": {
+      "sentences": 2184,
+      "sentences_changed": 881,
+      "seconds": 15.5
+    },
+    "final.kc0.4_me0.8": {
+      "sentences": 2184,
+      "sentences_changed": 704,
+      "seconds": 14.4
+    },
+    "final.kc0.5_me0.6": {
+      "sentences": 2184,
+      "sentences_changed": 928,
+      "seconds": 16.0
+    },
+    "final.kc0.5_me0.7": {
+      "sentences": 2184,
+      "sentences_changed": 864,
+      "seconds": 15.5
+    },
+    "final.kc0.5_me0.8": {
+      "sentences": 2184,
+      "sentences_changed": 704,
+      "seconds": 14.5
+    },
+    "final.kc0.6_me0.6": {
+      "sentences": 2184,
+      "sentences_changed": 858,
+      "seconds": 15.4
+    },
+    "final.kc0.6_me0.7": {
+      "sentences": 2184,
+      "sentences_changed": 823,
+      "seconds": 15.5
+    },
+    "final.kc0.6_me0.8": {
+      "sentences": 2184,
+      "sentences_changed": 704,
+      "seconds": 14.4
+    },
+    "final.kc0.7_me0.6": {
+      "sentences": 2184,
+      "sentences_changed": 753,
+      "seconds": 14.5
+    },
+    "final.kc0.7_me0.7": {
+      "sentences": 2184,
+      "sentences_changed": 740,
+      "seconds": 14.8
+    },
+    "final.kc0.7_me0.8": {
+      "sentences": 2184,
+      "sentences_changed": 680,
+      "seconds": 14.7
+    }
+  }
+}
