@@ -1,12 +1,71 @@
 {
   "split": "final",
   "notes": {
+    "missing_paragraphs_in_corrected": 0,
+    "missing_paragraphs_in_gector": 0,
     "missing_paragraphs_in_lora_base": 0,
     "missing_paragraphs_in_lora_tuned": 0,
     "missing_paragraphs_in_base_sent": 0,
-    "missing_paragraphs_in_lora_sent": 0
+    "missing_paragraphs_in_lora_sent": 0,
+    "paragraphs_with_different_sentence_count": 0
   },
   "results": {
+    "dp_C": {
+      "name": "dp_C",
+      "split": "final",
+      "unit": ".para",
+      "n_sentences": 810,
+      "hyp_m2": "D:\\NLP\\prj\\MrCheck\\runs\\en\\compare\\dp_C.final.para.hyp.m2",
+      "ref_m2": "D:\\NLP\\prj\\MrCheck\\runs\\en\\data\\final.para.m2",
+      "correction": {
+        "TP": 1035,
+        "FP": 1358,
+        "FN": 2665,
+        "P": 0.4325,
+        "R": 0.2797,
+        "F0.5": 0.3899
+      },
+      "detection": {
+        "TP": 1269,
+        "FP": 1124,
+        "FN": 2433,
+        "P": 0.5303,
+        "R": 0.3428,
+        "F0.5": 0.478
+      },
+      "correction_crosscheck": "khớp",
+      "detection_crosscheck": "khớp",
+      "paragraphs_changed": 615,
+      "clean_paragraphs_changed": "89/187"
+    },
+    "gector": {
+      "name": "gector",
+      "split": "final",
+      "unit": ".para",
+      "n_sentences": 810,
+      "hyp_m2": "D:\\NLP\\prj\\MrCheck\\runs\\en\\compare\\gector.final.para.hyp.m2",
+      "ref_m2": "D:\\NLP\\prj\\MrCheck\\runs\\en\\data\\final.para.m2",
+      "correction": {
+        "TP": 1192,
+        "FP": 474,
+        "FN": 2508,
+        "P": 0.7155,
+        "R": 0.3222,
+        "F0.5": 0.5751
+      },
+      "detection": {
+        "TP": 1294,
+        "FP": 372,
+        "FN": 2408,
+        "P": 0.7767,
+        "R": 0.3495,
+        "F0.5": 0.6242
+      },
+      "correction_crosscheck": "khớp",
+      "detection_crosscheck": "khớp",
+      "paragraphs_changed": 487,
+      "clean_paragraphs_changed": "9/187"
+    },
     "lora_base": {
       "name": "lora_base",
       "split": "final",
@@ -119,6 +178,34 @@
       "paragraphs_changed": 565,
       "clean_paragraphs_changed": "68/187"
     },
+    "dp_B": {
+      "name": "dp_B",
+      "split": "final",
+      "unit": ".para",
+      "n_sentences": 810,
+      "hyp_m2": "D:\\NLP\\prj\\MrCheck\\runs\\en\\compare\\dp_B.final.para.hyp.m2",
+      "ref_m2": "D:\\NLP\\prj\\MrCheck\\runs\\en\\data\\final.para.m2",
+      "correction": {
+        "TP": 952,
+        "FP": 853,
+        "FN": 2748,
+        "P": 0.5274,
+        "R": 0.2573,
+        "F0.5": 0.4359
+      },
+      "detection": {
+        "TP": 1124,
+        "FP": 682,
+        "FN": 2578,
+        "P": 0.6224,
+        "R": 0.3036,
+        "F0.5": 0.5144
+      },
+      "correction_crosscheck": "khớp",
+      "detection_crosscheck": "khớp",
+      "paragraphs_changed": 618,
+      "clean_paragraphs_changed": "104/187"
+    },
     "our_B": {
       "name": "our_B",
       "split": "final",
@@ -177,6 +264,76 @@
     }
   },
   "bootstrap": {
+    "dp_C - dp_B": {
+      "A": 0.4359,
+      "A_lo": 0.412,
+      "A_hi": 0.4592,
+      "B": 0.3899,
+      "B_lo": 0.3672,
+      "B_hi": 0.4117,
+      "diff": -0.046,
+      "diff_lo": -0.0663,
+      "diff_hi": -0.0263,
+      "p_B_not_better": 1.0,
+      "n_clusters": 175,
+      "n_resamples": 1000
+    },
+    "dp_C - our_C": {
+      "A": 0.4504,
+      "A_lo": 0.4258,
+      "A_hi": 0.4728,
+      "B": 0.3899,
+      "B_lo": 0.3672,
+      "B_hi": 0.4117,
+      "diff": -0.0605,
+      "diff_lo": -0.0783,
+      "diff_hi": -0.0428,
+      "p_B_not_better": 1.0,
+      "n_clusters": 175,
+      "n_resamples": 1000
+    },
+    "dp_B - our_B": {
+      "A": 0.4312,
+      "A_lo": 0.4058,
+      "A_hi": 0.4554,
+      "B": 0.4359,
+      "B_lo": 0.412,
+      "B_hi": 0.4592,
+      "diff": 0.0047,
+      "diff_lo": 0.0003,
+      "diff_hi": 0.0101,
+      "p_B_not_better": 0.016,
+      "n_clusters": 175,
+      "n_resamples": 1000
+    },
+    "gector - our_B": {
+      "A": 0.4312,
+      "A_lo": 0.4058,
+      "A_hi": 0.4554,
+      "B": 0.5751,
+      "B_lo": 0.5529,
+      "B_hi": 0.5976,
+      "diff": 0.1439,
+      "diff_lo": 0.1183,
+      "diff_hi": 0.1705,
+      "p_B_not_better": 0.0,
+      "n_clusters": 175,
+      "n_resamples": 1000
+    },
+    "gector - our_C": {
+      "A": 0.4504,
+      "A_lo": 0.4258,
+      "A_hi": 0.4728,
+      "B": 0.5751,
+      "B_lo": 0.5529,
+      "B_hi": 0.5976,
+      "diff": 0.1247,
+      "diff_lo": 0.0995,
+      "diff_hi": 0.1526,
+      "p_B_not_better": 0.0,
+      "n_clusters": 175,
+      "n_resamples": 1000
+    },
     "lora_base - our_B": {
       "A": 0.4312,
       "A_lo": 0.4058,
@@ -314,6 +471,20 @@
       "diff_lo": -0.0115,
       "diff_hi": 0.0123,
       "p_B_not_better": 0.493,
+      "n_clusters": 175,
+      "n_resamples": 1000
+    },
+    "gector - dp_C": {
+      "A": 0.3899,
+      "A_lo": 0.3672,
+      "A_hi": 0.4117,
+      "B": 0.5751,
+      "B_lo": 0.5529,
+      "B_hi": 0.5976,
+      "diff": 0.1851,
+      "diff_lo": 0.1611,
+      "diff_hi": 0.2098,
+      "p_B_not_better": 0.0,
       "n_clusters": 175,
       "n_resamples": 1000
     }

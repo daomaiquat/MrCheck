@@ -41,7 +41,7 @@ Kết quả mỗi lần chạy lưu ở `runs/<lang>/` (thư mục dữ liệu, 
 | `en/` | Nhóm tiếng Anh — Phần III | Tự chịu trách nhiệm |
 | `api/`, `scripts/`, `tests/` | Chung | Ghép cả hai nhánh; `tests/` là hàng rào CI cho `common/` |
 | `data_vi/` | Nhóm tiếng Việt | Dữ liệu chính thức, split lock, tập GECToR và ngữ pháp |
-| `data_english_tham khảo/`, `data/processed/en/` | Nhóm tiếng Anh | W&I+LOCNESS và audit, dữ liệu TUNE/FINAL, ứng viên và kết quả TUNE |
+| `data_en/`, `data/processed/en/` | Nhóm tiếng Anh | Hướng dẫn và audit W&I+LOCNESS (dữ liệu gốc đặt local, không commit), dữ liệu TUNE/FINAL dùng chung |
 
 Lưu ý: "hai nhánh" của dự án là **hai thư mục `vi/` và `en/` trong cùng repo**, không phải hai git branch — để phần dùng chung không trôi khỏi nhau.
 
@@ -123,17 +123,25 @@ Trainer có `--device auto`, `--device cpu` và `--device cuda`. Dùng `vi.evalu
 
 | File | Việc | Plan |
 |---|---|---|
-| `pipeline.py` | Lắp mô hình Anh vào pipeline chung; đăng ký với `api/dispatcher.py` | E.1 |
-| `candidate_generators/t5_generator.py` | Ứng viên chính: `vennify/t5-base-grammar-correction` | E.2 |
-| `candidate_generators/gector_tagger.py` | Ứng viên paradigm tagger GECToR (timebox 1 ngày) | E.2 |
-| `fluency_scorer.py` | GPT-2 perplexity theo token (`pll_tok`) | I.5.4 |
+| `pipeline.py` | Pipeline DP: lắp mô hình Anh vào pipeline chung (chọn ứng viên bằng quy hoạch động + ràng buộc) | E.1 |
+| `margin_pipeline.py` | Pipeline margin: tách câu → T5 → tầng chọn theo margin τ → ghép đoạn; dùng cho demo | E.1 |
+| `candidate_generators/t5_generator.py` | Ứng viên T5 cho pipeline DP: `vennify/t5-base-grammar-correction`, từng câu | E.2 |
+| `candidate_generators/t5_beam_generator.py` | Ứng viên T5 theo batch (beam K=5) + chấm log-prob bằng teacher forcing (run B/C) | E.2 |
+| `../scripts/gector_en.py`, `../scripts/tune_gector.py` | GECToR (tagging, `gotutiyan/gector-roberta-base-5k`): chạy lưới ngưỡng, chọn ngưỡng trên TUNE | E.2 |
+| `fluency_scorer.py` | GPT-2 log-prob theo token cho pipeline DP | I.5.4 |
+| `gpt2_fluency.py` | GPT-2 perplexity theo token có BOS (`pll_tok`) cho tầng chọn margin | I.5.4 |
 | `embedding_model.py` | `all-MiniLM-L6-v2` guardrail | E.2 |
 | `ner_extractor.py` | spaCy `en_core_web_sm` + regex số/ngày/tháng | E.2 |
-| `data/m2_loader.py` | Nạp `ABCN.dev.gold.bea19.m2` (350 bài, 4.384 câu) | E.3.1 |
-| `data/paragraph_builder.py` | Dựng đoạn gold từ `json/*.dev.json`, áp edit từ cuối về đầu | E.3.2 |
+| `data/m2_loader.py` | Nạp `ABCN.dev.gold.bea19.m2` (350 bài, 4.384 câu), chia TUNE/FINAL theo bài (seed 13); lớp `M2Loader` cho pipeline DP | E.3.1 |
+| `data/paragraph_refs.py` | Dựng đoạn và đáp án mức đoạn từ M2 (dùng cho mọi điểm FINAL) | E.3.2 |
+| `data/paragraph_builder.py` | Dựng đoạn gold từ `json/*.dev.json`, áp edit từ cuối về đầu (pipeline DP) | E.3.2 |
 | `data/m2_alignment.py` | Khớp splitter với đơn vị câu M2, đo tỷ lệ khớp tuyệt đối | E.3.4 |
-| `evaluation/errant_wrapper.py` | ERRANT F₀.₅ + approximate randomization | E.3.1, E.3.5 |
-| `evaluation/paradigm_comparison.py` | Bảng so sánh hai paradigm T5 vs GECToR trên cùng dev | E.1 |
+| `evaluation/errant_eval.py` | ERRANT F₀.₅ (sửa lỗi + phát hiện lỗi), đối chiếu chéo; bộ chấm chung cho mọi hệ thống | E.3.1 |
+| `evaluation/errant_wrapper.py` | Bộ chấm ERRANT của pipeline DP (dùng trong `tune_threshold.py`) | E.3.1 |
+| `evaluation/oracle.py` | Oracle: giới hạn trên khi chọn đúng ứng viên tốt nhất | E.3.1 |
+| `evaluation/tune_selection.py` | Dò trọng số + τ của tầng chọn margin trên TUNE, 2-fold theo bài | — |
+| `paragraph_pipeline.py`, `run_final.py` | Chạy run A/B/C mức đoạn; FINAL với cấu hình đã khóa | — |
+| `../scripts/score_systems.py` | Bảng so sánh các hệ thống (T5 vs GECToR, margin vs DP, LoRA) trên FINAL + bootstrap theo bài | E.1, E.3.5 |
 
 ## tests/ — hàng rào CI cho common/
 
@@ -153,21 +161,27 @@ Trainer có `--device auto`, `--device cpu` và `--device cuda`. Dùng `vi.evalu
 | `build_paragraphs.py` | Dựng `paragraphs.jsonl` từ nguồn dữ liệu của nhánh |
 | `generate_candidates.py` | Giai đoạn 2: sinh `candidates.jsonl` |
 | `run_selection.py` | Giai đoạn 3: chọn + ghép → `selection.jsonl` + đoạn đã sửa |
-| `run_experiment.py` | Run A kiểm tra giữ nguyên câu gốc, vị trí và thứ tự câu | I.7 |
+| `run_experiment.py` | Run A kiểm tra giữ nguyên câu gốc, vị trí và thứ tự câu |
 | `evaluate.py` | Tính chỉ số theo I.8, xuất bảng |
+| `export_paragraphs.py` | Xuất đoạn TUNE/FINAL tiếng Anh ra `data/processed/en/` |
+| `tune_threshold.py` | Dò τ cho tầng chọn DP trên TUNE |
+| `score_systems.py` | Chấm và so sánh mọi hệ thống tiếng Anh trên FINAL (ERRANT mức đoạn + bootstrap) |
+| `gector_en.py`, `tune_gector.py` | GECToR tiếng Anh: chạy lưới ngưỡng, chọn ngưỡng trên TUNE |
+| `finetune_t5_lora.py`, `evaluate_t5_lora.py`, `generate_lora_sentences.py` | Fine-tune T5 bằng LoRA và đánh giá |
+| `demo_en.py`, `check_env_en.py` | Demo Gradio tiếng Anh (`python -m scripts.demo_en`), kiểm tra môi trường |
 
-## data_english_tham khảo/ — dữ liệu và audit tiếng Anh
+## data_en/ — dữ liệu và audit tiếng Anh
 
-Repo theo dõi dữ liệu W&I+LOCNESS gốc và audit dưới `data_english_tham khảo/`. Kết quả đã xử lý nằm ở `data/processed/en/`.
+Dữ liệu gốc W&I+LOCNESS không commit; mỗi máy tự đặt vào `data_en/wi+locness/` theo `DATA_GUIDE.md`. Dữ liệu TUNE/FINAL đã xử lý, dùng chung cho mọi hệ thống, nằm ở `data/processed/en/`.
 
 | File / thư mục | Nội dung | Plan |
 |---|---|---|
-| `wi+locness/` | Dataset W&I+LOCNESS release 2.1 | E.3 |
-| `DATA_GUIDE.md` | Hướng dẫn dùng + metadata bộ dữ liệu | E.3 |
+| `wi+locness/` | Dataset W&I+LOCNESS release 2.1 (local, không commit) | E.3 |
+| `DATA_GUIDE.md` | Hướng dẫn tải, đặt dữ liệu + metadata bộ dữ liệu | E.3 |
 | `audit_wi_locness.md` | Báo cáo rà soát tổng quan bộ dữ liệu | E.3 |
 | `audit/audit_report.md` | Báo cáo audit chi tiết: kích thước, ca biên | E.3 |
 | `audit/samples/` | Trích đoạn mẫu (câu dài, nhiều edit, noop, theo loại lỗi) — căn cứ cho ca biên splitter và dựng đoạn gold | E.3.2, I.5.6 |
-| `audit/stats/` | Số liệu máy đọc được (CSV/JSON) cho phân tích lỗi tuần 5 | E.4 |
+| `audit/stats/` | Số liệu máy đọc được (CSV/JSON) cho phân tích lỗi | E.4 |
 | `audit/scripts/audit_data.py` | Script sinh audit, chạy lại được | I.8 |
 
 

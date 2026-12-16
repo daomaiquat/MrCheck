@@ -1,0 +1,26 @@
+{
+  "name": "gector",
+  "split": "final",
+  "unit": ".para",
+  "n_sentences": 810,
+  "hyp_m2": "D:\\NLP\\prj\\MrCheck\\runs\\en\\compare\\gector.final.para.hyp.m2",
+  "ref_m2": "D:\\NLP\\prj\\MrCheck\\runs\\en\\data\\final.para.m2",
+  "correction": {
+    "TP": 1192,
+    "FP": 474,
+    "FN": 2508,
+    "P": 0.7155,
+    "R": 0.3222,
+    "F0.5": 0.5751
+  },
+  "detection": {
+    "TP": 1294,
+    "FP": 372,
+    "FN": 2408,
+    "P": 0.7767,
+    "R": 0.3495,
+    "F0.5": 0.6242
+  },
+  "correction_crosscheck": "khớp",
+  "detection_crosscheck": "khớp"
+}
