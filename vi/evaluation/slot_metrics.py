@@ -3,7 +3,7 @@
 from collections import defaultdict
 from difflib import SequenceMatcher
 
-from vi.data.gector_tags import tokenize, tokenize_with_offsets
+from vi.data.tokenization import tokenize, tokenize_with_offsets
 
 
 def token_edits(source: list[str], target: list[str]) -> set[tuple[int, int, tuple[str, ...]]]:

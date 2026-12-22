@@ -63,14 +63,44 @@ class Bmd1905Generator:
         self.torch = torch
 
     def generate(self, text):
+        trace = self.generate_with_trace(text)
+        if trace["skip_reason"]:
+            raise ValueError(trace["skip_reason"])
+        return [beam["text"] for beam in trace["beams"]]
+
+    def generate_with_trace(self, text):
+        """Decode independently of the detector and retain actual termination metadata."""
         encoded = self.tokenizer(text, return_tensors="pt", truncation=False)
-        if encoded["input_ids"].shape[1] > 512:
-            raise ValueError("Input exceeds 512 tokens; do not silently truncate")
+        input_tokens = encoded["input_ids"].shape[1]
+        trace = {
+            "input_tokens": input_tokens, "skip_reason": None, "beams": [],
+            "revision": self.revision,
+            "decode": {"num_beams": self.num_beams, "k": self.k,
+                       "max_new_tokens": self.max_new_tokens, "do_sample": False,
+                       "length_penalty": 1.0},
+            "normalization": "common.text_normalizer.normalize_generated(raw_text, source)",
+        }
+        if input_tokens > BMD_MAX_LENGTH:
+            trace["skip_reason"] = "Input exceeds 512 tokens; do not silently truncate"
+            return trace
         encoded = {name: value.to(self.device) for name, value in encoded.items()}
         with self.torch.inference_mode():
             outputs = self.model.generate(**encoded, num_beams=self.num_beams,
                                           num_return_sequences=self.k,
                                           max_new_tokens=self.max_new_tokens,
                                           do_sample=False, length_penalty=1.0)
-        return [normalize_generated(value, text) for value in
-                self.tokenizer.batch_decode(outputs, skip_special_tokens=True)]
+        raw = self.tokenizer.batch_decode(outputs, skip_special_tokens=True)
+        eos = self.model.generation_config.eos_token_id
+        eos_ids = set(eos if isinstance(eos, (list, tuple)) else [eos])
+        for rank, (ids, value) in enumerate(zip(outputs.tolist(), raw, strict=True)):
+            # Encoder-decoder generation starts with one decoder token, which may itself be EOS.
+            generated = ids[1:]
+            end = next((i + 1 for i, token in enumerate(generated) if token in eos_ids), None)
+            length = end if end is not None else len(generated)
+            trace["beams"].append({
+                "rank": rank, "raw_text": value, "text": normalize_generated(value, text),
+                "generated_tokens": length, "ended_with_eos": end is not None,
+                # A forced EOS at the final allowed position also hits the cap.
+                "hits_generation_limit": length >= self.max_new_tokens,
+            })
+        return trace

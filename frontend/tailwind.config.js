@@ -1,0 +1,76 @@
+/** Theme port nguyên bản từ demo_fe (Stitch) — không đổi thiết kế. */
+/** @type {import('tailwindcss').Config} */
+export default {
+  darkMode: "class",
+  content: ["./index.html", "./src/**/*.{js,jsx}"],
+  theme: {
+    extend: {
+      colors: {
+        primary: "#C93312",
+        "on-primary": "#ffffff",
+        "primary-container": "#e64a27",
+        "on-primary-container": "#752305",
+        "primary-fixed": "#ffdbd0",
+        "sky-glow": "#38BDF8",
+        "violet-glow": "#C084FC",
+        secondary: "#556500",
+        "on-secondary": "#ffffff",
+        "secondary-container": "#d6ed7a",
+        "on-secondary-container": "#3f4c00",
+        tertiary: "#326578",
+        "on-tertiary": "#ffffff",
+        "tertiary-container": "#bbe9ff",
+        "on-tertiary-container": "#074457",
+        error: "#ba1a1a",
+        "on-error": "#ffffff",
+        "error-container": "#ffdad6",
+        "on-error-container": "#93000a",
+        surface: "#ffffff",
+        background: "#ffffff",
+        "on-background": "#000000",
+        "on-surface": "#000000",
+        "on-surface-variant": "#555555",
+        "surface-container-lowest": "#ffffff",
+        "surface-container-low": "#f9f3e8",
+        "surface-container": "#f3ede2",
+        outline: "#6E5A54",
+        "outline-variant": "#ddc0b8",
+      },
+      borderRadius: {
+        DEFAULT: "1rem",
+        lg: "2rem",
+        xl: "3rem",
+        full: "9999px",
+      },
+      fontFamily: {
+        "display-xl": ["Plus Jakarta Sans", "sans-serif"],
+        "headline-lg": ["Plus Jakarta Sans", "sans-serif"],
+        "headline-md": ["Plus Jakarta Sans", "sans-serif"],
+        "body-lg": ["Plus Jakarta Sans", "sans-serif"],
+        "body-md": ["Plus Jakarta Sans", "sans-serif"],
+        "label-caps": ["Plus Jakarta Sans", "sans-serif"],
+      },
+      fontSize: {
+        "display-xl": [
+          "60px",
+          { lineHeight: "1.1", letterSpacing: "-0.03em", fontWeight: "800" },
+        ],
+        "headline-lg": [
+          "36px",
+          { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "700" },
+        ],
+        "headline-md": [
+          "22px",
+          { lineHeight: "1.3", letterSpacing: "-0.01em", fontWeight: "600" },
+        ],
+        "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+        "body-md": ["15px", { lineHeight: "1.6", fontWeight: "400" }],
+        "label-caps": [
+          "12px",
+          { lineHeight: "1", letterSpacing: "0.08em", fontWeight: "700" },
+        ],
+      },
+    },
+  },
+  plugins: [],
+};

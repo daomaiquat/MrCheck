@@ -1,0 +1,176 @@
+{
+  "run": "run_c.tune",
+  "candidates": "t5.tune.jsonl",
+  "counts": "oracle_t5.tune.counts.jsonl",
+  "weight_step": 0.1,
+  "chosen": {
+    "w_logp": 0.8,
+    "w_pll": 0.2,
+    "w_edit": 0.0,
+    "tau": 0.026559999999999917,
+    "use_multiset": true,
+    "keep_beam0_only": false,
+    "eps": 1e-06
+  },
+  "table": [
+    {
+      "label": "B  top-1 (beam 0)",
+      "TP": 926,
+      "FP": 852,
+      "FN": 2892,
+      "P": 0.5208,
+      "R": 0.2425,
+      "F0.5": 0.4236,
+      "cfg": null,
+      "F0.5_2fold": null
+    },
+    {
+      "label": "C  chỉ margin (beam 0 / câu gốc)",
+      "TP": 907,
+      "FP": 730,
+      "FN": 2911,
+      "P": 0.5541,
+      "R": 0.2376,
+      "F0.5": 0.4375,
+      "cfg": {
+        "w_logp": 0.7,
+        "w_pll": 0.3,
+        "w_edit": 0.0,
+        "tau": 0.046190000000000175,
+        "use_multiset": true,
+        "keep_beam0_only": true,
+        "eps": 1e-06
+      },
+      "F0.5_2fold": 0.4309
+    },
+    {
+      "label": "C  đầy đủ (logp+PLL+edit, multiset)",
+      "TP": 1030,
+      "FP": 963,
+      "FN": 2788,
+      "P": 0.5168,
+      "R": 0.2698,
+      "F0.5": 0.4368,
+      "cfg": {
+        "w_logp": 0.8,
+        "w_pll": 0.2,
+        "w_edit": 0.0,
+        "tau": 0.026559999999999917,
+        "use_multiset": true,
+        "keep_beam0_only": false,
+        "eps": 1e-06
+      },
+      "F0.5_2fold": 0.4324
+    },
+    {
+      "label": "   ablation: bỏ PLL",
+      "TP": 877,
+      "FP": 732,
+      "FN": 2941,
+      "P": 0.5451,
+      "R": 0.2297,
+      "F0.5": 0.4276,
+      "cfg": {
+        "w_logp": 1.0,
+        "w_pll": 0.0,
+        "w_edit": 0.0,
+        "tau": 0.018100000000000005,
+        "use_multiset": true,
+        "keep_beam0_only": false,
+        "eps": 1e-06
+      },
+      "F0.5_2fold": 0.4241
+    },
+    {
+      "label": "   ablation: bỏ số token sửa (= C v1)",
+      "TP": 1030,
+      "FP": 963,
+      "FN": 2788,
+      "P": 0.5168,
+      "R": 0.2698,
+      "F0.5": 0.4368,
+      "cfg": {
+        "w_logp": 0.8,
+        "w_pll": 0.2,
+        "w_edit": 0.0,
+        "tau": 0.026559999999999917,
+        "use_multiset": true,
+        "keep_beam0_only": false,
+        "eps": 1e-06
+      },
+      "F0.5_2fold": 0.4324
+    },
+    {
+      "label": "   ablation: bỏ lọc multiset",
+      "TP": 1030,
+      "FP": 967,
+      "FN": 2788,
+      "P": 0.5158,
+      "R": 0.2698,
+      "F0.5": 0.4362,
+      "cfg": {
+        "w_logp": 0.8,
+        "w_pll": 0.2,
+        "w_edit": 0.0,
+        "tau": 0.026559999999999917,
+        "use_multiset": false,
+        "keep_beam0_only": false,
+        "eps": 1e-06
+      },
+      "F0.5_2fold": 0.4319
+    },
+    {
+      "label": "   chỉ số token sửa",
+      "TP": 913,
+      "FP": 1694,
+      "FN": 2905,
+      "P": 0.3502,
+      "R": 0.2391,
+      "F0.5": 0.3204,
+      "cfg": {
+        "w_logp": 0.0,
+        "w_pll": 0.0,
+        "w_edit": 1.0,
+        "tau": null,
+        "use_multiset": true,
+        "keep_beam0_only": false,
+        "eps": 1e-06
+      },
+      "F0.5_2fold": 0.3204
+    },
+    {
+      "label": "Oracle (trần)",
+      "TP": 1360,
+      "FP": 80,
+      "FN": 2458,
+      "P": 0.9444,
+      "R": 0.3562,
+      "F0.5": 0.71,
+      "cfg": null,
+      "F0.5_2fold": null
+    }
+  ],
+  "bootstrap_C_vs_B": {
+    "A": 0.4236,
+    "A_lo": 0.3981,
+    "A_hi": 0.4497,
+    "B": 0.4324,
+    "B_lo": 0.408,
+    "B_hi": 0.4594,
+    "diff": 0.0087,
+    "diff_lo": 0.0009,
+    "diff_hi": 0.0171,
+    "p_B_not_better": 0.012,
+    "n_clusters": 175,
+    "n_resamples": 1000
+  },
+  "official": {
+    "TP": 1030,
+    "FP": 963,
+    "FN": 2788,
+    "P": 0.5168,
+    "R": 0.2698,
+    "F0.5": 0.4368
+  },
+  "note": "Tham số chọn trên TUNE. FINAL: chạy đúng một lần với cấu hình 'chosen' (plan I.8)."
+}

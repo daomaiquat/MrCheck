@@ -1,7 +1,7 @@
 """Chuyển dữ liệu pair (text → target) sang định dạng tag GECToR.
 
 Việc #1 của `spelling_model_architecture.md` mục 10. Đọc
-`data_vi/spelling_model/{train,dev,select}.jsonl` (đã khóa sha256), tách câu
+`data/vi/training/spelling_model/{train,dev,select}.jsonl` (đã khóa sha256), tách câu
 thành đơn vị tag, word-diff hai vế, rồi gán nhãn theo vị trí:
 
 | Nhãn | Nghĩa |
@@ -318,7 +318,7 @@ def _vsec_slot_check(records: list[dict], punct_mode: str) -> dict[str, int]:
 
 
 def build(
-    data_dir: Path = Path("data_vi"),
+    data_dir: Path = Path("data/vi/training"),
     punct_mode: str = "keep",
 ) -> dict:
     """Chạy converter cho cả 3 split; trả về thống kê (không ghi file)."""
@@ -480,8 +480,8 @@ def _render_report(stats: dict) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser(description="Converter pair → tag GECToR")
     parser.add_argument("--punct-mode", choices=("keep", "split"), default="keep")
-    parser.add_argument("--data-dir", default="data_vi")
-    parser.add_argument("--out-dir", default="data_vi/spelling_tags")
+    parser.add_argument("--data-dir", default="data/vi/training", help="Directory containing spelling_model/")
+    parser.add_argument("--out-dir", default="data/vi/generated/spelling_tags")
     args = parser.parse_args()
 
     stats = build(Path(args.data_dir), args.punct_mode)
